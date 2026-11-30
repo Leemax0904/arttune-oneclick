@@ -1,0 +1,103 @@
+{
+  "packages": [
+    {
+      "component": "vbcable",
+      "file": "vbcable/VBCABLE.zip",
+      "version": "45",
+      "sha256": "b950e39f01af1d04ea623c8f6d8eb9b6ea5c477c637295fabf20631c85116bfb",
+      "size": 1318877,
+      "source": "https://download.vb-audio.com/Download_CABLE/VBCABLE_Driver_Pack45.zip"
+    },
+    {
+      "component": "eapo",
+      "file": "eapo/EqualizerAPO.exe",
+      "version": "1.4.2",
+      "sha256": "7403be7427bbe1936a40dded082829b6e217fc4f5990fee5cba501f0ae055afa",
+      "size": 11980366,
+      "source": "https://sourceforge.net/projects/equalizerapo/files/1.4.2/EqualizerAPO-x64-1.4.2.exe/download"
+    },
+    {
+      "component": "hesuvi",
+      "file": "hesuvi/HeSuVi.exe",
+      "version": "2.0.0.1",
+      "sha256": "a31774714d8f7a87ae4fd5bdbaa4bfa294a808296bdcc9e9935da4b427a601ba",
+      "size": 27270486,
+      "source": "https://sourceforge.net/projects/hesuvi/files/HeSuVi_2.0.0.1.exe/download"
+    },
+    {
+      "component": "reaplugs",
+      "file": "reaplugs/ReaPlugs.exe",
+      "version": "2.36",
+      "sha256": "1654f1f78d746fc87a6f6d078a8f928ea61c7b49997b1f2c07dfc870f8fa6c10",
+      "size": 1192256,
+      "source": "https://www.reaper.fm/reaplugs/reaplugs236_x64-install.exe"
+    },
+    {
+      "component": "arttunedb",
+      "file": "arttunedb/ArtTuneDB-2026.11-MW4.zip",
+      "version": "2026.11-MW4",
+      "sha256": "6ad2591f2f34dff1a8e9cc609fbafa369818eb734aca9f1e8c3adf22113bbd42",
+      "size": 1547145,
+      "source": "https://github.com/ArtIsWar/ArtTuneDB/releases/download/2026.11-MW4/ArtTuneDB-2026.11-MW4.zip"
+    },
+    {
+      "component": "leq",
+      "file": "leq/LEQControlPanel.exe",
+      "version": "v1.0.1",
+      "sha256": "d4214d0fe263602b0f6e3ed4b2a90e19bee58cb16847e912f52347e4b478bd5e",
+      "size": 210310336,
+      "source": "https://github.com/ArtIsWar/LEQControlPanel/releases/download/v1.0.1/LEQControlPanel.exe"
+    },
+    {
+      "component": "hrir",
+      "file": "hrir/hrir.zip",
+      "version": "2026.11-MW4",
+      "sha256": "065046c2161916c0ec8011ce3e50d43e9b5201c97025da2e6680ee44edf613c5",
+      "size": 4318170,
+      "source": "https://codeload.github.com/ArtIsWar/ArtTuneDB/zip/refs/tags/2026.11-MW4"
+    },
+    {
+      "component": "hrir-refined48",
+      "file": "hrir-refined48/EAC_Refined.wav",
+      "version": "2026.11-MW4",
+      "sha256": "5638caa4351e1aefd4eaf18d68361c0db07a7c36069e75a48aa640fabe1f066f",
+      "size": 179314,
+      "source": "https://cdn.artiswar.io/HeSuVi/hrir/EAC_Refined.wav"
+    },
+    {
+      "component": "hrir-refined44",
+      "file": "hrir-refined44/EAC_Refined.wav",
+      "version": "2026.11-MW4",
+      "sha256": "636b3aae217a80d2436d9a9c9c51372cae880d8696d67706b2e5c6b1d97da6b3",
+      "size": 164698,
+      "source": "https://cdn.artiswar.io/HeSuVi/hrir/44/EAC_Refined.wav"
+    },
+    {
+      "component": "vcredist",
+      "file": "vcredist/vc_redist.x64.exe",
+      "version": "14.x",
+      "sha256": "cc0ff0eb1dc3f5188ae6300faef32bf5beeba4bdd6e8e445a9184072096b713b",
+      "size": 25635768,
+      "source": "https://aka.ms/vs/17/release/vc_redist.x64.exe"
+    },
+    {
+      "component": "tools",
+      "file": "tools/7zr.exe",
+      "version": "26.06",
+      "sha256": "e80db2dad715a6c5adabe292d31ed54e11f4e9b99ca349827b50573b175891bc",
+      "size": 600064,
+      "source": "https://github.com/ip7z/7zip/releases/download/26.06/7zr.exe"
+    },
+    {
+      "component": "tools",
+      "file": "tools/7zip.exe",
+      "version": "26.06",
+      "sha256": "9b697f65ecc2d9b0152f5ee96d72dde522a7827690349d9307935dacf40f42ec",
+      "size": 1659704,
+      "source": "https://github.com/ip7z/7zip/releases/download/26.06/7z2606-x64.exe"
+    }
+  ],
+  "libraryVersion": "2026.11-MW4",
+  "schemaVersion": 1,
+  "createdUtc": "2026-11-28T03:06:52.2752852Z"
+}

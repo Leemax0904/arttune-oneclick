@@ -1,0 +1,4949 @@
+{
+  "UpdatedUtc": "2026-11-29T06:00:14.9132759Z",
+  "Items": [
+    {
+      "Id": "00E07FFB3FE52AE8EBF61F93",
+      "Brand": "TANGZU",
+      "Model": "Wan'er S.G",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "TANGZU Wan’er SG"
+    },
+    {
+      "Id": "01ECE5FCB0F214895D55C862",
+      "Brand": "Astro",
+      "Model": "A50X",
+      "Variant": "(Default EQ)",
+      "Source": "gadgetry-headsets",
+      "File": "Astro A50X (Default EQ)"
+    },
+    {
+      "Id": "020AC4EDEFD5BDE211A57ADF",
+      "Brand": "FiiO",
+      "Model": "FH3",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "FiiO FH3"
+    },
+    {
+      "Id": "0280647C089CFCE1061A5492",
+      "Brand": "BASN",
+      "Model": "MTPRO",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "BASN MTPRO"
+    },
+    {
+      "Id": "02A412DC7877281C7A475528",
+      "Brand": "Sony",
+      "Model": "INZONE H9 II",
+      "Variant": "(ANC On)",
+      "Source": "gadgetry-headsets",
+      "File": "Sony INZONE H9 II (ANC On)"
+    },
+    {
+      "Id": "03370F7AD33B17DB82A217E1",
+      "Brand": "HyperX",
+      "Model": "Cloud Alpha S",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "HyperX Cloud Alpha S"
+    },
+    {
+      "Id": "042C62854719C4728F94FEF1",
+      "Brand": "Razer",
+      "Model": "BlackShark V3",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Razer Blackshark V3"
+    },
+    {
+      "Id": "0476086D724AC77266A411EB",
+      "Brand": "Turtle Beach",
+      "Model": "Stealth Pro",
+      "Variant": "(WC Freeze Pad, GT Custom EQ)",
+      "Source": "gadgetry-headsets",
+      "File": "Turtle Beach Stealth Pro (WC Freeze Pad - GT Custom EQ)"
+    },
+    {
+      "Id": "04BC58E24D1D27AB35016763",
+      "Brand": "ZMF",
+      "Model": "Caldera Open",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "ZMF Caldera"
+    },
+    {
+      "Id": "0578781B96BB7FAE491177F2",
+      "Brand": "AceZone",
+      "Model": "A-Spire Wireless",
+      "Variant": "(Warm and Comfy)",
+      "Source": "gadgetry-headsets",
+      "File": "AceZone A-Spire Wireless (Warm and Comfy)"
+    },
+    {
+      "Id": "0629C446CE96DBDDF5C23150",
+      "Brand": "Xbox",
+      "Model": "Wireless Headset",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Xbox Wireless Headset"
+    },
+    {
+      "Id": "063515D84951360C4A9BB38F",
+      "Brand": "7Hz",
+      "Model": "Salnotes Zero 2",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "7Hz Salnotes Zero 2"
+    },
+    {
+      "Id": "065927B3C36EC3E1196D524B",
+      "Brand": "64 Audio",
+      "Model": "Volür",
+      "Variant": "(Black mX)",
+      "Source": "gadgetry-iems",
+      "File": "64 Audio Volur (Black mX)"
+    },
+    {
+      "Id": "0696F0C77508A62C4E085098",
+      "Brand": "MSI",
+      "Model": "GH61",
+      "Variant": "(Fabric Pad)",
+      "Source": "gadgetry-headsets",
+      "File": "MSI GH61 (Fabric Pad)"
+    },
+    {
+      "Id": "0727CCCDDF4C6A83D138BFBD",
+      "Brand": "Yanyin",
+      "Model": "Canon Pro",
+      "Variant": "(DUD)",
+      "Source": "gadgetry-iems",
+      "File": "Yanyin Canon Pro (DUD)"
+    },
+    {
+      "Id": "0757320A5DCE8FEF8CF912AB",
+      "Brand": "Turtle Beach",
+      "Model": "Stealth 700 Gen 3",
+      "Variant": "(Bass Boost)",
+      "Source": "gadgetry-headsets",
+      "File": "Turtle Beach Stealth 700 Gen 3 (BB)"
+    },
+    {
+      "Id": "080FE03471BC91ECFCCE8302",
+      "Brand": "Noble Audio",
+      "Model": "FoKus Apollo",
+      "Variant": "(Default + ANC)",
+      "Source": "gadgetry-headsets",
+      "File": "Noble Fokus Apollo (Default + ANC)"
+    },
+    {
+      "Id": "08B112A2845A80FD74CFF524",
+      "Brand": "Noble Audio",
+      "Model": "FoKus Apollo",
+      "Variant": "(Analog Active)",
+      "Source": "gadgetry-headsets",
+      "File": "Noble Fokus Apollo (Analog Active)"
+    },
+    {
+      "Id": "08CD9FB91BEEF25FBE7F832F",
+      "Brand": "Koss",
+      "Model": "KPH40 Utility",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "KOSS KPH40 Utility"
+    },
+    {
+      "Id": "0962188EA05EE08622FE4665",
+      "Brand": "Truthear",
+      "Model": "Hola",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "Truthear Hola"
+    },
+    {
+      "Id": "09824B86A65E618944099744",
+      "Brand": "Focal",
+      "Model": "Azurys",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Focal Azurys"
+    },
+    {
+      "Id": "09A26D9F5EFD90FB27218495",
+      "Brand": "Razer",
+      "Model": "Nari Essential",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Razer Nari Essential"
+    },
+    {
+      "Id": "09E37E70BECFE251AC2D3D6D",
+      "Brand": "Simgot",
+      "Model": "EA500",
+      "Variant": "(red ring)",
+      "Source": "gadgetry-iems",
+      "File": "Simgot EA500 (red ring)"
+    },
+    {
+      "Id": "0AE1025A8F8BD812D87B220D",
+      "Brand": "Creative",
+      "Model": "Zen Hybrid",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Creative Zen Hybrid"
+    },
+    {
+      "Id": "0B3DCFB9D9122CADBDE13658",
+      "Brand": "I/O Audio",
+      "Model": "Volare",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "IO Audio Volare"
+    },
+    {
+      "Id": "0BBF2EB58D53CC4866BE1923",
+      "Brand": "AceZone",
+      "Model": "A-Spire Wireless",
+      "Variant": "(FLAT)",
+      "Source": "gadgetry-headsets",
+      "File": "AceZone A-Spire Wireless (FLAT)"
+    },
+    {
+      "Id": "0C522EE12D8346D5A16BB544",
+      "Brand": "Simgot",
+      "Model": "EA1000",
+      "Variant": "(Red Nozzle)",
+      "Source": "gadgetry-iems",
+      "File": "SIMGOT EA1000 (Red Nozzle)"
+    },
+    {
+      "Id": "0D2A99145AD04FEAC21E3EC4",
+      "Brand": "RIG",
+      "Model": "x WC 600 PRO HS",
+      "Variant": "(Default)",
+      "Source": "gadgetry-headsets",
+      "File": "RIG x WC 600 Pro HS"
+    },
+    {
+      "Id": "0D2D9839E187E50EADCF19C3",
+      "Brand": "Razer",
+      "Model": "BlackShark V3 Pro",
+      "Variant": "(ANC On)",
+      "Source": "gadgetry-headsets",
+      "File": "Razer Blackshark V3 Pro (Default - ANC On)"
+    },
+    {
+      "Id": "0DF92257AC794771678E8B7E",
+      "Brand": "HyperX",
+      "Model": "Cloud III Wireless S",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "HyperX Cloud III Wireless S"
+    },
+    {
+      "Id": "0E3AD80909899E724D29963B",
+      "Brand": "Hifi For All",
+      "Model": "Dahlia",
+      "Variant": "(ZMF-Suede Pad - Dynamic Ring)",
+      "Source": "gadgetry-headsets",
+      "File": "HFA Dahlia (ZMF-Suede Pad - Dynamic Ring)"
+    },
+    {
+      "Id": "0E3C15D33219D5109CC40559",
+      "Brand": "Corsair",
+      "Model": "HS65 Surround",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Corsair HS65 Surround"
+    },
+    {
+      "Id": "0E9C48E4D195719C5EF4000E",
+      "Brand": "Moondrop",
+      "Model": "Blessing 3",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "Moondrop Blessing 3"
+    },
+    {
+      "Id": "0ED715701BC6953C4925A9A2",
+      "Brand": "Sennheiser",
+      "Model": "HDB 630",
+      "Variant": "(Stock Pad - ANC On)",
+      "Source": "gadgetry-headsets",
+      "File": "Sennheiser HDB 630"
+    },
+    {
+      "Id": "0F1EA30B10B30F292FDA635E",
+      "Brand": "Meze",
+      "Model": "99 Classics V2",
+      "Variant": "(with Acoustic Foam)",
+      "Source": "gadgetry-headsets",
+      "File": "Meze 99 Classics V2 (w Acoustic Foam)"
+    },
+    {
+      "Id": "1043156FB67F66BA76D479F8",
+      "Brand": "Sennheiser",
+      "Model": "HD 550",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Sennheiser HD 550"
+    },
+    {
+      "Id": "106BB9F4CF8141728D4D0CAE",
+      "Brand": "HEDD Audio",
+      "Model": "HEDDphone D1",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "HEDD Audio D1"
+    },
+    {
+      "Id": "111D25A2A46547C9AC6A6109",
+      "Brand": "Audeze",
+      "Model": "Maxwell 2",
+      "Variant": "(Audeze - New 53_A Firmware)",
+      "Source": "gadgetry-headsets",
+      "File": "Audeze Maxwell 2 (FW 53-A)"
+    },
+    {
+      "Id": "11F28FB25D3CC9E6A8A9C7B7",
+      "Brand": "KZ",
+      "Model": "D-Fi",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "KZ D-Fi"
+    },
+    {
+      "Id": "12D484A3EB148E017F79B4C8",
+      "Brand": "ZMF",
+      "Model": "Ori 3.0",
+      "Variant": "(Perf Suede Pad - Vented Plug)",
+      "Source": "gadgetry-headsets",
+      "File": "ZMF Ori 3 (Perf Suede Pad - Vented Plug)"
+    },
+    {
+      "Id": "13BC07A1F7E772F9026CB102",
+      "Brand": "FiiO",
+      "Model": "FT13",
+      "Variant": "(Leather Pad)",
+      "Source": "gadgetry-headsets",
+      "File": "FiiO FT13 (Leather Pad)"
+    },
+    {
+      "Id": "140660CC2ADDA00EC1C0EDE6",
+      "Brand": "SteelSeries",
+      "Model": "Nova Pro Wired",
+      "Variant": "(StealthZ Pad)",
+      "Source": "gadgetry-headsets",
+      "File": "SteelSeries Nova Pro Wired (StealthZ Pad)"
+    },
+    {
+      "Id": "142D52EC476DFDFB5BAECFDC",
+      "Brand": "JBL",
+      "Model": "Quantum 910X",
+      "Variant": "(Flat EQ + ANC)",
+      "Source": "gadgetry-headsets",
+      "File": "JBL Quantum 910X (Flat EQ + ANC)"
+    },
+    {
+      "Id": "1451C27EFA205128E6E9650F",
+      "Brand": "Focal",
+      "Model": "Bathys",
+      "Variant": "(Dynamic)",
+      "Source": "gadgetry-headsets",
+      "File": "Focal Bathys (Dynamic)"
+    },
+    {
+      "Id": "148030B5815710732475AE1C",
+      "Brand": "Audio-Technica",
+      "Model": "ATH-R30x",
+      "Variant": "(R50x Pad)",
+      "Source": "gadgetry-headsets",
+      "File": "Audio-Technica ATH-R30X (R50x Pad)"
+    },
+    {
+      "Id": "149971D6DBC0BF32ECBC456E",
+      "Brand": "Edifier",
+      "Model": "STAX SPIRIT S3",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Edifier STAX Spirit S3 (Leatherette)"
+    },
+    {
+      "Id": "14E427395B2DE5049A89A1ED",
+      "Brand": "Razer",
+      "Model": "BlackShark V2 Hyperspeed",
+      "Variant": "(Movie EQ)",
+      "Source": "gadgetry-headsets",
+      "File": "Razer Blackshark V2 Hyperspeed (Movie EQ)"
+    },
+    {
+      "Id": "157920F76C060E27D399DDEF",
+      "Brand": "64 Audio",
+      "Model": "U4s",
+      "Variant": "(Silver m20)",
+      "Source": "gadgetry-iems",
+      "File": "64 Audio U4s (Silver m20)"
+    },
+    {
+      "Id": "160D1865729C45E140AE8670",
+      "Brand": "ZMF",
+      "Model": "Ori 3.0",
+      "Variant": "(Perf Hybrid Pad - Vented Plug)",
+      "Source": "gadgetry-headsets",
+      "File": "ZMF Ori 3 (Perf Hybrid Pad - Vented Plug)"
+    },
+    {
+      "Id": "166A53492522FDC95183193F",
+      "Brand": "Truthear",
+      "Model": "Zero Red",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "Truthear Zero Red"
+    },
+    {
+      "Id": "167B63E27930709E22E7CC68",
+      "Brand": "RIG",
+      "Model": "900 MAX HX",
+      "Variant": "(Sealed)",
+      "Source": "gadgetry-headsets",
+      "File": "RIG 900 MAX HX (Sealed)"
+    },
+    {
+      "Id": "168E6D2115C40F17BE86416C",
+      "Brand": "Sony",
+      "Model": "WH-1000XM6",
+      "Variant": "(Passive Analog)",
+      "Source": "gadgetry-headsets",
+      "File": "Sony WH-1000XM6 (Passive Analog)"
+    },
+    {
+      "Id": "16A11F57A8AF99F88ABABFD7",
+      "Brand": "Moondrop",
+      "Model": "Aria 2",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "Moondrop Aria 2"
+    },
+    {
+      "Id": "1713E937821A352EA02F3815",
+      "Brand": "Kiwi Ears",
+      "Model": "Quintet",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "Kiwi Ears Quintet"
+    },
+    {
+      "Id": "18ABCCBF1E84D355378E2809",
+      "Brand": "S&O",
+      "Model": "Mifo S",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "Sport and Outdo Mifo S"
+    },
+    {
+      "Id": "18ADF18F0B8ECE982D3FF0C6",
+      "Brand": "HyperX",
+      "Model": "Cloud III Wireless",
+      "Variant": "(WC Freeze)",
+      "Source": "gadgetry-headsets",
+      "File": "HyperX Cloud III Wireless (WC Freeze)"
+    },
+    {
+      "Id": "18E21706CC338B2ADFE818A4",
+      "Brand": "Astro",
+      "Model": "A30 Gen 2",
+      "Variant": "(Immersive Preset)",
+      "Source": "gadgetry-headsets",
+      "File": "Astro A30 Gen 2 (Immersive Preset)"
+    },
+    {
+      "Id": "196899852BEE9792B90C2A3A",
+      "Brand": "Drop",
+      "Model": "+ Grell OAE1",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Drop + Grell OAE1"
+    },
+    {
+      "Id": "1A67BC3A8434B52384EE2CDF",
+      "Brand": "DMS",
+      "Model": "Project Omega",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "DMS Project Omega"
+    },
+    {
+      "Id": "1A8F5FF3FF8F209B79856988",
+      "Brand": "SteelSeries",
+      "Model": "Arctis Gamebuds",
+      "Variant": "(GT EQ + ANC)",
+      "Source": "gadgetry-iems",
+      "File": "SteelSeries Arctis Gamebuds (GT EQ ANC)"
+    },
+    {
+      "Id": "1B7B2CE910644BC7A6F4B4D8",
+      "Brand": "Audeze",
+      "Model": "Maxwell",
+      "Variant": "(Audeze Preset)",
+      "Source": "gadgetry-headsets",
+      "File": "Audeze Maxwell (Audeze Preset)"
+    },
+    {
+      "Id": "1BA7027E0431100E215239A2",
+      "Brand": "Audeze",
+      "Model": "Euclid",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "Audeze Euclid"
+    },
+    {
+      "Id": "1BEEA52DACC0E2B77199E46E",
+      "Brand": "OoopusX",
+      "Model": "Op.22",
+      "Variant": "(Neutral - Empty Circle)",
+      "Source": "gadgetry-iems",
+      "File": "OoopusX Op.22 (Neutral - Empty Circle)"
+    },
+    {
+      "Id": "1C207C59DD6377F004DD99FD",
+      "Brand": "Kefine",
+      "Model": "Delci",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "Kefine Delci"
+    },
+    {
+      "Id": "1CDD1C664B602B97E3F18281",
+      "Brand": "beyerdynamic",
+      "Model": "DT 700 Pro X",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "beyerdynamic DT 700 Pro X"
+    },
+    {
+      "Id": "1E8FF0484A137F3563C96D4F",
+      "Brand": "Astro",
+      "Model": "A30 Gen 2",
+      "Variant": "(Footsteps + WC Freeze)",
+      "Source": "gadgetry-headsets",
+      "File": "Astro A30 Gen 2 (Footsteps + WC Freeze)"
+    },
+    {
+      "Id": "1EB118FC0CE9E91BAD603823",
+      "Brand": "Turtle Beach",
+      "Model": "Atlas 200",
+      "Variant": "(DAC - Signature Sound Preset)",
+      "Source": "gadgetry-headsets",
+      "File": "Turtle Beach Atlas 200 (Sig Sound)"
+    },
+    {
+      "Id": "1F54029BD1A10985A2D771F4",
+      "Brand": "Razer",
+      "Model": "Kraken V4",
+      "Variant": "(Flat)",
+      "Source": "gadgetry-headsets",
+      "File": "Razer Kraken V4 (Flat)"
+    },
+    {
+      "Id": "1F64FC7AEE75D5743C763E92",
+      "Brand": "Sennheiser",
+      "Model": "HD 490 Pro",
+      "Variant": "(Mixing)",
+      "Source": "gadgetry-headsets",
+      "File": "Sennheiser HD 490 Pro (Mixing)"
+    },
+    {
+      "Id": "1F8AFA5E0EA1ACF303B24ABB",
+      "Brand": "Kiwi Ears",
+      "Model": "Ardor",
+      "Variant": "(ANC On)",
+      "Source": "gadgetry-headsets",
+      "File": "Kiwi Ears Ardor (ANC On)"
+    },
+    {
+      "Id": "1FAB243D20AC2F7056B9D075",
+      "Brand": "beyerdynamic",
+      "Model": "MMX 300 Pro",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "beyerdynamic MMX 300 Pro"
+    },
+    {
+      "Id": "1FC4E0E71CF2B9C84C95D025",
+      "Brand": "VZR Audio",
+      "Model": "Model One",
+      "Variant": "(Hybrid)",
+      "Source": "gadgetry-headsets",
+      "File": "VZR Model One (Hybrid)"
+    },
+    {
+      "Id": "2096A27B75C6A01C9CBCC3D1",
+      "Brand": "Audeze",
+      "Model": "Maxwell",
+      "Variant": "(WC StealthZ - .74 Firmware)",
+      "Source": "gadgetry-headsets",
+      "File": "Audeze Maxwell (WC StealthZ - .74 Firmware)"
+    },
+    {
+      "Id": "216D66E601552C3873F2C4B4",
+      "Brand": "Koss",
+      "Model": "Porta Pro Classic",
+      "Variant": "(Koss Oversize Pad)",
+      "Source": "gadgetry-headsets",
+      "File": "KOSS Porta Pro Classic (Koss Oversize Pad)"
+    },
+    {
+      "Id": "22038092727D35732C53145B",
+      "Brand": "Moondrop",
+      "Model": "Dusk (2024, x Crinacle)",
+      "Variant": "(DAC-V)",
+      "Source": "gadgetry-iems",
+      "File": "Moondrop x Crin Dusk (DAC-V)"
+    },
+    {
+      "Id": "22478C678EBF5B5D6E3C8948",
+      "Brand": "TINHIFI",
+      "Model": "Dudu",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "TINHIFI Dudu"
+    },
+    {
+      "Id": "2365E5C9C0549538446A2F8B",
+      "Brand": "Truthear",
+      "Model": "Zero Blue",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "Truthear Zero Blue"
+    },
+    {
+      "Id": "23D5BD4DD8FAC4E5D40AC99D",
+      "Brand": "VZR Audio",
+      "Model": "Model One MKII",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "VZR Model One MKII"
+    },
+    {
+      "Id": "23EB52438A6AD0E2A01DF270",
+      "Brand": "Sennheiser",
+      "Model": "Momentum 4",
+      "Variant": "(ANC On)",
+      "Source": "gadgetry-headsets",
+      "File": "Sennheiser Momentum 4 (ANC On)"
+    },
+    {
+      "Id": "249EB8C100D6C03A292C1CF5",
+      "Brand": "AceZone",
+      "Model": "A-Spire Wireless",
+      "Variant": "(Balanced)",
+      "Source": "gadgetry-headsets",
+      "File": "AceZone A-Spire Wireless (Balanced)"
+    },
+    {
+      "Id": "24A1309AAEA4D779FE9A9E6D",
+      "Brand": "Ikko",
+      "Model": "OH300",
+      "Variant": "(Large Bore Tip",
+      "Source": "gadgetry-iems",
+      "File": "Ikko OH300 (Large Bore Tip)"
+    },
+    {
+      "Id": "252846D2461EED2E54A9A43E",
+      "Brand": "beyerdynamic",
+      "Model": "DT 900 Pro X",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "beyerdynamic DT 900 Pro X"
+    },
+    {
+      "Id": "254DDDBDE72A86779666035A",
+      "Brand": "Sennheiser",
+      "Model": "HD 58X",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Sennheiser HD 58X"
+    },
+    {
+      "Id": "258AB5E9DB133CD19555058D",
+      "Brand": "SteelSeries",
+      "Model": "Nova Elite",
+      "Variant": "(Stock Pad - ANC)",
+      "Source": "gadgetry-headsets",
+      "File": "SteelSeries Nova Elite (ANC)"
+    },
+    {
+      "Id": "2656BE49B8E5F31D77E56CD4",
+      "Brand": "RIG",
+      "Model": "x WC 600 PRO HS",
+      "Variant": "(GadgetryTech EQ from Video)",
+      "Source": "gadgetry-headsets",
+      "File": "RIG x WC 600 Pro HS (GT EQ)"
+    },
+    {
+      "Id": "26A46D8E8074C38997E5E09F",
+      "Brand": "SteelSeries",
+      "Model": "Nova 7",
+      "Variant": "(WC StealthZ)",
+      "Source": "gadgetry-headsets",
+      "File": "SteelSeries Nova 7 (WC StealthZ)"
+    },
+    {
+      "Id": "26CEA04D54B503398BBBAA87",
+      "Brand": "FiiO",
+      "Model": "FT13",
+      "Variant": "(Suede Pad)",
+      "Source": "gadgetry-headsets",
+      "File": "FiiO FT13 (Suede Pad)"
+    },
+    {
+      "Id": "27790C98FB843203C9C27F63",
+      "Brand": "Meze",
+      "Model": "Poet",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Meze Poet"
+    },
+    {
+      "Id": "285F15CD0152FC1C58D8CECA",
+      "Brand": "ZiiGaat",
+      "Model": "x Fresh Reviews Arete",
+      "Variant": "(with 10ohm output impedance)",
+      "Source": "gadgetry-iems",
+      "File": "ZIIGAAT Arete 10"
+    },
+    {
+      "Id": "28978156CA72A599EF7D30BD",
+      "Brand": "Truthear",
+      "Model": "Gate",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "Truthear Gate"
+    },
+    {
+      "Id": "28A3D2869EE9A92BFFE3DE3B",
+      "Brand": "Audeze",
+      "Model": "Maxwell 2",
+      "Variant": "(Immersive - New 53_A Firmware)",
+      "Source": "gadgetry-headsets",
+      "File": "Audeze Maxwell 2 (FW 53-A Immersive)"
+    },
+    {
+      "Id": "291B723840D0137202D64D7F",
+      "Brand": "Sineaptic",
+      "Model": "SE-1 Wireless",
+      "Variant": "(Leather Pad)",
+      "Source": "gadgetry-headsets",
+      "File": "Sineaptic SE-1 (Leather Pad)"
+    },
+    {
+      "Id": "2979A316F97991970C8D33BA",
+      "Brand": "beyerdynamic",
+      "Model": "TYGR 300R",
+      "Variant": "(WC FreeZe Pad)",
+      "Source": "gadgetry-headsets",
+      "File": "Beyerdynamic TYGR 300R (WC FreeZe Pad)"
+    },
+    {
+      "Id": "2AD9F4A258A6C910E6F20AB8",
+      "Brand": "Corsair",
+      "Model": "Virtuoso Max",
+      "Variant": "(Movie)",
+      "Source": "gadgetry-headsets",
+      "File": "Corsair Virtuoso Max (Movie)"
+    },
+    {
+      "Id": "2B3C04C17948EFCE289869B1",
+      "Brand": "KZ",
+      "Model": "ZS10 Pro 2",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "KZ ZS10 Pro 2"
+    },
+    {
+      "Id": "2BB416C883FD244596F9FDA6",
+      "Brand": "Moondrop",
+      "Model": "Starfield 2",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "Moondrop Starfield 2"
+    },
+    {
+      "Id": "2BFABA8DC3B785B21D6CBEFB",
+      "Brand": "HiFiMAN",
+      "Model": "HE400SE",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Hifiman HE400se"
+    },
+    {
+      "Id": "2C18221A692E9D5E71B8E2DC",
+      "Brand": "SteelSeries",
+      "Model": "Nova 7",
+      "Variant": "(WC FreeZe)",
+      "Source": "gadgetry-headsets",
+      "File": "SteelSeries Nova 7 (WC FreeZe)"
+    },
+    {
+      "Id": "2C23787ED16A78881524C3DF",
+      "Brand": "Meze",
+      "Model": "105 Silva",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Meze 105 Silva"
+    },
+    {
+      "Id": "2DDCDAB23C5115AA2B64576F",
+      "Brand": "Astro",
+      "Model": "A20X",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Astro A20X (Default)"
+    },
+    {
+      "Id": "2DF8BD6D9C8542CDB4F67847",
+      "Brand": "ASUS",
+      "Model": "ROG Cetra Open Wireless",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "ASUS ROG Cetra Open"
+    },
+    {
+      "Id": "2FF3B3FFF636B850F4130841",
+      "Brand": "7Hz",
+      "Model": "G1",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "7hz G1"
+    },
+    {
+      "Id": "300581BF54EEEF84EAC11ACE",
+      "Brand": "SteelSeries",
+      "Model": "Nova 5",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "SteelSeries Nova 5"
+    },
+    {
+      "Id": "309BED43B43357C71C70B8C0",
+      "Brand": "ZiiGaat",
+      "Model": "Arcanis",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "Ziigaat Arcanis"
+    },
+    {
+      "Id": "30A183EA7B483FA859F49953",
+      "Brand": "SteelSeries",
+      "Model": "Nova Pro Wireless",
+      "Variant": "(WC Standard Pad)",
+      "Source": "gadgetry-headsets",
+      "File": "SteelSeries Nova Pro Wireless (WC Standard Pad)"
+    },
+    {
+      "Id": "30B4084ACAB029CD8F6A4EE8",
+      "Brand": "HiFiMAN",
+      "Model": "HE600",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Hifiman HE600"
+    },
+    {
+      "Id": "30FCB7894F61841A232C5F30",
+      "Brand": "EPOS",
+      "Model": "H6PRO Closed Back",
+      "Variant": "(Stock pad)",
+      "Source": "gadgetry-headsets",
+      "File": "EPOS H6PRO Closed (Stock pad)"
+    },
+    {
+      "Id": "30FDA760CCD8F30CDA30A137",
+      "Brand": "Audio-Technica",
+      "Model": "ATH-AD700X",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Audio-Technica ATH-AD700X"
+    },
+    {
+      "Id": "3100BAAEEB48720F5554105C",
+      "Brand": "Ikko",
+      "Model": "OH300",
+      "Variant": "(Small Bore Tip)",
+      "Source": "gadgetry-iems",
+      "File": "Ikko OH300 (Small Bore Tip)"
+    },
+    {
+      "Id": "3126068540F5C4834EBA79E7",
+      "Brand": "Aful",
+      "Model": "Cantor",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "Aful Cantor"
+    },
+    {
+      "Id": "318CE524A099476A3D945886",
+      "Brand": "Sennheiser",
+      "Model": "HD 505",
+      "Variant": "HD 560S Pad)",
+      "Source": "gadgetry-headsets",
+      "File": "Sennheiser HD 505 (560P)"
+    },
+    {
+      "Id": "3211B714B09DE39767B197A4",
+      "Brand": "Corsair",
+      "Model": "Virtuoso Pro (Open Back)",
+      "Variant": "(WC Freeze)",
+      "Source": "gadgetry-headsets",
+      "File": "Corsair Virtuoso Pro (WC Freeze)"
+    },
+    {
+      "Id": "3384CA41FED328C9615F5E1C",
+      "Brand": "Kiwi Ears",
+      "Model": "Cadenza",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "Kiwi Ears Cadenza"
+    },
+    {
+      "Id": "34E79DE871BBAE9BDC8CF797",
+      "Brand": "Kiwi Ears",
+      "Model": "Ellipse",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Kiwi Ears Ellipse"
+    },
+    {
+      "Id": "353C95FC95C17273AB837043",
+      "Brand": "EPOS",
+      "Model": "H6PRO Closed Back",
+      "Variant": "(Dekoni Jerzee)",
+      "Source": "gadgetry-headsets",
+      "File": "EPOS H6PRO Closed (Dekoni Jerzee)"
+    },
+    {
+      "Id": "35E6C860AE90F614133745E9",
+      "Brand": "SteelSeries",
+      "Model": "Nova 3",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "SteelSeries Nova 3"
+    },
+    {
+      "Id": "3661C1843A4C07804F093321",
+      "Brand": "SteelSeries",
+      "Model": "Nova 3",
+      "Variant": "(StealthZ Pad)",
+      "Source": "gadgetry-headsets",
+      "File": "SteelSeries Nova 3 (StealthZ Pad)"
+    },
+    {
+      "Id": "374EF679EE2936AC39F87491",
+      "Brand": "ASUS",
+      "Model": "ROG Kithara",
+      "Variant": "(Stock Hybrid Pad)",
+      "Source": "gadgetry-headsets",
+      "File": "ASUS Kithara (Hybrid)"
+    },
+    {
+      "Id": "3775A3880F51245C7E2E43A2",
+      "Brand": "AceZone",
+      "Model": "A-Rise",
+      "Variant": "(Pro Gaming)",
+      "Source": "gadgetry-headsets",
+      "File": "AceZone A-Rise (Pro Gaming)"
+    },
+    {
+      "Id": "37C1D353CDD4D7DF65A409E7",
+      "Brand": "VZR Audio",
+      "Model": "Model One",
+      "Variant": "(2024 Unit)",
+      "Source": "gadgetry-headsets",
+      "File": "VZR Model One (2024)"
+    },
+    {
+      "Id": "37FAF64218E32E1F1239EE31",
+      "Brand": "Meze",
+      "Model": "Empyrean II",
+      "Variant": "(Elite Hybrid Pad)",
+      "Source": "gadgetry-headsets",
+      "File": "Meze Empyrean 2 (Elite Hybrid Pad)"
+    },
+    {
+      "Id": "38450BA985E295599BC55132",
+      "Brand": "HarmonicDyne",
+      "Model": "Athena",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "HarmonicDyne Athena"
+    },
+    {
+      "Id": "38B4F764BF097BF570A19547",
+      "Brand": "RIG",
+      "Model": "300 PRO HC",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "RIG 300 PRO HC"
+    },
+    {
+      "Id": "39A73CC0ACB84F4E7E821B7F",
+      "Brand": "KZ",
+      "Model": "Carol",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "KZ Carol"
+    },
+    {
+      "Id": "39C117407EDEA9B95B2E31FC",
+      "Brand": "HiFiMAN",
+      "Model": "HE1000SE",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Hifiman HE1000SE"
+    },
+    {
+      "Id": "39CEB82829FB7186364E907B",
+      "Brand": "ASUS",
+      "Model": "ROG Pelta",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "ASUS ROG Pelta"
+    },
+    {
+      "Id": "39E5DA1BB8640DD4640E9E07",
+      "Brand": "TINHIFI",
+      "Model": "C2",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "Tin Hifi C2"
+    },
+    {
+      "Id": "3A0B6192D3F24573B8E89702",
+      "Brand": "CrinEar",
+      "Model": "META",
+      "Variant": "(Silicone Tip)",
+      "Source": "gadgetry-iems",
+      "File": "CrinEar Meta (Silicone Tip)"
+    },
+    {
+      "Id": "3A7245944D4255110D61FD79",
+      "Brand": "Final Audio",
+      "Model": "TONALITE",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "final TONALITE"
+    },
+    {
+      "Id": "3AC0C4C5441C34190477F619",
+      "Brand": "Corsair",
+      "Model": "HS80 Max",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Corsair HS80 Max"
+    },
+    {
+      "Id": "3B6FC2E1932A2D1FE83BF460",
+      "Brand": "Sennheiser",
+      "Model": "Momentum 4",
+      "Variant": "(WC FreeZe - ANC On",
+      "Source": "gadgetry-headsets",
+      "File": "Sennheiser Momentum 4 (WC FreeZe - ANC On)"
+    },
+    {
+      "Id": "3B7FA9A0E89E25A63B7A53C3",
+      "Brand": "Logitech",
+      "Model": "G Pro X 2 LIGHTSPEED",
+      "Variant": "(Leatherette)",
+      "Source": "gadgetry-headsets",
+      "File": "Logitech G Pro X 2 LIGHTSPEED (Leatherette)"
+    },
+    {
+      "Id": "3C117E0F21220FB3CEA5AFE0",
+      "Brand": "Sennheiser",
+      "Model": "HD 490 Pro",
+      "Variant": "(Producing)",
+      "Source": "gadgetry-headsets",
+      "File": "Sennheiser HD 490 Pro (Producing)"
+    },
+    {
+      "Id": "3CB5CCC8D5C7536325D21F02",
+      "Brand": "LucidSound",
+      "Model": "LS50X",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "LucidSound LS50X"
+    },
+    {
+      "Id": "3DD3A20765F5ECC8C15BCD13",
+      "Brand": "Meze",
+      "Model": "Empyrean II",
+      "Variant": "(Duo Pad)",
+      "Source": "gadgetry-headsets",
+      "File": "Meze Empyrean 2 (Duo Pad)"
+    },
+    {
+      "Id": "3E7B3C6F0FCCE7956FF4D3D0",
+      "Brand": "Razer",
+      "Model": "BlackShark V2 Hyperspeed",
+      "Variant": "(Custom Flat EQ)",
+      "Source": "gadgetry-headsets",
+      "File": "Razer Blackshark V2 Hyperspeed (Custom Flat EQ)"
+    },
+    {
+      "Id": "3EB5150A4FB9450F3BD10FB1",
+      "Brand": "Astro",
+      "Model": "A50X",
+      "Variant": "(Default WC Freeze)",
+      "Source": "gadgetry-headsets",
+      "File": "Astro A50X (Default WC Freeze)"
+    },
+    {
+      "Id": "3EC1201E4594A26283F06777",
+      "Brand": "Xenns",
+      "Model": "Mangird Top Pro",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "Xenns Mangird Top Pro"
+    },
+    {
+      "Id": "3ED0EEFE243289E9898E2714",
+      "Brand": "HyperX",
+      "Model": "Cloud III Wireless S",
+      "Variant": "(StealthZ Pad)",
+      "Source": "gadgetry-headsets",
+      "File": "HyperX Cloud III Wireless S (StealthZ Pad)"
+    },
+    {
+      "Id": "3F28D434EE17584F6E98D3C1",
+      "Brand": "Turtle Beach",
+      "Model": "Stealth 700 Gen 3",
+      "Variant": "(SuperHuman Hearing at 30)",
+      "Source": "gadgetry-headsets",
+      "File": "Turtle Beach Stealth 700 Gen 3 (SHF 30)"
+    },
+    {
+      "Id": "3F3251B24F8FD5AD85F8DCE1",
+      "Brand": "Noble Audio",
+      "Model": "FoKus Apollo",
+      "Variant": "(Default EQ)",
+      "Source": "gadgetry-headsets",
+      "File": "Noble Fokus Apollo (Default)"
+    },
+    {
+      "Id": "3FB269D3357C0C2C993D7E8C",
+      "Brand": "Kiwi Ears",
+      "Model": "Atheia",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Kiwi Ears Atheia"
+    },
+    {
+      "Id": "4196A2143C977A05AAC0A997",
+      "Brand": "SJY",
+      "Model": "Horizon Closed Carbon",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "SJY Horizon Closed Carbon"
+    },
+    {
+      "Id": "41A1DF2A948781F2F6461BFC",
+      "Brand": "ZMF",
+      "Model": "Ori 3.0",
+      "Variant": "(Perf Suede Pad - No Plug)",
+      "Source": "gadgetry-headsets",
+      "File": "ZMF Ori 3 (Perf Suede Pad - No Plug)"
+    },
+    {
+      "Id": "41D2E41CA71558E106584F1C",
+      "Brand": "KZ",
+      "Model": "ZNA",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "KZ-ZNA"
+    },
+    {
+      "Id": "422C26CF9928F4F8E6204794",
+      "Brand": "Bose",
+      "Model": "QuietComfort Ultra",
+      "Variant": "(ANC On)",
+      "Source": "gadgetry-headsets",
+      "File": "Bose QuietComfort Ultra (ANC On)"
+    },
+    {
+      "Id": "42771FF9ED4036D8627C3939",
+      "Brand": "Astro",
+      "Model": "A50 Gen 5",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Astro A50 Gen 5"
+    },
+    {
+      "Id": "435CF3F3191B6CC55B789E2D",
+      "Brand": "HiFiMAN",
+      "Model": "HE-R9",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Hifiman HE-R9"
+    },
+    {
+      "Id": "44341407DF2466B5FCB2E46D",
+      "Brand": "Audeze",
+      "Model": "LCD-XC",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Audeze LCD-XC"
+    },
+    {
+      "Id": "44ADE68EE1215E1E3AF93661",
+      "Brand": "Topping",
+      "Model": "ArpegEar Hane",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "Topping ArpegEar Hane"
+    },
+    {
+      "Id": "45E10E57094356A5EC899793",
+      "Brand": "Astro",
+      "Model": "A50 Gen 4",
+      "Variant": "(WC Freeze)",
+      "Source": "gadgetry-headsets",
+      "File": "Astro A50 (WC Freeze)"
+    },
+    {
+      "Id": "460A1A8F3E67FFAB4659A617",
+      "Brand": "Moondrop",
+      "Model": "Dusk (2024, x Crinacle)",
+      "Variant": "(DAC-Harman)",
+      "Source": "gadgetry-iems",
+      "File": "Moondrop x Crin Dusk (DAC-Harman)"
+    },
+    {
+      "Id": "4650471B34D481898AC9D3D1",
+      "Brand": "Meze",
+      "Model": "Liric 2",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Meze Liric 2"
+    },
+    {
+      "Id": "469625E061A7C23109144FD5",
+      "Brand": "Turtle Beach",
+      "Model": "Stealth 700 Gen 3",
+      "Variant": "(Signature Sound)",
+      "Source": "gadgetry-headsets",
+      "File": "Turtle Beach Stealth 700 Gen 3"
+    },
+    {
+      "Id": "46CAFADBA3EDB1CD195A8FF6",
+      "Brand": "Dunu",
+      "Model": "x Gizaudio DaVinci",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "Dunu DaVinci"
+    },
+    {
+      "Id": "47A7EC853F76C61EAB437E1C",
+      "Brand": "Razer",
+      "Model": "BlackShark V2 Hyperspeed",
+      "Variant": "(Game EQ)",
+      "Source": "gadgetry-headsets",
+      "File": "Razer Blackshark V2 Hyperspeed (Game EQ)"
+    },
+    {
+      "Id": "47DE7B1040AA7EF62E45F5B2",
+      "Brand": "7Hz",
+      "Model": "Timeless",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "7Hz Timeless"
+    },
+    {
+      "Id": "4825BEF0BBFBB5B5F47B5DE1",
+      "Brand": "64 Audio",
+      "Model": "Volür",
+      "Variant": "(Grey m15)",
+      "Source": "gadgetry-iems",
+      "File": "64 Audio Volur (Grey m15)"
+    },
+    {
+      "Id": "485CAA74244279EB298F89AF",
+      "Brand": "Moondrop",
+      "Model": "Para",
+      "Variant": "(Hybrid Pad)",
+      "Source": "gadgetry-headsets",
+      "File": "Moondrop Para (Hybrid Pad)"
+    },
+    {
+      "Id": "499CDF11800E5CF8EFBDD61A",
+      "Brand": "SteelSeries",
+      "Model": "Arctis 1 Wireless",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "SteelSeries Arctis 1 Wireless"
+    },
+    {
+      "Id": "4A28A3A67A4EBEA9954ABCA0",
+      "Brand": "SteelSeries",
+      "Model": "Arctis Gamebuds",
+      "Variant": "(GT EQ)",
+      "Source": "gadgetry-iems",
+      "File": "SteelSeries Arctis Gamebuds (GT EQ)"
+    },
+    {
+      "Id": "4A4CACADC4806F7A4774EDF6",
+      "Brand": "Binary Acoustics",
+      "Model": "x Gizaudio Chopin",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "Binary Chopin"
+    },
+    {
+      "Id": "4A6B410369DC895A8A25DDBF",
+      "Brand": "HyperX",
+      "Model": "Cloud III Wireless",
+      "Variant": "(Optimizer EQ)",
+      "Source": "gadgetry-headsets",
+      "File": "HyperX Cloud III Wireless (Optimizer EQ)"
+    },
+    {
+      "Id": "4A7928730B157B34433E7585",
+      "Brand": "HEDD Audio",
+      "Model": "HEDDphone TWO",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "HEDDphone TWO"
+    },
+    {
+      "Id": "4BD804D6993E1AA5BF030DA9",
+      "Brand": "Simgot",
+      "Model": "EA1000",
+      "Variant": "(Gold Nozzle)",
+      "Source": "gadgetry-iems",
+      "File": "SIMGOT EA1000 (Gold Nozzle)"
+    },
+    {
+      "Id": "4E4095A180463B8651DF6616",
+      "Brand": "Truthear",
+      "Model": "Hexa",
+      "Variant": "(Large Bore tip)",
+      "Source": "gadgetry-iems",
+      "File": "Truthear Hexa (Large Bore tip)"
+    },
+    {
+      "Id": "4E529FDF81E8EB60DC4418C1",
+      "Brand": "HiFiMAN",
+      "Model": "Mini Shangri-La",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Hifiman Mini Shangri-La"
+    },
+    {
+      "Id": "4EAE878E098EE29D07EFCAF7",
+      "Brand": "Logitech",
+      "Model": "G435",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Logitech G435"
+    },
+    {
+      "Id": "4ED3F0E76AD0D2155B498AC8",
+      "Brand": "Moondrop",
+      "Model": "Para II",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Moondrop Para II"
+    },
+    {
+      "Id": "4EFD275762C6D848D1A1BA6F",
+      "Brand": "ZMF",
+      "Model": "Atrium Closed",
+      "Variant": "(Caldera Stock)",
+      "Source": "gadgetry-headsets",
+      "File": "ZMF Atrium Closed (Caldera Stock)"
+    },
+    {
+      "Id": "50A9363BDD8F0690CC2D2E9B",
+      "Brand": "Aful",
+      "Model": "Explorer",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "Aful Explorer"
+    },
+    {
+      "Id": "5172A605E51E6D813788640D",
+      "Brand": "beyerdynamic",
+      "Model": "DT 770 Pro X Limited Edition",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "beyerdynamic DT 770 Pro X Limited Edition"
+    },
+    {
+      "Id": "5181D3BCCED4E73C7A5D5B0F",
+      "Brand": "SteelSeries",
+      "Model": "Nova 1",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "SteelSeries Nova 1"
+    },
+    {
+      "Id": "5192E92117A01FA345870D4F",
+      "Brand": "Razer",
+      "Model": "BlackShark V2 Pro (2023)",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Razer Blackshark V2 Pro 2023"
+    },
+    {
+      "Id": "51C2C5E7F1FDE30943218ECA",
+      "Brand": "Moondrop",
+      "Model": "Ultrasonic",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "Moondrop Ultrasonic"
+    },
+    {
+      "Id": "51DCEF4D24FB8FDD7A97E2F1",
+      "Brand": "Razer",
+      "Model": "Kraken V4 Pro",
+      "Variant": "(Movie)",
+      "Source": "gadgetry-headsets",
+      "File": "Razer Kraken V4 Pro (Movie)"
+    },
+    {
+      "Id": "51F5F2317BE2DF0B663F2EC4",
+      "Brand": "Simgot",
+      "Model": "EW100",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "SIMGOT EW100 Shark"
+    },
+    {
+      "Id": "52023E1E1AE50410C3620A17",
+      "Brand": "beyerdynamic",
+      "Model": "MMX 330 Pro",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "beyerdynamic MMX 330 Pro"
+    },
+    {
+      "Id": "52044C5565381DB18F560EC9",
+      "Brand": "Audeze",
+      "Model": "Maxwell 2",
+      "Variant": "(Audeze - Launch Firmware)",
+      "Source": "gadgetry-headsets",
+      "File": "Audeze Maxwell 2 (Audeze)"
+    },
+    {
+      "Id": "525C1C36CD4521EB6EFCC1AC",
+      "Brand": "EPOS",
+      "Model": "H6PRO Open back",
+      "Variant": "(Dekoni Midnight)",
+      "Source": "gadgetry-headsets",
+      "File": "EPOS H6PRO Open (Dekoni Midnight)"
+    },
+    {
+      "Id": "52CD1531DE7A7E6A3FEE79A4",
+      "Brand": "VZR Audio",
+      "Model": "Model One",
+      "Variant": "(OG)",
+      "Source": "gadgetry-headsets",
+      "File": "VZR Model One (OG)"
+    },
+    {
+      "Id": "52D5F521DD0D3F3EC7824098",
+      "Brand": "Simgot",
+      "Model": "ET142",
+      "Variant": "(Purple Nozzle)",
+      "Source": "gadgetry-iems",
+      "File": "Simgot ET142 (Purple Nozzle)"
+    },
+    {
+      "Id": "53BAB7F6232B8AD2EA0FF7C8",
+      "Brand": "SteelSeries",
+      "Model": "Nova Pro Wireless",
+      "Variant": "(WC Freeze Pad)",
+      "Source": "gadgetry-headsets",
+      "File": "SteelSeries Nova Pro Wireless (WC Freeze Pad)"
+    },
+    {
+      "Id": "53D8637199704CC971ABBB75",
+      "Brand": "Yanyin",
+      "Model": "Canon Pro",
+      "Variant": "(DDD)",
+      "Source": "gadgetry-iems",
+      "File": "Yanyin Canon Pro (DDD)"
+    },
+    {
+      "Id": "54375C7AA3CF4BE497B81FB2",
+      "Brand": "EPOS",
+      "Model": "H6PRO Closed Back",
+      "Variant": "(WC Freeze)",
+      "Source": "gadgetry-headsets",
+      "File": "EPOS H6PRO Closed (WC Freeze)"
+    },
+    {
+      "Id": "547AB4C2509756D6B019575F",
+      "Brand": "Audeze",
+      "Model": "Maxwell",
+      "Variant": "(Immersive Preset)",
+      "Source": "gadgetry-headsets",
+      "File": "Audeze Maxwell (Immersive Preset)"
+    },
+    {
+      "Id": "54F0232EE5D6DE1FB66EFE92",
+      "Brand": "SteelSeries",
+      "Model": "Nova Pro Wireless",
+      "Variant": "(GTxWC Stealth ANC)",
+      "Source": "gadgetry-headsets",
+      "File": "SteelSeries Nova Pro Wireless (GT Stealth ANC)"
+    },
+    {
+      "Id": "5511313D4FF9039A6883D37E",
+      "Brand": "Juzear",
+      "Model": "x Z Reviews Defiant",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "Juzear Defiant"
+    },
+    {
+      "Id": "556D5A518DC2AC05534B2A80",
+      "Brand": "XTRFY",
+      "Model": "H1",
+      "Variant": "(USB DAC)",
+      "Source": "gadgetry-headsets",
+      "File": "XTRFY H1 (USB DAC)"
+    },
+    {
+      "Id": "56491F031CFDD71509D76713",
+      "Brand": "Turtle Beach",
+      "Model": "Elite Atlas Aero (old)",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Turtle Beach Elite Atlas Aero"
+    },
+    {
+      "Id": "56EF6BEE4D19C868268050AD",
+      "Brand": "Simgot",
+      "Model": "SuperMix 4",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "SIMGOT SuperMix 4"
+    },
+    {
+      "Id": "57AA370601A71A3A35F1AAF6",
+      "Brand": "Auribus Acoustics",
+      "Model": "Sierra",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Auribus Acoustics Sierra"
+    },
+    {
+      "Id": "5901B259B866C90CC8FDF073",
+      "Brand": "Yanyin",
+      "Model": "Canon II",
+      "Variant": "(switch up-down)",
+      "Source": "gadgetry-iems",
+      "File": "Yanyin Canon II ud"
+    },
+    {
+      "Id": "59804B70C3506F2AA5F0EAAB",
+      "Brand": "Astro",
+      "Model": "A50X",
+      "Variant": "(Default Gen4 Pad)",
+      "Source": "gadgetry-headsets",
+      "File": "Astro A50X (Default Gen4 Pad)"
+    },
+    {
+      "Id": "59EAE67EEE0117BD8D1C92F2",
+      "Brand": "EPZ",
+      "Model": "G10",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "EPZ G10"
+    },
+    {
+      "Id": "59F9EF20F86899F4C9367D48",
+      "Brand": "AceZone",
+      "Model": "A-Spire Wireless",
+      "Variant": "(Immersive)",
+      "Source": "gadgetry-headsets",
+      "File": "AceZone A-Spire Wireless (Immersive)"
+    },
+    {
+      "Id": "5A0553E71E736763D4BA1FF6",
+      "Brand": "Sennheiser",
+      "Model": "HD 620S",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Sennheiser HD 620S"
+    },
+    {
+      "Id": "5A4211C61FA24B7760DB4C84",
+      "Brand": "HyperX",
+      "Model": "CloudX",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "HyperX CloudX"
+    },
+    {
+      "Id": "5AC93975FC67F1EFA4E9D497",
+      "Brand": "Audeze",
+      "Model": "LCD-S20",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Audeze LCD-S20"
+    },
+    {
+      "Id": "5AE1402779B0E7925C6C2DA0",
+      "Brand": "ZMF",
+      "Model": "Bokeh",
+      "Variant": "(Protein Pad)",
+      "Source": "gadgetry-headsets",
+      "File": "ZMF Bokeh (Protein Pad)"
+    },
+    {
+      "Id": "5B38CC35DC23236663C6F5D0",
+      "Brand": "Audeze",
+      "Model": "LCD-GX",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Audeze LCD-GX"
+    },
+    {
+      "Id": "5B7D113C914520835D91FFD9",
+      "Brand": "EPOS",
+      "Model": "H6PRO Open back",
+      "Variant": "(Stock pad)",
+      "Source": "gadgetry-headsets",
+      "File": "EPOS H6PRO Open (Stock pad)"
+    },
+    {
+      "Id": "5C0270425FAB922A32DD1F4B",
+      "Brand": "PDP",
+      "Model": "VICTRIX PRO AF",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "PDP VITRIX PRO AF"
+    },
+    {
+      "Id": "5C1A3E9B17ED057BD960A39A",
+      "Brand": "Meze",
+      "Model": "Elite",
+      "Variant": "(Hybrid Pad)",
+      "Source": "gadgetry-headsets",
+      "File": "Meze Elite (Hybrid Pad)"
+    },
+    {
+      "Id": "5CC4B93BFFA2B9B3220933E2",
+      "Brand": "HiFiMAN",
+      "Model": "Arya Stealth",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Hifiman Arya Stealth"
+    },
+    {
+      "Id": "5D00FD5716488C16126FC287",
+      "Brand": "Sennheiser",
+      "Model": "IE 600",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "Sennheiser IE 600"
+    },
+    {
+      "Id": "5D493B6482ABE37E36303480",
+      "Brand": "Koss",
+      "Model": "Porta Pro Classic",
+      "Variant": "(Yaxi Pad)",
+      "Source": "gadgetry-headsets",
+      "File": "KOSS Porta Pro Classic (Yaxi Pad)"
+    },
+    {
+      "Id": "5E0B605A8F34479CF33B4D87",
+      "Brand": "Audio-Technica",
+      "Model": "ATH-R30x",
+      "Variant": "(Refine Pad)",
+      "Source": "gadgetry-headsets",
+      "File": "Audio-Technica ATH-R30X (Refine Pad)"
+    },
+    {
+      "Id": "5E60B2935B445941EFC78D16",
+      "Brand": "ThieAudio",
+      "Model": "Monarch MKII",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "ThieAudio Monarch MKII"
+    },
+    {
+      "Id": "5E8C59DD6F9D0B8AEA2C3FC8",
+      "Brand": "beyerdynamic",
+      "Model": "DT 1990 Pro MKII",
+      "Variant": "(Producing Pad)",
+      "Source": "gadgetry-headsets",
+      "File": "beyerdynamic DT 1990 Pro MKII (Producing Pad)"
+    },
+    {
+      "Id": "5E9A4A68A71EF49DCA80D1AB",
+      "Brand": "TINHIFI",
+      "Model": "C0",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "Tin Hifi C0"
+    },
+    {
+      "Id": "5EAE510D167CD005D4833BE5",
+      "Brand": "Focal",
+      "Model": "Hadenys",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Focal Hadenys"
+    },
+    {
+      "Id": "5ECDDBACDC0333FC4D138F72",
+      "Brand": "HyperX",
+      "Model": "Cloud III",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "HyperX Cloud III"
+    },
+    {
+      "Id": "5F21E8F1339E7DFDBAA71768",
+      "Brand": "ZMF",
+      "Model": "Bokeh",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "ZMF Bokeh"
+    },
+    {
+      "Id": "5F472E42BE01289CA59730A7",
+      "Brand": "Aful",
+      "Model": "MagicOne",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "Aful MagicOne"
+    },
+    {
+      "Id": "5F6C16840739BD1AA4669CBB",
+      "Brand": "Truthear",
+      "Model": "Zero Red",
+      "Variant": "(w Impedance Adapter)",
+      "Source": "gadgetry-iems",
+      "File": "Truthear Zero Red (w Impedance Adapter)"
+    },
+    {
+      "Id": "5F7508CCD1249119822D74EE",
+      "Brand": "Kiwi Ears",
+      "Model": "Altruva",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Kiwi Ears Altruva"
+    },
+    {
+      "Id": "6007FAFA64E0D9B03D551809",
+      "Brand": "AceZone",
+      "Model": "A-Blaze",
+      "Variant": "(ANC On - AZ Gaming/Flat)",
+      "Source": "gadgetry-headsets",
+      "File": "AceZone A-Blaze - Flat, ANC On"
+    },
+    {
+      "Id": "607606334F8AD5F1B392303B",
+      "Brand": "Turtle Beach",
+      "Model": "Atlas 200",
+      "Variant": "(DAC - Bass Boost Preset)",
+      "Source": "gadgetry-headsets",
+      "File": "Turtle Beach Atlas 200 (Bass Boost)"
+    },
+    {
+      "Id": "60F2B439C783DEA89B521CA9",
+      "Brand": "Astro",
+      "Model": "A30 Gen 2",
+      "Variant": "(Immersive + WC Freeze",
+      "Source": "gadgetry-headsets",
+      "File": "Astro A30 Gen 2 (Immersive + WC Freeze)"
+    },
+    {
+      "Id": "61552646F130F6DBA7577666",
+      "Brand": "Philips",
+      "Model": "Fidelio X2HR ",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Philips Fidelio X2HR"
+    },
+    {
+      "Id": "61A22A672CB3C0967128C0DE",
+      "Brand": "ZMF",
+      "Model": "Bokeh",
+      "Variant": "(Suede Pad)",
+      "Source": "gadgetry-headsets",
+      "File": "ZMF Bokeh (Suede Pad)"
+    },
+    {
+      "Id": "6284D5F7BC940A4578EDD850",
+      "Brand": "LucidSound",
+      "Model": "LS100X",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "LucidSound LS100X"
+    },
+    {
+      "Id": "62C9641315FDEB346B59D0F3",
+      "Brand": "Simgot",
+      "Model": "EP5",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Simgot EP5"
+    },
+    {
+      "Id": "62EDD6CCB5E0F87F41AE9F0D",
+      "Brand": "FiiO",
+      "Model": "FT7",
+      "Variant": "(Perforated Leather Pad)",
+      "Source": "gadgetry-headsets",
+      "File": "FiiO FT7 (Perf Leather)"
+    },
+    {
+      "Id": "631C9A6DDC1CFA2DCDCD6081",
+      "Brand": "Logitech",
+      "Model": "G432",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Logitech G432"
+    },
+    {
+      "Id": "63A6A96A1BB87CDFED4DC356",
+      "Brand": "Meze",
+      "Model": "99 Classics",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Meze 99 Classics"
+    },
+    {
+      "Id": "63FF7CD5117C52ED3DA0DB2E",
+      "Brand": "Meze",
+      "Model": "105 AER",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Meze 105 AER"
+    },
+    {
+      "Id": "642E20F882CCC7B9A94FD527",
+      "Brand": "Aful",
+      "Model": "Performer 5+2",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "Aful Performer 5+2"
+    },
+    {
+      "Id": "6432F33C667B38B94DEE1875",
+      "Brand": "HyperX",
+      "Model": "Cloud Jet",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "HyperX Cloud Jet"
+    },
+    {
+      "Id": "6471EA1C1DD5028654BAE719",
+      "Brand": "Juzear",
+      "Model": "81T",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "Juzear 81T"
+    },
+    {
+      "Id": "6560866885852344A16A3E98",
+      "Brand": "Turtle Beach",
+      "Model": "Atlas Air",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Turtle Beach Atlas Air"
+    },
+    {
+      "Id": "6579B1EB8192F79B40820E60",
+      "Brand": "Hifi For All",
+      "Model": "Dahlia",
+      "Variant": "(Balanced Ring)",
+      "Source": "gadgetry-headsets",
+      "File": "HFA Dahlia (Balanced Ring)"
+    },
+    {
+      "Id": "67B9C45BB5ADA5CAAF7ADCF5",
+      "Brand": "RIG",
+      "Model": "x WC 600 PRO HS",
+      "Variant": "(Stock FPS EQ)",
+      "Source": "gadgetry-headsets",
+      "File": "RIG x WC 600 Pro HS (FPS)"
+    },
+    {
+      "Id": "67DEA0253D977F39B77DEF26",
+      "Brand": "Logitech",
+      "Model": "G535",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Logitech G535"
+    },
+    {
+      "Id": "67F25ED56F84230848D15920",
+      "Brand": "Roccat",
+      "Model": "Elo 7.1 Air",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Roccat Elo 7.1 Air"
+    },
+    {
+      "Id": "680BA87C3C02EEF0634D748A",
+      "Brand": "SteelSeries",
+      "Model": "Nova 5",
+      "Variant": "(WC StealthZ)",
+      "Source": "gadgetry-headsets",
+      "File": "SteelSeries Nova 5 (WC StealthZ)"
+    },
+    {
+      "Id": "68171D88FAAA7C26A153E676",
+      "Brand": "OoopusX",
+      "Model": "Op.22",
+      "Variant": "Bass - Solid Circle)",
+      "Source": "gadgetry-iems",
+      "File": "OoopusX Op.22 (Bass - Solid Circle)"
+    },
+    {
+      "Id": "682E39049CB1987D3B9FC25F",
+      "Brand": "RIG",
+      "Model": "900 MAX HX",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "RIG 900 MAX HX"
+    },
+    {
+      "Id": "68309AFC64235F249EE3394C",
+      "Brand": "Kiwi Ears",
+      "Model": "Aether",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "Kiwi Ears Aether"
+    },
+    {
+      "Id": "6849A48710E7B59D1A726C8B",
+      "Brand": "Razer",
+      "Model": "Kraken V4 Pro",
+      "Variant": "(Game)",
+      "Source": "gadgetry-headsets",
+      "File": "Razer Kraken V4 Pro (Game)"
+    },
+    {
+      "Id": "686C89905A9B7783DB915713",
+      "Brand": "V-Moda",
+      "Model": "Crossfade 3",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "V-Moda Crossfade 3"
+    },
+    {
+      "Id": "68B183191D708CFA24E05C7A",
+      "Brand": "Meze",
+      "Model": "99 Classics V2",
+      "Variant": "(No Foam)",
+      "Source": "gadgetry-headsets",
+      "File": "Meze 99 Classics V2"
+    },
+    {
+      "Id": "68C7F839FD18A519F055E4C8",
+      "Brand": "KZ",
+      "Model": "ZEX",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "KZ ZEX"
+    },
+    {
+      "Id": "68D02455CE26E5F7B603B536",
+      "Brand": "Simgot",
+      "Model": "EM6L",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "SIMGOT EM6L"
+    },
+    {
+      "Id": "68E6752E3799F0DA1ABDC8BE",
+      "Brand": "JBL",
+      "Model": "Quantum 910X",
+      "Variant": "(Flat EQ)",
+      "Source": "gadgetry-headsets",
+      "File": "JBL Quantum 910X (Flat EQ)"
+    },
+    {
+      "Id": "699701324012F93EAC628C1A",
+      "Brand": "Astro",
+      "Model": "A40 Gen 4",
+      "Variant": "(stock pad)",
+      "Source": "gadgetry-headsets",
+      "File": "Astro A40 (stock pad)"
+    },
+    {
+      "Id": "699B969E14EBEE22899356DC",
+      "Brand": "Aune",
+      "Model": "SR7000",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Aune SR7000"
+    },
+    {
+      "Id": "6A0A8EEE6D6D988A68F6D51C",
+      "Brand": "Astro",
+      "Model": "A50 Gen 4",
+      "Variant": "(stock pad)",
+      "Source": "gadgetry-headsets",
+      "File": "Astro A50 (stock pad)"
+    },
+    {
+      "Id": "6ACBF6DFEE4D3B5D65DE3B2A",
+      "Brand": "Philips",
+      "Model": "SHP9500",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Philips SHP9500"
+    },
+    {
+      "Id": "6BA406438ECA397CA2AB1365",
+      "Brand": "64 Audio",
+      "Model": "U4s",
+      "Variant": "(Gold m12)",
+      "Source": "gadgetry-iems",
+      "File": "64 Audio U4s (Gold m12)"
+    },
+    {
+      "Id": "6BBDAE1558DEE0962911545E",
+      "Brand": "Turtle Beach",
+      "Model": "Airlite Fit",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Turtle Beach Airlite Fit"
+    },
+    {
+      "Id": "6CAABFECB74C83279F564CD8",
+      "Brand": "Razer",
+      "Model": "BlackShark V2 Pro (2023)",
+      "Variant": "(WC Freeze Pad)",
+      "Source": "gadgetry-headsets",
+      "File": "Razer Blackshark V2 Pro 2023 (WC Freeze)"
+    },
+    {
+      "Id": "6CB7D126A6EF9CBF21ED8AA4",
+      "Brand": "Kiwi Ears",
+      "Model": "Orchestra Lite",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "Kiwi Ears Orchestra Lite"
+    },
+    {
+      "Id": "6CC3FC057F50B57165E2E424",
+      "Brand": "Corsair",
+      "Model": "HS55 Wireless Core",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Corsair HS55 Wireless Core"
+    },
+    {
+      "Id": "6CED32C999E9F546D18E9659",
+      "Brand": "Kiwi Ears",
+      "Model": "Atheia",
+      "Variant": "(WickedCushions HyperX StealthZ Pad)",
+      "Source": "gadgetry-headsets",
+      "File": "Kiwi Ears Atheia (HyperX StealthZ Pad)"
+    },
+    {
+      "Id": "6CFF498D655EADB5D2FAC6E6",
+      "Brand": "FiiO",
+      "Model": "FT1",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "FiiO FT1"
+    },
+    {
+      "Id": "6D3AA886A4FF18D80E9702C1",
+      "Brand": "Meze",
+      "Model": "Empyrean II",
+      "Variant": "(Elite Suede Pad)",
+      "Source": "gadgetry-headsets",
+      "File": "Meze Empyrean 2 (Elite Suede Pad)"
+    },
+    {
+      "Id": "6D42463AFEBD319835472920",
+      "Brand": "AKG",
+      "Model": "K371",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "AKG K371"
+    },
+    {
+      "Id": "6D7B263BFA40E76D96F42B0D",
+      "Brand": "Corsair",
+      "Model": "HS80 Max",
+      "Variant": "(WC Freeze)",
+      "Source": "gadgetry-headsets",
+      "File": "Corsair HS80 Max (WC Freeze)"
+    },
+    {
+      "Id": "6E50AE62246A1181CF1DCAF8",
+      "Brand": "FiiO",
+      "Model": "FT3",
+      "Variant": "(Protein Leather Pad)",
+      "Source": "gadgetry-headsets",
+      "File": "FiiO FT3 (Protein Leather Pad)"
+    },
+    {
+      "Id": "6E6587B4BBB367D76143972E",
+      "Brand": "Moondrop",
+      "Model": "Concerto",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "Moondrop Concerto"
+    },
+    {
+      "Id": "6E788EC9CC709A5E6E36A213",
+      "Brand": "Fostex",
+      "Model": "TH808",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Fostex TH808"
+    },
+    {
+      "Id": "6EB82BCAE5DFE02AB43A97BC",
+      "Brand": "Moondrop",
+      "Model": "Blessing 2 Dusk (x Crinacle)",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "Moondrop Blessing2 Dusk"
+    },
+    {
+      "Id": "6EF24C8618FB048DD31C846E",
+      "Brand": "Westone",
+      "Model": "Mach 60",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "Westone Mach 60"
+    },
+    {
+      "Id": "6F3B6AD94965A8C0AB7FCBDE",
+      "Brand": "beyerdynamic",
+      "Model": "DT 990 Pro X",
+      "Variant": "(2nd Unit)",
+      "Source": "gadgetry-headsets",
+      "File": "beyerdynamic DT 990 Pro X (2nd unit)"
+    },
+    {
+      "Id": "6FAC6BC7EFC21380D943EDED",
+      "Brand": "Logitech",
+      "Model": "G522",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Logitech G522"
+    },
+    {
+      "Id": "70886FBC55B3F3046979438C",
+      "Brand": "FiiO",
+      "Model": "FT5",
+      "Variant": "(Protein Leather Pad)",
+      "Source": "gadgetry-headsets",
+      "File": "FiiO FT5 (Protein Leather Pad)"
+    },
+    {
+      "Id": "70EB1A4E1C09635E5C71992B",
+      "Brand": "SteelSeries",
+      "Model": "Arctis Gamebuds",
+      "Variant": "(Flat)",
+      "Source": "gadgetry-iems",
+      "File": "SteelSeries Arctis Gamebuds (Flat)"
+    },
+    {
+      "Id": "710026A6BB270E9190C148D0",
+      "Brand": "Corsair",
+      "Model": "HS65 Wireless",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Corsair HS65 Wireless"
+    },
+    {
+      "Id": "713DF3EDD4E5332224B5568A",
+      "Brand": "Astro",
+      "Model": "A50X",
+      "Variant": "(WC Freeze GT Tune)",
+      "Source": "gadgetry-headsets",
+      "File": "Astro A50X (WC Freeze GT Tune)"
+    },
+    {
+      "Id": "7218F3F3B1767C2EEDFE0FCC",
+      "Brand": "SteelSeries",
+      "Model": "Nova Elite",
+      "Variant": "(WC Freeze Pad - ANC)",
+      "Source": "gadgetry-headsets",
+      "File": "SteelSeries Nova Elite (WC Freeze Pad - ANC)"
+    },
+    {
+      "Id": "7232CB252106150E3BC05340",
+      "Brand": "PlayStation",
+      "Model": "Pulse Elite",
+      "Variant": "(WC Freeze)",
+      "Source": "gadgetry-headsets",
+      "File": "PlayStation Pulse Elite (WC Freeze)"
+    },
+    {
+      "Id": "7254962616B6AF50127D91D0",
+      "Brand": "64 Audio",
+      "Model": "U4s",
+      "Variant": "(Grey m15)",
+      "Source": "gadgetry-iems",
+      "File": "64 Audio U4s (Grey m15)"
+    },
+    {
+      "Id": "72920BE657077932D1322314",
+      "Brand": "HyperX",
+      "Model": "Cloud Core Wireless",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "HyperX Cloud Core Wireless"
+    },
+    {
+      "Id": "73289EB6A0DB787FCF1CEF4D",
+      "Brand": "SteelSeries",
+      "Model": "Nova Elite",
+      "Variant": "(GTxWC StealthZ Pad - ANC)",
+      "Source": "gadgetry-headsets",
+      "File": "SteelSeries Nova Elite (WC StealthZ Pad - ANC)"
+    },
+    {
+      "Id": "734F144EA2F78DC95AA28C9F",
+      "Brand": "HiFiMAN",
+      "Model": "Ananda Unveiled",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Hifiman Ananda Unveiled"
+    },
+    {
+      "Id": "73591FA18B068693C863839D",
+      "Brand": "Razer",
+      "Model": "Barracuda X 2022",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Razer Barracuda X 2022"
+    },
+    {
+      "Id": "73968999822A52995457CDF7",
+      "Brand": "Koss",
+      "Model": "Porta Pro Classic",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "KOSS Porta Pro Classic"
+    },
+    {
+      "Id": "7402E73C885CFD89806895BB",
+      "Brand": "HiFiMAN",
+      "Model": "Susvara Unveiled",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Hifiman Susvara Unveiled"
+    },
+    {
+      "Id": "7472E44243C4552ADB804DFF",
+      "Brand": "HyperX",
+      "Model": "Cloud III Wireless",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "HyperX Cloud III Wireless"
+    },
+    {
+      "Id": "74A6CAB695218F3482A891CE",
+      "Brand": "7Hz",
+      "Model": "Salnotes x Crinacle Dioko",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "7hz Dioko"
+    },
+    {
+      "Id": "74B247AC45060F8AC836CAFD",
+      "Brand": "Razer",
+      "Model": "BlackShark V2 Hyperspeed",
+      "Variant": "(Music EQ)",
+      "Source": "gadgetry-headsets",
+      "File": "Razer Blackshark V2 Hyperspeed (Music EQ)"
+    },
+    {
+      "Id": "75289612E5AA9B5117FE4572",
+      "Brand": "Meze",
+      "Model": "Elite",
+      "Variant": "(Suede Pad)",
+      "Source": "gadgetry-headsets",
+      "File": "Meze Elite (Suede Pad)"
+    },
+    {
+      "Id": "754048A43CBBD9B7A9F05E53",
+      "Brand": "Audio-Technica",
+      "Model": "ATH-ADX7000",
+      "Variant": "(Suede Pad)",
+      "Source": "gadgetry-headsets",
+      "File": "Audio-Technica ATH-ADX7000 (Suede)"
+    },
+    {
+      "Id": "75926B7C289FA651BBF56EF8",
+      "Brand": "Moondrop",
+      "Model": "Dusk (2024, x Crinacle)",
+      "Variant": "(Analog)",
+      "Source": "gadgetry-iems",
+      "File": "Moondrop x Crin Dusk (Analog)"
+    },
+    {
+      "Id": "7602D024244AFD1F3A9F9FD8",
+      "Brand": "AceZone",
+      "Model": "A-Rise",
+      "Variant": "(Flat)",
+      "Source": "gadgetry-headsets",
+      "File": "AceZone A-Rise (Flat)"
+    },
+    {
+      "Id": "761C6636795EE6A6C113BB8F",
+      "Brand": "Turtle Beach",
+      "Model": "Stealth 600 Gen 2 Max",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Turtle Beach Stealth 600 G2 Max"
+    },
+    {
+      "Id": "768B92BB4FD7B655FD2D1E75",
+      "Brand": "Softears",
+      "Model": "Volume S",
+      "Variant": "(Switch - High Impedance)",
+      "Source": "gadgetry-iems",
+      "File": "Softears Volume S High-Impedance"
+    },
+    {
+      "Id": "76A7913EFCD99D846B0A5B53",
+      "Brand": "Roccat",
+      "Model": "Syn Max Air",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Roccat Syn Max Air"
+    },
+    {
+      "Id": "774D35E555564BC7AADE5B1A",
+      "Brand": "Turtle Beach",
+      "Model": "Atlas 200",
+      "Variant": "(DAC - Treble and Bass Boost Preset)",
+      "Source": "gadgetry-headsets",
+      "File": "Turtle Beach Atlas 200 (Treble and Bass Boost)"
+    },
+    {
+      "Id": "77A41656DFEA179ABD9F9C35",
+      "Brand": "Sennheiser",
+      "Model": "HD 6XX (DROP)",
+      "Variant": "(WickedCushions FreeZe Pad)",
+      "Source": "gadgetry-headsets",
+      "File": "Sennheiser HD 6XX (WC Freeze pad)"
+    },
+    {
+      "Id": "77A781E8592EA3C04A7BB8BF",
+      "Brand": "Turtle Beach",
+      "Model": "Stealth 700 Gen 3",
+      "Variant": "(Bass and Treble)",
+      "Source": "gadgetry-headsets",
+      "File": "Turtle Beach Stealth 700 Gen 3 (B and T)"
+    },
+    {
+      "Id": "77BCD5396E4A0B35B0B245B3",
+      "Brand": "Snowsky",
+      "Model": "Wind",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Snowsky Wind"
+    },
+    {
+      "Id": "78663F7B2CC3CF00915D8296",
+      "Brand": "SteelSeries",
+      "Model": "Nova Pro Wireless",
+      "Variant": "(GTxWC Stealthz No ANC)",
+      "Source": "gadgetry-headsets",
+      "File": "SteelSeries Nova Pro Wireless (GT Stealth No ANC)"
+    },
+    {
+      "Id": "7959845FE373AEBCD7EDCF80",
+      "Brand": "KZ",
+      "Model": "Xtra",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "KZ Xtra"
+    },
+    {
+      "Id": "795B0535217CB391946C3233",
+      "Brand": "Drop",
+      "Model": "+ Hifiman HE-4xx",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Drop + Hifiman HE-4xx"
+    },
+    {
+      "Id": "796EF0FB127BD08929120C34",
+      "Brand": "ZMF",
+      "Model": "Caldera Closed",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "ZMF Caldera Closed"
+    },
+    {
+      "Id": "79CD493C322DEA2EC50E0006",
+      "Brand": "HyperX",
+      "Model": "Cloud III Wireless",
+      "Variant": "(WC StealthZ Pad)",
+      "Source": "gadgetry-headsets",
+      "File": "HyperX Cloud III Wireless (StealthZ Pad)"
+    },
+    {
+      "Id": "79DEAA2A42F4E0EFB21A0785",
+      "Brand": "Yanyin",
+      "Model": "Canon Pro",
+      "Variant": "(UDU)",
+      "Source": "gadgetry-iems",
+      "File": "Yanyin Canon Pro (UDU)"
+    },
+    {
+      "Id": "7A0F4C4D46331B3052E64926",
+      "Brand": "Razer",
+      "Model": "Barracuda Pro",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Razer Barracuda Pro"
+    },
+    {
+      "Id": "7AA52D99D948A10AA67B0182",
+      "Brand": "beyerdynamic",
+      "Model": "DT 270 Pro",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "beyerdynamic DT 270 Pro"
+    },
+    {
+      "Id": "7AE31EF564B5CDD9AAF6655E",
+      "Brand": "Audio-Technica",
+      "Model": "ATH-G1WL",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Audio-Technica ATH-G1WL"
+    },
+    {
+      "Id": "7B548A1E00156DBA47A269A7",
+      "Brand": "Moondrop",
+      "Model": "Chu II",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "Moondrop Chu 2"
+    },
+    {
+      "Id": "7C34E8F69795749EB2E313E7",
+      "Brand": "Softears",
+      "Model": "Studio4",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "Softears Studio4"
+    },
+    {
+      "Id": "7C81B7E205B470E5414B0013",
+      "Brand": "RIG",
+      "Model": "600 PRO HX",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "RIG 600 PRO HX"
+    },
+    {
+      "Id": "7E49DA7136F4BE158D97A797",
+      "Brand": "SteelSeries",
+      "Model": "Nova 7",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "SteelSeries Nova 7"
+    },
+    {
+      "Id": "7F0A3BE3D43652624C6803A5",
+      "Brand": "Fosi Audio",
+      "Model": "i5",
+      "Variant": "(with Ring Seal Kit Installed)",
+      "Source": "gadgetry-headsets",
+      "File": "Fosi i5 (ring seal kit installed)"
+    },
+    {
+      "Id": "7F2D647A14CF930069B4C3E1",
+      "Brand": "Sennheiser",
+      "Model": "IE 300",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "Sennheiser IE 300"
+    },
+    {
+      "Id": "7F3FEFE8E46E97D4FE05FBB4",
+      "Brand": "CrinEar",
+      "Model": "META",
+      "Variant": "(Foam Tip)",
+      "Source": "gadgetry-iems",
+      "File": "CrinEar Meta (Foam Tip)"
+    },
+    {
+      "Id": "7FF8FF7CA7FB79EBB9BC3570",
+      "Brand": "Meze",
+      "Model": "99 Neo",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Meze 99 Neo"
+    },
+    {
+      "Id": "806471017BF6C174EA221A87",
+      "Brand": "Audio-Technica",
+      "Model": "ATH-GDL3",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Audio-Technica ATH-GDL3"
+    },
+    {
+      "Id": "80BE2C869A18EC8F2360C52D",
+      "Brand": "Dunu",
+      "Model": "Glacier",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "Dunu Glacier"
+    },
+    {
+      "Id": "8101D69FC55750F84C3D1800",
+      "Brand": "Turtle Beach",
+      "Model": "Stealth 700 Gen 2 Max",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Turtle Beach Stealth 700 Gen 2 Max"
+    },
+    {
+      "Id": "813DAC8A323482F27B3BA5D5",
+      "Brand": "Master & Dynamic",
+      "Model": "MG20",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Master and Dynamic MG20"
+    },
+    {
+      "Id": "81C55D8D6E3EFAE9E4B677EB",
+      "Brand": "SteelSeries",
+      "Model": "Nova Elite",
+      "Variant": "(Stock Pad - ANC Off)",
+      "Source": "gadgetry-headsets",
+      "File": "SteelSeries Nova Elite"
+    },
+    {
+      "Id": "8248960440181AFA3C84F49B",
+      "Brand": "Focal",
+      "Model": "x Massdrop Elex",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Focal x Massdrop Elex"
+    },
+    {
+      "Id": "82C75FD91D99A3F0B6004643",
+      "Brand": "Sennheiser",
+      "Model": "Momentum 4",
+      "Variant": "(WC FreeZe - ANC Off)",
+      "Source": "gadgetry-headsets",
+      "File": "Sennheiser Momentum 4 (WC FreeZe - ANC Off)"
+    },
+    {
+      "Id": "83E099DBBED9E07BB0C0068E",
+      "Brand": "ThieAudio",
+      "Model": "Oracle MKIII",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "ThieAudio Oracle MKIII"
+    },
+    {
+      "Id": "84AF1F9142651A115F5CFBFE",
+      "Brand": "beyerdynamic",
+      "Model": "DT 1990 Pro MKII",
+      "Variant": "(Mixing Pad)",
+      "Source": "gadgetry-headsets",
+      "File": "beyerdynamic DT 1990 Pro MKII (Mixing Pad)"
+    },
+    {
+      "Id": "84E61E4F2FBE5D19B2BD2B00",
+      "Brand": "SteelSeries",
+      "Model": "Nova Elite",
+      "Variant": "(WC Freeze Pad - ANC Off)",
+      "Source": "gadgetry-headsets",
+      "File": "SteelSeries Nova Elite (WC Freeze Pad)"
+    },
+    {
+      "Id": "85391DF4F8B2BC2496C7967B",
+      "Brand": "Apple",
+      "Model": "Airpods Max",
+      "Variant": "(ANC On)",
+      "Source": "gadgetry-headsets",
+      "File": "Apple Airpods Max (ANC)"
+    },
+    {
+      "Id": "85670E8265A505D6CBF49E19",
+      "Brand": "Hifi For All",
+      "Model": "Dahlia",
+      "Variant": "(Caldera-Thick Pad - Balanced Ring)",
+      "Source": "gadgetry-headsets",
+      "File": "HFA Dahlia (Caldera-Thick Pad - Balanced Ring)"
+    },
+    {
+      "Id": "856CCFBDB2F44013B51D8AA4",
+      "Brand": "Kiwi Ears",
+      "Model": "Airoso",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "Kiwi Ears Airoso"
+    },
+    {
+      "Id": "859390A3F548761A76ED8375",
+      "Brand": "Antlion",
+      "Model": "Kimura Solo",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "Antlion Kimura Solo"
+    },
+    {
+      "Id": "864DAC926C07AF4169E9C978",
+      "Brand": "Lenovo",
+      "Model": "Legion H200",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Lenovo Legion H200"
+    },
+    {
+      "Id": "86BBE439520B7A6BC55E2D35",
+      "Brand": "Razer",
+      "Model": "Kraken V4",
+      "Variant": "(GadgetryTech EQ)",
+      "Source": "gadgetry-headsets",
+      "File": "Razer Kraken V4 (GTEQ)"
+    },
+    {
+      "Id": "86D7A05EC04CBDC86E7F2EBA",
+      "Brand": "Bowers & Wilkins",
+      "Model": "Px7 S3",
+      "Variant": "(ANC Off)",
+      "Source": "gadgetry-headsets",
+      "File": "Bowers and Wilkins Px7 S3 ANC Off"
+    },
+    {
+      "Id": "87354467CDFC0EFE746BD6E6",
+      "Brand": "SteelSeries",
+      "Model": "Nova 1",
+      "Variant": "(StealthZ Pad)",
+      "Source": "gadgetry-headsets",
+      "File": "SteelSeries Nova 1 (StealthZ Pad)"
+    },
+    {
+      "Id": "876566950803A107D3F5E44E",
+      "Brand": "AceZone",
+      "Model": "A-Spire Wireless",
+      "Variant": "(CS2)",
+      "Source": "gadgetry-headsets",
+      "File": "AceZone A-Spire Wireless (CS2)"
+    },
+    {
+      "Id": "87991C06AFE47CB39AE4D9AD",
+      "Brand": "FiiO",
+      "Model": "FT1 Pro",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "FiiO FT1 Pro"
+    },
+    {
+      "Id": "87C9DDAF950914E2AD241F2D",
+      "Brand": "Moondrop",
+      "Model": "Dusk (2024, x Crinacle)",
+      "Variant": "(DAC-Default)",
+      "Source": "gadgetry-iems",
+      "File": "Moondrop x Crin Dusk (DAC)"
+    },
+    {
+      "Id": "87E0E99B99F4B4FCE596DE74",
+      "Brand": "Razer",
+      "Model": "BlackShark V2 Pro",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Razer Blackshark V2 Pro"
+    },
+    {
+      "Id": "883EA1C94DD6CF6AD64B12B1",
+      "Brand": "Tanchjim",
+      "Model": "Kara",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "Tanchjim Kara"
+    },
+    {
+      "Id": "88846EA8A253CAD62960231F",
+      "Brand": "Focal",
+      "Model": "Clear",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Focal Clear"
+    },
+    {
+      "Id": "894E6D4A0DAA22E277DEBEED",
+      "Brand": "Razer",
+      "Model": "BlackShark V3 X HyperSpeed",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Razer Blackshark V3 X HS"
+    },
+    {
+      "Id": "8A288FCA80883A8B8EA754DB",
+      "Brand": "Sennheiser",
+      "Model": "HD 560 S",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Sennheiser HD 560S"
+    },
+    {
+      "Id": "8A84B31B7974A4BE74902904",
+      "Brand": "Moondrop",
+      "Model": "Dusk (2024, x Crinacle)",
+      "Variant": "(DAC-Bass+)",
+      "Source": "gadgetry-iems",
+      "File": "Moondrop x Crin Dusk (DAC-Bass+)"
+    },
+    {
+      "Id": "8BA35636C69F394E0926D755",
+      "Brand": "ZMF",
+      "Model": "Ori 3.0",
+      "Variant": "(Perf Suede Pad - Sealed Plug)",
+      "Source": "gadgetry-headsets",
+      "File": "ZMF Ori 3 (Perf Suede Pad - Seal Plug)"
+    },
+    {
+      "Id": "8D14644B4E4A5993470E21B2",
+      "Brand": "Xenns",
+      "Model": "Mangird Tea Pro",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "Xenns Mangird Tea Pro"
+    },
+    {
+      "Id": "8D234164E5F59E66892D8E03",
+      "Brand": "QoA",
+      "Model": "Mimosa",
+      "Variant": "(Purple Tip)",
+      "Source": "gadgetry-iems",
+      "File": "QoA Mimosa (Purple Tip)"
+    },
+    {
+      "Id": "8DC2E167EC77D67CC9418B3D",
+      "Brand": "Moondrop",
+      "Model": "Aria: Snow Edition",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "Moondrop Aria Snow"
+    },
+    {
+      "Id": "8E1CB2FF008FDCAB1D9492A6",
+      "Brand": "HyperX",
+      "Model": "Cloud Alpha 2 Wireless",
+      "Variant": "(Stock Pad)",
+      "Source": "gadgetry-headsets",
+      "File": "HyperX Cloud Alpha 2"
+    },
+    {
+      "Id": "8E784E18A4DA395999120780",
+      "Brand": "Meze",
+      "Model": "Alba",
+      "Variant": "(DAC)",
+      "Source": "gadgetry-iems",
+      "File": "Meze Alba (DAC)"
+    },
+    {
+      "Id": "8F3C49FD6F2BD61746A75076",
+      "Brand": "Turtle Beach",
+      "Model": "Recon 50",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Turtle Beach Recon 50"
+    },
+    {
+      "Id": "8F71E49CDD68F02F1247462F",
+      "Brand": "Sennheiser",
+      "Model": "HD 505",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Sennheiser HD 505"
+    },
+    {
+      "Id": "8F892512DE840113900CCFCE",
+      "Brand": "Moondrop",
+      "Model": "Dusk (2024, x Crinacle)",
+      "Variant": "(DAC-DF Tilt)",
+      "Source": "gadgetry-iems",
+      "File": "Moondrop x Crin Dusk (DAC-DF Tilt)"
+    },
+    {
+      "Id": "8FC4402EFF1D71EBBB318780",
+      "Brand": "Skullcandy",
+      "Model": "Crusher PLYR 720",
+      "Variant": "(Crusher Bass Level 20)",
+      "Source": "gadgetry-headsets",
+      "File": "Skullcandy Crusher PLYR 720 Crusher Bass Level 20"
+    },
+    {
+      "Id": "8FEB063EBDCCE96D2F3BF178",
+      "Brand": "ThieAudio",
+      "Model": "Hype 4",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "ThieAudio Hype 4"
+    },
+    {
+      "Id": "901C1454335AFB0CE2E24204",
+      "Brand": "ZMF",
+      "Model": "Ori 3.0",
+      "Variant": "(Stock Pad - No Plug)",
+      "Source": "gadgetry-headsets",
+      "File": "ZMF Ori 3 (Stock - No Plug)"
+    },
+    {
+      "Id": "90A20944B485BA54639F086D",
+      "Brand": "Audeze",
+      "Model": "LCD-X",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Audeze LCD-X"
+    },
+    {
+      "Id": "90DCDC1CB7DD282724897E2A",
+      "Brand": "beyerdynamic",
+      "Model": "DT 1990 Pro (250 ohm)",
+      "Variant": "(Analytical Pad)",
+      "Source": "gadgetry-headsets",
+      "File": "beyerdynamic 1990 Pro (250 ohm - analytical)"
+    },
+    {
+      "Id": "9160E210D8617EEE4C94F4A0",
+      "Brand": "Corsair",
+      "Model": "Void v2 MAX Wireless",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Corsair Void v2 MAX Wireless"
+    },
+    {
+      "Id": "91A8BA928D52775A81124850",
+      "Brand": "ThieAudio",
+      "Model": "Legacy 2",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "ThieAudio Legacy 2"
+    },
+    {
+      "Id": "926BECE6235DCF5FCEB3B9B7",
+      "Brand": "Bowers & Wilkins",
+      "Model": "Px7 S3",
+      "Variant": "(ANC On)",
+      "Source": "gadgetry-headsets",
+      "File": "Bowers and Wilkins Px7 S3 ANC"
+    },
+    {
+      "Id": "92C3B01F53DCA425CD772987",
+      "Brand": "Corsair",
+      "Model": "Void v2 Wireless",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Corsair Void Wireless V2"
+    },
+    {
+      "Id": "92F56F88E742B084B34420D3",
+      "Brand": "Hisenior",
+      "Model": "Mega5-EST Bass+",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "Hisenior Mega5-EST Bass+"
+    },
+    {
+      "Id": "93706397807C10C8A4536D40",
+      "Brand": "Simgot",
+      "Model": "EA500",
+      "Variant": "(black ring)",
+      "Source": "gadgetry-iems",
+      "File": "Simgot EA500 (black ring)"
+    },
+    {
+      "Id": "93F0D64D11E2CCFAAF1E68BD",
+      "Brand": "Razer",
+      "Model": "Kraken V4 Pro",
+      "Variant": "(GadgetryTech EQ)",
+      "Source": "gadgetry-headsets",
+      "File": "Razer Kraken V4 Pro (GT EQ)"
+    },
+    {
+      "Id": "948002BB9C08B2FBC709B213",
+      "Brand": "XTRFY",
+      "Model": "H1",
+      "Variant": "(Analog)",
+      "Source": "gadgetry-headsets",
+      "File": "XTRFY H1 (Analog)"
+    },
+    {
+      "Id": "94D38B43A746FFE5B096A3CD",
+      "Brand": "HHOHGene",
+      "Model": "GPODS",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "HHOGene GPODS"
+    },
+    {
+      "Id": "9519030447AEB2C953D560DD",
+      "Brand": "FiiO",
+      "Model": "FT5",
+      "Variant": "(Suede Pad)",
+      "Source": "gadgetry-headsets",
+      "File": "FiiO FT5 (Suede Pad)"
+    },
+    {
+      "Id": "951EA9184F2BF9FECEC247B7",
+      "Brand": "beyerdynamic",
+      "Model": "DT 770 Pro X Limited Edition",
+      "Variant": "(WC Freeze Pad)",
+      "Source": "gadgetry-headsets",
+      "File": "beyerdynamic DT 770 Pro X Limited Edition (WC Freeze)"
+    },
+    {
+      "Id": "966639A5CB8F66FE20689D7A",
+      "Brand": "Ice Lab",
+      "Model": "Spectrumica",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "Ice Lab Spectrumica"
+    },
+    {
+      "Id": "9678710D08896AB2B6B7F500",
+      "Brand": "ZMF",
+      "Model": "Atrium Closed",
+      "Variant": "(Caldera Thick)",
+      "Source": "gadgetry-headsets",
+      "File": "ZMF Atrium Closed (Caldera Thick)"
+    },
+    {
+      "Id": "968C5833BE27F37BEFE2FC89",
+      "Brand": "7Hz",
+      "Model": "Legato",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "7hz Legato"
+    },
+    {
+      "Id": "96DABA666B0BECFD2239A0F6",
+      "Brand": "HiFiMAN",
+      "Model": "Ananda Nano",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Hifiman Ananda Nano"
+    },
+    {
+      "Id": "9710D58D6FA473EBE7558342",
+      "Brand": "Sony",
+      "Model": "MDR-MV1",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Sony MDR-MV1"
+    },
+    {
+      "Id": "97D90D68B930AAA6D67E4345",
+      "Brand": "MSI",
+      "Model": "GH61",
+      "Variant": "(Leather Pad)",
+      "Source": "gadgetry-headsets",
+      "File": "MSI GH61 (Leather Pad)"
+    },
+    {
+      "Id": "9812EC2ED0B29CF1FC1E3D6A",
+      "Brand": "Fractal Design",
+      "Model": "Scape",
+      "Variant": "(Clarity)",
+      "Source": "gadgetry-headsets",
+      "File": "Fractal Scape Clarity"
+    },
+    {
+      "Id": "98788A1C6B59E03541E9D89D",
+      "Brand": "HiFiMAN",
+      "Model": "Deva Pro",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Hifiman Deva Pro"
+    },
+    {
+      "Id": "98DA4B244AFB49ED19839FBB",
+      "Brand": "Apple",
+      "Model": "Airpods Max",
+      "Variant": "(ANC Off)",
+      "Source": "gadgetry-headsets",
+      "File": "Apple Airpods Max (ANC Off)"
+    },
+    {
+      "Id": "98F6E2840567C68B8AAC9EBF",
+      "Brand": "Simgot",
+      "Model": "EA1000",
+      "Variant": "(Black Nozzle)",
+      "Source": "gadgetry-iems",
+      "File": "SIMGOT EA1000 (Black Nozzle)"
+    },
+    {
+      "Id": "99564D44AB3F0DD88284C667",
+      "Brand": "PlayStation",
+      "Model": "Pulse Elite",
+      "Variant": "(Stock Pad)",
+      "Source": "gadgetry-headsets",
+      "File": "PlayStation Pulse Elite (Stock Pad)"
+    },
+    {
+      "Id": "996CC27A89593E31671A396D",
+      "Brand": "Yanyin",
+      "Model": "Canon II",
+      "Variant": "(switch up-up)",
+      "Source": "gadgetry-iems",
+      "File": "Yanyin Canon II uu"
+    },
+    {
+      "Id": "9A349E9C5E37CD2F1AD3AAC5",
+      "Brand": "SteelSeries",
+      "Model": "Arctis Prime",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "SteelSeries Arctis Prime"
+    },
+    {
+      "Id": "9A370F76BB6896FC291CB32C",
+      "Brand": "Rode",
+      "Model": "NTH-100M",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Rode NTH-100M"
+    },
+    {
+      "Id": "9AB04FFAB81261B8EF5D2D7E",
+      "Brand": "AceZone",
+      "Model": "A-Spire Wireless",
+      "Variant": "(Apex)",
+      "Source": "gadgetry-headsets",
+      "File": "AceZone A-Spire Wireless (Apex)"
+    },
+    {
+      "Id": "9B11D5E04FF925E8E7DAF465",
+      "Brand": "Moondrop",
+      "Model": "Meteor",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "Moondrop Meteor"
+    },
+    {
+      "Id": "9C6BB8D9454848FF25A3AE71",
+      "Brand": "Audeze",
+      "Model": "Maxwell",
+      "Variant": "(Deafen Mesh)",
+      "Source": "gadgetry-headsets",
+      "File": "Audeze Maxwell (Deafen Mesh)"
+    },
+    {
+      "Id": "9D43A3E15089CF6A8E2765A7",
+      "Brand": "FiiO",
+      "Model": "FT7",
+      "Variant": "(Cloth Pad)",
+      "Source": "gadgetry-headsets",
+      "File": "FiiO FT7 (Cloth)"
+    },
+    {
+      "Id": "9D5DFCC7CC63AAAD23E02F2D",
+      "Brand": "Focal",
+      "Model": "Stellia",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Focal Stellia"
+    },
+    {
+      "Id": "9E3557F71D6429B5436EE516",
+      "Brand": "beyerdynamic",
+      "Model": "MMX 150",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "beyerdynamic MMX 150"
+    },
+    {
+      "Id": "9EC44304DA5B67FEA1D96752",
+      "Brand": "EPZ",
+      "Model": "P50",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "EPZ P50"
+    },
+    {
+      "Id": "9EDB5D0406EBED49D5259B78",
+      "Brand": "AceZone",
+      "Model": "A-Spire Wireless",
+      "Variant": "(AZ Gaming)",
+      "Source": "gadgetry-headsets",
+      "File": "AceZone A-Spire Wireless (AZ Gaming)"
+    },
+    {
+      "Id": "9F03E4CF5522D5DB4574B5CA",
+      "Brand": "LETSHUOER",
+      "Model": "S12 Pro",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "LETSHUOER S12 Pro"
+    },
+    {
+      "Id": "9F138FD2871645E63384C250",
+      "Brand": "ZMF",
+      "Model": "Atrium Closed",
+      "Variant": "(Caldera Suede)",
+      "Source": "gadgetry-headsets",
+      "File": "ZMF Atrium Closed (Caldera Suede)"
+    },
+    {
+      "Id": "9FA3A56EFB4272734AAA8C2F",
+      "Brand": "Audio-Technica",
+      "Model": "ATH-R30x",
+      "Variant": "(Stock Pad)",
+      "Source": "gadgetry-headsets",
+      "File": "Audio-Technica ATH-R30X"
+    },
+    {
+      "Id": "A0A55E935B73E5BB24936359",
+      "Brand": "ZMF",
+      "Model": "Ori 3.0",
+      "Variant": "(Stock Pad - Sealed Plug)",
+      "Source": "gadgetry-headsets",
+      "File": "ZMF Ori 3 (Stock - Seal Plug)"
+    },
+    {
+      "Id": "A0D0EBDC5B24629646BF9843",
+      "Brand": "CrinEar",
+      "Model": "Daybreak",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "CrinEar Daybreak"
+    },
+    {
+      "Id": "A113B6FD87913AA4FF14026B",
+      "Brand": "Sennheiser",
+      "Model": "HD 6XX (DROP)",
+      "Variant": "(Stock Pad)",
+      "Source": "gadgetry-headsets",
+      "File": "Sennheiser HD 6XX"
+    },
+    {
+      "Id": "A13FF467A565523D6684724C",
+      "Brand": "Skullcandy",
+      "Model": "Crusher PLYR 720",
+      "Variant": "(Crusher Bass Level 40)",
+      "Source": "gadgetry-headsets",
+      "File": "Skullcandy Crusher PLYR 720 Crusher Bass Level 40"
+    },
+    {
+      "Id": "A1BB106F8051C78193B04667",
+      "Brand": "Astro",
+      "Model": "A30 Gen 2",
+      "Variant": "(Footsteps Preset)",
+      "Source": "gadgetry-headsets",
+      "File": "Astro A30 Gen 2 (Footsepts Preset)"
+    },
+    {
+      "Id": "A2837885A19857C00CD8B3D3",
+      "Brand": "Noble Audio",
+      "Model": "FoKus Apollo",
+      "Variant": "(Analog)",
+      "Source": "gadgetry-headsets",
+      "File": "Noble Fokus Apollo (Analog)"
+    },
+    {
+      "Id": "A2CA91248B618E4C652E44D1",
+      "Brand": "HiFiMAN",
+      "Model": "Edition XS",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Hifiman Edition XS"
+    },
+    {
+      "Id": "A34523108DF54AC37BDB686B",
+      "Brand": "FiiO",
+      "Model": "FA19",
+      "Variant": "(Switch Off)",
+      "Source": "gadgetry-iems",
+      "File": "FiiO FA19 (Switch Off)"
+    },
+    {
+      "Id": "A39F59E5BA0B5D4F8442C704",
+      "Brand": "Turtle Beach",
+      "Model": "Recon 200 Gen 2",
+      "Variant": "(Turned Off)",
+      "Source": "gadgetry-headsets",
+      "File": "Turtle Beach Recon 200 (Turned Off)"
+    },
+    {
+      "Id": "A3DECEF08017F88F7EE8491E",
+      "Brand": "PDP",
+      "Model": "Airlite Pro Wireless",
+      "Variant": "(1 Beep)",
+      "Source": "gadgetry-headsets",
+      "File": "PDP Airlite Pro Wireless (1 Beep)"
+    },
+    {
+      "Id": "A44AEE0B17A062A5833C767C",
+      "Brand": "Sennheiser",
+      "Model": "Momentum 4",
+      "Variant": "(ANC Off)",
+      "Source": "gadgetry-headsets",
+      "File": "Sennheiser Momentum 4 (ANC Off)"
+    },
+    {
+      "Id": "A4D18FB3B219DBCEC5BE4D9A",
+      "Brand": "RIG",
+      "Model": "800 PRO HX",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Rig 800 PRO HX"
+    },
+    {
+      "Id": "A4E0CC84B40E4F82B1306E9D",
+      "Brand": "Truthear",
+      "Model": "Zero Blue2",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "Truthear Zero Blue2"
+    },
+    {
+      "Id": "A51DFA44A14C46EB07A8B987",
+      "Brand": "ZMF",
+      "Model": "Ori 3.0",
+      "Variant": "(Perf Hybrid Pad - No Plug)",
+      "Source": "gadgetry-headsets",
+      "File": "ZMF Ori 3 (Perf Hybrid Pad - No Plug)"
+    },
+    {
+      "Id": "A615FD84AA652C081083BB12",
+      "Brand": "Hifi For All",
+      "Model": "Dahlia",
+      "Variant": "(Dynamic Ring)",
+      "Source": "gadgetry-headsets",
+      "File": "HFA Dahlia (Dynamic Ring)"
+    },
+    {
+      "Id": "A63F03B99B1805C727A329F4",
+      "Brand": "Audeze",
+      "Model": "Maxwell",
+      "Variant": "(WC StealthZ - .63 Firmware)",
+      "Source": "gadgetry-headsets",
+      "File": "Audeze Maxwell (WC StealthZ - Old Firmware)"
+    },
+    {
+      "Id": "A64456C6F6E77EB5A67F362F",
+      "Brand": "Sony",
+      "Model": "MDR-M1",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Sony MDR-M1"
+    },
+    {
+      "Id": "A64612753ADF99C9C5D1BF82",
+      "Brand": "Xbox",
+      "Model": "Stereo Headset",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Xbox Stereo Headset"
+    },
+    {
+      "Id": "A7848DBB000962BDE7278D7E",
+      "Brand": "Drop",
+      "Model": "+ Sennheiser PC38X",
+      "Variant": "(WC Freeze Pad)",
+      "Source": "gadgetry-headsets",
+      "File": "Drop PC38X WC Freeze Pad"
+    },
+    {
+      "Id": "A80484D6D2BCABDC5DBEB692",
+      "Brand": "Truthear",
+      "Model": "Nova",
+      "Variant": "(Silicone Tips)",
+      "Source": "gadgetry-iems",
+      "File": "Truthear Nova (Silicone Tips)"
+    },
+    {
+      "Id": "A85A0BC07361A36C837BF52D",
+      "Brand": "Sennheiser",
+      "Model": "HD 660S2",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Sennheiser HD 660S2"
+    },
+    {
+      "Id": "A85B526E08CF88FFAC323A50",
+      "Brand": "FiiO",
+      "Model": "x JadeAudio JT1",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "FiiO JT1"
+    },
+    {
+      "Id": "A891BBFECA6CA22A0C48D47D",
+      "Brand": "Yanyin",
+      "Model": "Canon Pro",
+      "Variant": "(DUU)",
+      "Source": "gadgetry-iems",
+      "File": "Yanyin Canon Pro (DUU)"
+    },
+    {
+      "Id": "A8A150BC09FC20E788CB4754",
+      "Brand": "Noble Audio",
+      "Model": "FoKus Apollo",
+      "Variant": "(USB)",
+      "Source": "gadgetry-headsets",
+      "File": "Noble Fokus Apollo (USB)"
+    },
+    {
+      "Id": "A8B30BD0ACC373AC741D777D",
+      "Brand": "Turtle Beach",
+      "Model": "Atlas Air",
+      "Variant": "(Analog)",
+      "Source": "gadgetry-headsets",
+      "File": "Turtle Beach Atlas Air (Analog)"
+    },
+    {
+      "Id": "A8B99112311E34935ACA0E3A",
+      "Brand": "Moondrop",
+      "Model": "Space Travel",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "Moondrop Space Travel"
+    },
+    {
+      "Id": "A930D12454E25781FD6344A2",
+      "Brand": "KZ",
+      "Model": "Ling-Long",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "KZ Ling-Long"
+    },
+    {
+      "Id": "A98189542EE79222AC11F988",
+      "Brand": "SteelSeries",
+      "Model": "Nova Elite",
+      "Variant": "(GTxWC StealthZ Pad - ANC Off)",
+      "Source": "gadgetry-headsets",
+      "File": "SteelSeries Nova Elite (WC StealthZ Pad)"
+    },
+    {
+      "Id": "AAE517E1536F6ED93CF9BF63",
+      "Brand": "Sineaptic",
+      "Model": "SE-1 Wireless",
+      "Variant": "(Fabric Pad)",
+      "Source": "gadgetry-headsets",
+      "File": "Sineaptic SE-1 (Fabric Pad)"
+    },
+    {
+      "Id": "AAE5983AB29156AB49EBE759",
+      "Brand": "Sony",
+      "Model": "INZONE H5",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Sony INZONE H5 (Flat EQ)"
+    },
+    {
+      "Id": "AB69B5355A92493925ACD563",
+      "Brand": "beyerdynamic",
+      "Model": "DT 1770 Pro MKII",
+      "Variant": "(Leatherette Pad)",
+      "Source": "gadgetry-headsets",
+      "File": "beyerdynamic DT 1770 Pro MKII (Leatherette Pad)"
+    },
+    {
+      "Id": "ABA963C0823E8CC2908E6F23",
+      "Brand": "Sennheiser",
+      "Model": "HD 560 S",
+      "Variant": "(WC Freeze Pad)",
+      "Source": "gadgetry-headsets",
+      "File": "Sennheiser HD 560S (WC Freeze)"
+    },
+    {
+      "Id": "AD0396CB3082C3A75324CFC3",
+      "Brand": "Sony",
+      "Model": "Pulse Explore",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "Sony Pulse Explore"
+    },
+    {
+      "Id": "AD727667F782BFB3C8A4F9C4",
+      "Brand": "LETSHUOER",
+      "Model": "S12 Pro",
+      "Variant": "(Comply Foam Tips)",
+      "Source": "gadgetry-iems",
+      "File": "LETSHUOER S12 Pro (Comply Foam Tips)"
+    },
+    {
+      "Id": "AE0A79BD349415079FBB206A",
+      "Brand": "Bowers & Wilkins",
+      "Model": "Px8",
+      "Variant": "(ANC On)",
+      "Source": "gadgetry-headsets",
+      "File": "Bowers Wilkins PX8 (ANC)"
+    },
+    {
+      "Id": "AECD4435D438B8AE3236E0FF",
+      "Brand": "Astro",
+      "Model": "A10",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Astro A10"
+    },
+    {
+      "Id": "AF190060F7B3B875143634D1",
+      "Brand": "Moondrop",
+      "Model": "Lan",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "Moondrop Lan"
+    },
+    {
+      "Id": "AF9C6F497DB21ABE139AAF31",
+      "Brand": "Audio-Technica",
+      "Model": "ATH-GL3",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Audio-Technica ATH-GL3"
+    },
+    {
+      "Id": "B06438D3CCEC235456E290B1",
+      "Brand": "ASUS",
+      "Model": "ROG Kithara",
+      "Variant": "(Included Velour Pad)",
+      "Source": "gadgetry-headsets",
+      "File": "ASUS Kithara (Velour)"
+    },
+    {
+      "Id": "B0FB8E9A97F99568307ACB1D",
+      "Brand": "SteelSeries",
+      "Model": "Nova 7 Gen 2",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "SteelSeries Nova 7 G2"
+    },
+    {
+      "Id": "B10948F665497715C1AA6812",
+      "Brand": "Turtle Beach",
+      "Model": "Atlas 200",
+      "Variant": "(Analog)",
+      "Source": "gadgetry-headsets",
+      "File": "Turtle Beach Atlas 200 (Analog)"
+    },
+    {
+      "Id": "B1FC56AD869E40A7D83F96B3",
+      "Brand": "Yanyin",
+      "Model": "Canon Pro",
+      "Variant": "(DDU)",
+      "Source": "gadgetry-iems",
+      "File": "Yanyin Canon Pro (DDU)"
+    },
+    {
+      "Id": "B22607C71F5BE55425EB70B0",
+      "Brand": "beyerdynamic",
+      "Model": "DT 1770 Pro MKII",
+      "Variant": "(Velour Pad)",
+      "Source": "gadgetry-headsets",
+      "File": "beyerdynamic DT 1770 Pro MKII (Velour Pad)"
+    },
+    {
+      "Id": "B233F8204B80653858F853D5",
+      "Brand": "ASUS",
+      "Model": "ROG Delta 2",
+      "Variant": "(Leatherette)",
+      "Source": "gadgetry-headsets",
+      "File": "ASUS ROG Delta 2 (Leatherette)"
+    },
+    {
+      "Id": "B267AF6D36ADEF3E50D49A8B",
+      "Brand": "HIDIZS",
+      "Model": "MS2",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "HIDIZS MS2"
+    },
+    {
+      "Id": "B272C29A5B1F0AE78D85D209",
+      "Brand": "SIVGA",
+      "Model": "P2-Pro",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "SIVGA P2-Pro"
+    },
+    {
+      "Id": "B2CD4C2FD12E41711DA975E1",
+      "Brand": "Xenns",
+      "Model": "Mangird Tea 2",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "Xenns Mangird Tea 2"
+    },
+    {
+      "Id": "B3057DBD3D8443E69CED96AE",
+      "Brand": "AceZone",
+      "Model": "A-Spire",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "AceZone A-Spire"
+    },
+    {
+      "Id": "B314D75AFE2893611F0182A2",
+      "Brand": "Sony",
+      "Model": "INZONE H3",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Sony INZONE H3"
+    },
+    {
+      "Id": "B391DAF8E0056131F176A8A3",
+      "Brand": "Audio-Technica",
+      "Model": "ATH-R50x",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Audio-Technica ATH-R50x"
+    },
+    {
+      "Id": "B3F15238BA93B2A857ABC20C",
+      "Brand": "1MORE",
+      "Model": "Comfobuds Pro",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "1MORE Comfobuds Pro"
+    },
+    {
+      "Id": "B54FDE72655780A9C84927E2",
+      "Brand": "Logitech",
+      "Model": "G Pro X",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Logitech G Pro X"
+    },
+    {
+      "Id": "B60974F2DBF6CAD23BEF4DB8",
+      "Brand": "OneOdio",
+      "Model": "Monitor 80",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "OneOdio Monitor 80"
+    },
+    {
+      "Id": "B7B20AC135AFB76ED0865E8E",
+      "Brand": "Yanyin",
+      "Model": "Canon Pro",
+      "Variant": "(UUU)",
+      "Source": "gadgetry-iems",
+      "File": "Yanyin Canon Pro (UUU)"
+    },
+    {
+      "Id": "B7F08AC42C5679731AA2ECA1",
+      "Brand": "Turtle Beach",
+      "Model": "Stealth 700 Gen 3",
+      "Variant": "(Vocal Boost)",
+      "Source": "gadgetry-headsets",
+      "File": "Turtle Beach Stealth 700 Gen 3 (Voc)"
+    },
+    {
+      "Id": "B863188869F9503E83204A60",
+      "Brand": "XROUND",
+      "Model": "Aero",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "XROUND Aero"
+    },
+    {
+      "Id": "B87CD095E31BC5873B707963",
+      "Brand": "SteelSeries",
+      "Model": "Nova 3",
+      "Variant": "(Wicked Cushion Freeze)",
+      "Source": "gadgetry-headsets",
+      "File": "SteelSeries Nova 3 (Wicked Cushion Freeze)"
+    },
+    {
+      "Id": "B922063DB098D52E6BD71EAC",
+      "Brand": "HyperX",
+      "Model": "Cloud Alpha 2 Wireless",
+      "Variant": "(WickedCushions FreeZe V2 Pad)",
+      "Source": "gadgetry-headsets",
+      "File": "HyperX Cloud Alpha 2 (WC FreeZe V2)"
+    },
+    {
+      "Id": "B94AED060322DA844D56ACB7",
+      "Brand": "PlayStation",
+      "Model": "Pulse Elite",
+      "Variant": "(WC Padz)",
+      "Source": "gadgetry-headsets",
+      "File": "PlayStation Pulse Elite (WC Padz)"
+    },
+    {
+      "Id": "B9A704A88F4532AAFB47368B",
+      "Brand": "Astro",
+      "Model": "A50X",
+      "Variant": "(GadgetryTech FPS)",
+      "Source": "gadgetry-headsets",
+      "File": "Astro A50X (GadgetryTech FPS)"
+    },
+    {
+      "Id": "BA5182F9DCB6DD3AEA5160F5",
+      "Brand": "Kefine",
+      "Model": "Delci AE",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "Kefine Delci AE"
+    },
+    {
+      "Id": "BA5C1006E2C887B1E6405F2A",
+      "Brand": "Elysian Acoustic Labs",
+      "Model": "Pilgrim",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "Elysian Pilgrim"
+    },
+    {
+      "Id": "BAB1DA0B888385564A3339AC",
+      "Brand": "SteelSeries",
+      "Model": "Arctis 7",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "SteelSeries Arctis 7"
+    },
+    {
+      "Id": "BAD671646AED033C27802D8D",
+      "Brand": "Padsmith",
+      "Model": "IEM",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "Padsmith IEM"
+    },
+    {
+      "Id": "BB4D488F521E708FC20C8C11",
+      "Brand": "Kiwi Ears",
+      "Model": "KE4",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "Kiwi Ears KE4"
+    },
+    {
+      "Id": "BB7A0E10F980DC31032042C6",
+      "Brand": "Philips",
+      "Model": "SHP9600",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Philips SHP9600"
+    },
+    {
+      "Id": "BC175B304E6C9AC20B0D42F0",
+      "Brand": "Sennheiser",
+      "Model": "HD 560 S",
+      "Variant": "(HD 505 Pad)",
+      "Source": "gadgetry-headsets",
+      "File": "Sennheiser HD 560S (505P)"
+    },
+    {
+      "Id": "BC9659B6D69BE73BBD479C06",
+      "Brand": "Corsair",
+      "Model": "Virtuoso Max",
+      "Variant": "(FPS)",
+      "Source": "gadgetry-headsets",
+      "File": "Corsair Virtuoso Max (FPS)"
+    },
+    {
+      "Id": "BE623F530D0676747AB6335D",
+      "Brand": "Corsair",
+      "Model": "HS75 XB Wireless",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Corsair HS75 XB Wireless"
+    },
+    {
+      "Id": "BE927E0FB59602EFEBA6A62E",
+      "Brand": "Corsair",
+      "Model": "Virtuoso RGB Wireless XT",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Corsair Virtuoso RGB Wireless XT"
+    },
+    {
+      "Id": "BF3CEDD6152FD3685F689561",
+      "Brand": "Koss",
+      "Model": "KSC75x",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "KOSS KSC75x"
+    },
+    {
+      "Id": "BFE14FA64D40B2E206002ED6",
+      "Brand": "ZiiGaat",
+      "Model": "x Fresh Reviews Arete",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "ZIIGAAT Arete"
+    },
+    {
+      "Id": "C0A06628843CE58ABD73A8B9",
+      "Brand": "Edifier",
+      "Model": "STAX SPIRIT S5",
+      "Variant": "(Leatherette)",
+      "Source": "gadgetry-headsets",
+      "File": "Edifier STAX Spirit S5 (Leatherette)"
+    },
+    {
+      "Id": "C0D62D818BC1D9C675070747",
+      "Brand": "Meze",
+      "Model": "Strada",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Meze Strada"
+    },
+    {
+      "Id": "C1335C19D6E24DEE04B56651",
+      "Brand": "ThieAudio",
+      "Model": "Hype 2",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "ThieAudio Hype 2"
+    },
+    {
+      "Id": "C1854A68A0F22C0FE4E310BE",
+      "Brand": "Bose",
+      "Model": "QuietComfort Ultra (2nd Gen)",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Bose QC Ultra 2nd Gen"
+    },
+    {
+      "Id": "C19093918E1093F960363619",
+      "Brand": "Logitech",
+      "Model": "G321",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Logitech G321"
+    },
+    {
+      "Id": "C197653399A39AF99EA47B95",
+      "Brand": "RIG",
+      "Model": "R5 Spear Pro HS",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "RIG R5 Spear Pro HS"
+    },
+    {
+      "Id": "C1ED25D4F1B0FE7A31FC7022",
+      "Brand": "Razer",
+      "Model": "Kraken V4",
+      "Variant": "(Movie)",
+      "Source": "gadgetry-headsets",
+      "File": "Razer Kraken V4 (Movie)"
+    },
+    {
+      "Id": "C279910E7723E7FB0B770BFE",
+      "Brand": "Moondrop",
+      "Model": "Chu",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "Moondrop Chu"
+    },
+    {
+      "Id": "C2B699F36C56288B20E80F43",
+      "Brand": "Antlion",
+      "Model": "Kimura Duo",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "Antlion Kimura Duo"
+    },
+    {
+      "Id": "C32696880E61030F4DAC7990",
+      "Brand": "Moondrop",
+      "Model": "Ray",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "Moondrop Ray"
+    },
+    {
+      "Id": "C38D410C28F127CCF0C5ED60",
+      "Brand": "I/O Audio",
+      "Model": "Sogno",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "IO Audio Sogno"
+    },
+    {
+      "Id": "C3F90F1931C013AF33EB0CB9",
+      "Brand": "Simgot",
+      "Model": "ET142",
+      "Variant": "Gold Nozzle)",
+      "Source": "gadgetry-iems",
+      "File": "Simgot ET142 (Gold Nozzle)"
+    },
+    {
+      "Id": "C40E2619045B00008DEC55A9",
+      "Brand": "Audio-Technica",
+      "Model": "ATH-R70x",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Audio-Technica ATH-R70X"
+    },
+    {
+      "Id": "C4454C81E3CD031E7C81A096",
+      "Brand": "Astro",
+      "Model": "A40 Gen 4",
+      "Variant": "(WC Freeze)",
+      "Source": "gadgetry-headsets",
+      "File": "Astro A40 (WC Freeze)"
+    },
+    {
+      "Id": "C445A9B6E2C4167849810673",
+      "Brand": "Audeze",
+      "Model": "Maxwell",
+      "Variant": "(Audeze Preset - .74 Firmware)",
+      "Source": "gadgetry-headsets",
+      "File": "Audeze Maxwell (Audeze Preset - .74 Firmware)"
+    },
+    {
+      "Id": "C50A65A6D23DA3AF4E07B86F",
+      "Brand": "Meze",
+      "Model": "Alba",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "Meze Alba"
+    },
+    {
+      "Id": "C5355DE6D87569E9C130D80C",
+      "Brand": "Logitech",
+      "Model": "G Pro X 2 LIGHTSPEED",
+      "Variant": "(Velour)",
+      "Source": "gadgetry-headsets",
+      "File": "Logitech G Pro X 2 LIGHTSPEED (Velour)"
+    },
+    {
+      "Id": "C624FD62650B3F7EB5F786CB",
+      "Brand": "Turtle Beach",
+      "Model": "Stealth Pro",
+      "Variant": "(WC Freeze Pad, Signature EQ)",
+      "Source": "gadgetry-headsets",
+      "File": "Turtle Beach Stealth Pro (WC Freeze Pad - Signature EQ)"
+    },
+    {
+      "Id": "C67E1CF271805E9062DC4E65",
+      "Brand": "Edifier",
+      "Model": "STAX SPIRIT S5",
+      "Variant": "(Fabric)",
+      "Source": "gadgetry-headsets",
+      "File": "Edifier STAX Spirit S5 (Fabric)"
+    },
+    {
+      "Id": "C6B1D2510301D50B4DC3ABDD",
+      "Brand": "Hifiman",
+      "Model": "SVANAR",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "Hifiman Svanar"
+    },
+    {
+      "Id": "C6F35146BFD25A463796575E",
+      "Brand": "FiiO",
+      "Model": "FA19",
+      "Variant": "(Switch On)",
+      "Source": "gadgetry-iems",
+      "File": "FiiO FA19 (Switch On)"
+    },
+    {
+      "Id": "C701A3C3ABF0BA0EF6B8E919",
+      "Brand": "Skullcandy",
+      "Model": "Crusher PLYR 720",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Skullcandy Crusher PLYR 720"
+    },
+    {
+      "Id": "C7259E68DB7AB0801544C971",
+      "Brand": "Moondrop",
+      "Model": "Illustrious",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "Moondrop Illustrious"
+    },
+    {
+      "Id": "C749C731A2E87F32BF85F210",
+      "Brand": "beyerdynamic",
+      "Model": "DT 990 Pro X",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "beyerdynamic DT 990 Pro X"
+    },
+    {
+      "Id": "C86322D4CC3370254CDF7DAC",
+      "Brand": "Logitech",
+      "Model": "G733",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Logitech G733"
+    },
+    {
+      "Id": "C914F1A0BCB9CB2D4F03DF0A",
+      "Brand": "Edifier",
+      "Model": "Neobuds Pro",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "Edifier Neobuds Pro"
+    },
+    {
+      "Id": "C972C48A92337D5F5216E709",
+      "Brand": "KZ",
+      "Model": "ZS10 Pro",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "KZ ZS10 Pro"
+    },
+    {
+      "Id": "C9B130698B7AC4A697367433",
+      "Brand": "AceZone",
+      "Model": "A-Spire Wireless",
+      "Variant": "(Impactful)",
+      "Source": "gadgetry-headsets",
+      "File": "AceZone A-Spire Wireless (Impactful)"
+    },
+    {
+      "Id": "C9E0AE6F5A9B9C2405E776BA",
+      "Brand": "Softears",
+      "Model": "Volume S",
+      "Variant": "Switch - Low Impedance)",
+      "Source": "gadgetry-iems",
+      "File": "Softears Volume S Low-Impedance"
+    },
+    {
+      "Id": "CA7D39953E55EEB0C387AED2",
+      "Brand": "ZMF",
+      "Model": "Ori 3.0",
+      "Variant": "(Perf Hybrid Pad - Sealed Plug)",
+      "Source": "gadgetry-headsets",
+      "File": "ZMF Ori 3 (Perf Hybrid Pad - Seal Plug)"
+    },
+    {
+      "Id": "CABFABAC142328F16B8DC474",
+      "Brand": "HyperX",
+      "Model": "Cloud Stinger 2",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "HyperX Cloud Stinger 2"
+    },
+    {
+      "Id": "CB454EAC51BFB57493DEF33F",
+      "Brand": "Moondrop",
+      "Model": "Para",
+      "Variant": "(Fenestrated Pad)",
+      "Source": "gadgetry-headsets",
+      "File": "Moondrop Para (Fenestrated Pad)"
+    },
+    {
+      "Id": "CBCC63195B4F6ACCF732BE35",
+      "Brand": "SteelSeries",
+      "Model": "Nova Pro Wireless",
+      "Variant": "(stock pad)",
+      "Source": "gadgetry-headsets",
+      "File": "SteelSeries Nova Pro Wireless (stock pad)"
+    },
+    {
+      "Id": "CBE3FEC80CCE0347C898845C",
+      "Brand": "Skullcandy",
+      "Model": "Crusher PLYR 720",
+      "Variant": "(Crusher Bass Level 100)",
+      "Source": "gadgetry-headsets",
+      "File": "Skullcandy Crusher PLYR 720 Crusher Bass Level 100"
+    },
+    {
+      "Id": "CE1490BAD9991B905ECD86E3",
+      "Brand": "Turtle Beach",
+      "Model": "Atlas 200",
+      "Variant": "(DAC - Vocal Preset)",
+      "Source": "gadgetry-headsets",
+      "File": "Turtle Beach Atlas 200 (Vocal)"
+    },
+    {
+      "Id": "CE2674435AEF05835A9A3453",
+      "Brand": "ZMF",
+      "Model": "Ori 3.0",
+      "Variant": "(Stock Pad - Vented Plug)",
+      "Source": "gadgetry-headsets",
+      "File": "ZMF Ori 3 (Stock - Vented Plug)"
+    },
+    {
+      "Id": "CE7B2518A7E4DB1DEB459C71",
+      "Brand": "Final Audio",
+      "Model": "VR3000",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "Final Audio VR3000"
+    },
+    {
+      "Id": "CE7BE24FFF55A8FAAFDCBDCE",
+      "Brand": "Corsair",
+      "Model": "Virtuoso RGB Wireless XT",
+      "Variant": "(WC Freeze)",
+      "Source": "gadgetry-headsets",
+      "File": "Corsair Virtuoso RGB Wireless XT (WC Freeze)"
+    },
+    {
+      "Id": "CE8AD505A89DA1CC6245271B",
+      "Brand": "SteelSeries",
+      "Model": "Nova Pro Wired",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "SteelSeries Nova Pro Wired"
+    },
+    {
+      "Id": "CF80F7D0ADEFADAB26186205",
+      "Brand": "Raptgo",
+      "Model": "Hook-X",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "Raptgo Hook-X"
+    },
+    {
+      "Id": "D0110DC60490DB8A5035D1B9",
+      "Brand": "beyerdynamic",
+      "Model": "TYGR 300R",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Beyerdynamic TYGR 300R"
+    },
+    {
+      "Id": "D0F459200B3CBEE4D86E7CCF",
+      "Brand": "Audio-Technica",
+      "Model": "ATH-ADX3000",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Audio-Technica ATH-ADX3000"
+    },
+    {
+      "Id": "D1B97E3AE5EFEDA15314EB4A",
+      "Brand": "SIVGA",
+      "Model": "Robin SV021",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "SIVGA Robin SV021"
+    },
+    {
+      "Id": "D2A4DF643B4CC2BEA1DBD0F1",
+      "Brand": "Corsair",
+      "Model": "Virtuoso Pro (Open Back)",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Corsair Virtuoso Pro"
+    },
+    {
+      "Id": "D2A93030E7FDBD1763355DA0",
+      "Brand": "Sony",
+      "Model": "INZONE H9 II",
+      "Variant": "(ANC Off)",
+      "Source": "gadgetry-headsets",
+      "File": "Sony INZONE H9 II"
+    },
+    {
+      "Id": "D2DAE3D14E751310EBACE779",
+      "Brand": "LucidSound",
+      "Model": "LS10X",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "LucidSound LS10X"
+    },
+    {
+      "Id": "D34E590F22992E1B90B83EBF",
+      "Brand": "Truthear",
+      "Model": "Nova",
+      "Variant": "(Foam Tips)",
+      "Source": "gadgetry-iems",
+      "File": "Truthear Nova (Foam Tips)"
+    },
+    {
+      "Id": "D3CE40396FB92AA6C9E230B0",
+      "Brand": "Simgot",
+      "Model": "EM10",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "Simgot EM10"
+    },
+    {
+      "Id": "D4127D6E9601718FAD5B57D2",
+      "Brand": "Drop",
+      "Model": "+ Sennheiser PC38X",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Drop PC38X"
+    },
+    {
+      "Id": "D4A2762D06C50873017E76A0",
+      "Brand": "HyperX",
+      "Model": "Cloud Alpha Wireless",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "HyperX Cloud Alpha Wireless"
+    },
+    {
+      "Id": "D4C1B7F75F33691B9633315C",
+      "Brand": "Sony",
+      "Model": "MDR-7506 (Yaxi Pad)",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Sony MDR-7506"
+    },
+    {
+      "Id": "D5DCF797DB34C1F0E4DDD1BD",
+      "Brand": "CrinEar",
+      "Model": "META",
+      "Variant": "(Silicone + 10 ohm)",
+      "Source": "gadgetry-iems",
+      "File": "CrinEar Meta (Silicone Tip 10ohm)"
+    },
+    {
+      "Id": "D64F7C3ECD308F26008B6B1C",
+      "Brand": "Razer",
+      "Model": "BlackShark V3 Pro",
+      "Variant": "(No ANC)",
+      "Source": "gadgetry-headsets",
+      "File": "Razer Blackshark V3 Pro (Default - No ANC)"
+    },
+    {
+      "Id": "D6E1EB52BCA32309A9136BA4",
+      "Brand": "beyerdynamic",
+      "Model": "DT 1990 Pro (250 ohm)",
+      "Variant": "(Balanced Pad)",
+      "Source": "gadgetry-headsets",
+      "File": "beyerdynamic 1990 Pro (250 ohm - balanced)"
+    },
+    {
+      "Id": "D76025DA68358E1C4ED7E02D",
+      "Brand": "TINHIFI",
+      "Model": "C2 2025",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "Tin Hifi C2 2025"
+    },
+    {
+      "Id": "D7BA952A7FA7627F426EA995",
+      "Brand": "Simgot",
+      "Model": "EM2 Roltion",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "Simgot EM2 Roltion"
+    },
+    {
+      "Id": "D7CB33100FFD4C951CEE787E",
+      "Brand": "HEDD Audio",
+      "Model": "HEDDphone TWO GT",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "HEDDPhone TWO GT"
+    },
+    {
+      "Id": "D7E8984DE31ABDF67B7F6E26",
+      "Brand": "Sennheiser",
+      "Model": "HD 800 S",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Sennheiser HD800S"
+    },
+    {
+      "Id": "D7FDB8DEEE96B0D5E4B56571",
+      "Brand": "PlayStation",
+      "Model": "Pulse 3D",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "PlayStation Pulse 3D"
+    },
+    {
+      "Id": "D880FDFFBF93FD7035409B76",
+      "Brand": "Turtle Beach",
+      "Model": "Recon 500",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "TurtleBeach Recon 500"
+    },
+    {
+      "Id": "D9C102ADFE7AF307BAC87549",
+      "Brand": "Sony",
+      "Model": "WH-1000XM6",
+      "Variant": "(ANC On)",
+      "Source": "gadgetry-headsets",
+      "File": "Sony WH-1000XM6 (ANC)"
+    },
+    {
+      "Id": "DA968B3FECAEE6AED40E1395",
+      "Brand": "SteelSeries",
+      "Model": "Nova 3 Wireless",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "SteelSeries Nova 3X Wireless"
+    },
+    {
+      "Id": "DA994797A9B2A9D205A941A2",
+      "Brand": "Sony",
+      "Model": "INZONE Buds",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "Sony INZONE Buds"
+    },
+    {
+      "Id": "DB115BD6C1B0531B144915A4",
+      "Brand": "Heartfield Audio",
+      "Model": "Blanc",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "Heartfield Blanc"
+    },
+    {
+      "Id": "DB891C57AB2750A1A272DCF2",
+      "Brand": "Dan Clark Audio",
+      "Model": "E3",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Dan Clark E3"
+    },
+    {
+      "Id": "DB91471197038D6A8ACE1F76",
+      "Brand": "Razer",
+      "Model": "Kraken V4",
+      "Variant": "(Music)",
+      "Source": "gadgetry-headsets",
+      "File": "Razer Kraken V4 (Music)"
+    },
+    {
+      "Id": "DBDA0A637B206248E7815C86",
+      "Brand": "Meze",
+      "Model": "Elite",
+      "Variant": "(Emp 2 Duo Pad)",
+      "Source": "gadgetry-headsets",
+      "File": "Meze Elite (Emp 2 Duo Pad)"
+    },
+    {
+      "Id": "DC1AC8C2CE049929934FE53E",
+      "Brand": "Status",
+      "Model": "Between 3ANC",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "Status Between 3ANC"
+    },
+    {
+      "Id": "DC756B4A07329E8F635C37A1",
+      "Brand": "AceZone",
+      "Model": "A-Rise",
+      "Variant": "(Gaming & Music)",
+      "Source": "gadgetry-headsets",
+      "File": "AceZone A-Rise (Gaming and Music)"
+    },
+    {
+      "Id": "DCFF757104E67B89CBB1B15F",
+      "Brand": "Audio-Technica",
+      "Model": "ATH-ADX7000",
+      "Variant": "(Velvet Pad)",
+      "Source": "gadgetry-headsets",
+      "File": "Audio-Technica ATH-ADX7000"
+    },
+    {
+      "Id": "DD0318B590B221A64398E648",
+      "Brand": "HyperX",
+      "Model": "CloudX",
+      "Variant": "(StealthZ Pad)",
+      "Source": "gadgetry-headsets",
+      "File": "HyperX Cloud X (StealthZ Pad)"
+    },
+    {
+      "Id": "DD2384E22CA8DD058BF87513",
+      "Brand": "Audeze",
+      "Model": "Maxwell",
+      "Variant": "(Dekoni Sheepskin)",
+      "Source": "gadgetry-headsets",
+      "File": "Audeze Maxwell (Dekoni Sheepskin)"
+    },
+    {
+      "Id": "DDA824D5E87B023545AD1C9A",
+      "Brand": "Audeze",
+      "Model": "Maxwell",
+      "Variant": "(WC Freeze)",
+      "Source": "gadgetry-headsets",
+      "File": "Audeze Maxwell (WC Freeze)"
+    },
+    {
+      "Id": "DE1F8A27BEDFC778AA92A934",
+      "Brand": "HyperX",
+      "Model": "Cloud Alpha 2 Wireless",
+      "Variant": "(WickedCushions StealthZ Pad)",
+      "Source": "gadgetry-headsets",
+      "File": "HyperX Cloud Alpha 2 (WC StealthZ)"
+    },
+    {
+      "Id": "DE2579DC9C03F56E7E0F018F",
+      "Brand": "Corsair",
+      "Model": "HS60 Pro Surround",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Corsair HS60 Pro Surround"
+    },
+    {
+      "Id": "DE87B4288E253E0982474F2E",
+      "Brand": "Astro",
+      "Model": "A20 Gen 2",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Astro A20 Gen 2"
+    },
+    {
+      "Id": "DE9D7B299E7747D43C89AF90",
+      "Brand": "Yanyin",
+      "Model": "Canon II",
+      "Variant": "(switch down-down)",
+      "Source": "gadgetry-iems",
+      "File": "Yanyin Canon II dd"
+    },
+    {
+      "Id": "DF9B65371C5AE4334C69C7B7",
+      "Brand": "PDP",
+      "Model": "Airlite Pro Wireless",
+      "Variant": "(2 Beep)",
+      "Source": "gadgetry-headsets",
+      "File": "PDP Airlite Pro Wireless (2 Beep)"
+    },
+    {
+      "Id": "DFA9E41D480FB74841749FA4",
+      "Brand": "Razer",
+      "Model": "Kraken V4",
+      "Variant": "(Game)",
+      "Source": "gadgetry-headsets",
+      "File": "Razer Kraken V4 (Game)"
+    },
+    {
+      "Id": "E125900C50528D7F89A69EB7",
+      "Brand": "Corsair",
+      "Model": "Virtuoso Max",
+      "Variant": "(Bass Boost)",
+      "Source": "gadgetry-headsets",
+      "File": "Corsair Virtuoso Max (Bass Boost)"
+    },
+    {
+      "Id": "E1452DE0F325E1D3DF62C2F2",
+      "Brand": "SIVGA",
+      "Model": "Luan",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Sivga Luan"
+    },
+    {
+      "Id": "E1CAE94AED9BA4BFC4FF7D4F",
+      "Brand": "Fosi Audio",
+      "Model": "i5",
+      "Variant": "(Early Release)",
+      "Source": "gadgetry-headsets",
+      "File": "Fosi Audio i5"
+    },
+    {
+      "Id": "E21993A953D8ED7472F8C7B3",
+      "Brand": "Moondrop",
+      "Model": "Aria",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "Moondrop Aria"
+    },
+    {
+      "Id": "E2235E51D3EE7506BDCAFC3A",
+      "Brand": "Astro",
+      "Model": "A50X",
+      "Variant": "(GadgetryTech Music)",
+      "Source": "gadgetry-headsets",
+      "File": "Astro A50X (GadgetryTech Music)"
+    },
+    {
+      "Id": "E23E891119EFB28DC64D1227",
+      "Brand": "Turtle Beach",
+      "Model": "Recon 200 Gen 2",
+      "Variant": "(Turned On)",
+      "Source": "gadgetry-headsets",
+      "File": "Turtle Beach Recon 200 (Turned On)"
+    },
+    {
+      "Id": "E26747578E4B9FE7DC126A23",
+      "Brand": "beyerdynamic",
+      "Model": "DT 770 Pro (80 Ohm)",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "beyerdynamic DT 770 80 ohm"
+    },
+    {
+      "Id": "E2D8C003E1515A582D91FB47",
+      "Brand": "Focal",
+      "Model": "Bathys",
+      "Variant": "(Default)",
+      "Source": "gadgetry-headsets",
+      "File": "Focal Bathys (Default)"
+    },
+    {
+      "Id": "E37D04D7358C6BCCAB26A2BF",
+      "Brand": "LETSHUOER",
+      "Model": "S08",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "Letshuoer S08"
+    },
+    {
+      "Id": "E46EC14D57E354F0FC58C2CD",
+      "Brand": "HiFiMAN",
+      "Model": "Edition XV",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Hifiman Edition XV"
+    },
+    {
+      "Id": "E4DA3939969E1D1BFB2EB8A4",
+      "Brand": "7Hz",
+      "Model": "Salnotes Zero",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "7Hz Salnotes Zero"
+    },
+    {
+      "Id": "E52F0ACBE955508AE3054C54",
+      "Brand": "Sennheiser",
+      "Model": "HD 6XX (DROP)",
+      "Variant": "(WickedCushions StealthZ Pad)",
+      "Source": "gadgetry-headsets",
+      "File": "Sennheiser HD 6XX (WC StealthZ pad)"
+    },
+    {
+      "Id": "E550B95E49C97B66B87E549F",
+      "Brand": "Yanyin",
+      "Model": "Canon II",
+      "Variant": "(switch down-up)",
+      "Source": "gadgetry-iems",
+      "File": "Yanyin Canon II du"
+    },
+    {
+      "Id": "E557962C1885B8B4069BAE58",
+      "Brand": "Astro",
+      "Model": "A50X",
+      "Variant": "(StealthZ Pad - Default EQ)",
+      "Source": "gadgetry-headsets",
+      "File": "Astro A50X (StealthZ Pad - Default EQ)"
+    },
+    {
+      "Id": "E5BA80CE13C566EAF020839E",
+      "Brand": "Alienware",
+      "Model": "Pro Wireless",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Alienware Pro Wireless"
+    },
+    {
+      "Id": "E5CD6FC7CED6E2A248EA4C6F",
+      "Brand": "FiiO",
+      "Model": "x JadeAudio JT7",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "FiiO JT7"
+    },
+    {
+      "Id": "E5FB391F26B566604397A52C",
+      "Brand": "64 Audio",
+      "Model": "Volür",
+      "Variant": "(Gold m12)",
+      "Source": "gadgetry-iems",
+      "File": "64 Audio Volur (Gold m12)"
+    },
+    {
+      "Id": "E674D8AF59CA2CC4DB2D52ED",
+      "Brand": "Audio-Technica",
+      "Model": "ATH-R70xa",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Audio-Technica ATH-R70xa"
+    },
+    {
+      "Id": "E691B9F809C43494B9989919",
+      "Brand": "QoA",
+      "Model": "Mimosa",
+      "Variant": "(Red Tip)",
+      "Source": "gadgetry-iems",
+      "File": "QoA Mimosa (Red Tip)"
+    },
+    {
+      "Id": "E6E1664C71FF5278052F23B7",
+      "Brand": "Moondrop",
+      "Model": "Horizon",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Moondrop Horizon"
+    },
+    {
+      "Id": "E707A4BA655C8D60CF225FF8",
+      "Brand": "Juzear",
+      "Model": "61T",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "Juzear 61T"
+    },
+    {
+      "Id": "E7974DE6E07CE9F09E46CDEE",
+      "Brand": "SteelSeries",
+      "Model": "Arctis Gamebuds",
+      "Variant": "(Flat + ANC)",
+      "Source": "gadgetry-iems",
+      "File": "SteelSeries Arctis Gamebuds (Flat ANC)"
+    },
+    {
+      "Id": "E7D211AD5E42F14404A12611",
+      "Brand": "Audeze",
+      "Model": "Maxwell",
+      "Variant": "(Dekoni Velour)",
+      "Source": "gadgetry-headsets",
+      "File": "Audeze Maxwell (Dekoni Velour)"
+    },
+    {
+      "Id": "E80E4AF5ECC057D77B5AE333",
+      "Brand": "Juzear",
+      "Model": "41T",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "Juzear 41T"
+    },
+    {
+      "Id": "E82E719D85244348B3EB5A3A",
+      "Brand": "Kinera Celest",
+      "Model": "IgniteX Beast",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "Celest IgniteX Beast"
+    },
+    {
+      "Id": "E856712EAE2745D639FE9723",
+      "Brand": "Aune",
+      "Model": "AR5000",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Aune AR5000"
+    },
+    {
+      "Id": "E8E1BCE9F1F5B36B8E38AF05",
+      "Brand": "Angry Miao",
+      "Model": "CYBERBLADE",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "Angry miao Cyberblade"
+    },
+    {
+      "Id": "EA7D8C99B74172D5D6FE0FEE",
+      "Brand": "Audeze",
+      "Model": "MM-100",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Audeze MM-100"
+    },
+    {
+      "Id": "EB308BCE20CBBA69BF0CF09D",
+      "Brand": "ASUS",
+      "Model": "ROG Delta 2",
+      "Variant": "(Sport Fabric)",
+      "Source": "gadgetry-headsets",
+      "File": "ASUS ROG Delta 2 (Sport Fabric)"
+    },
+    {
+      "Id": "EBE078159E371AC7FD397200",
+      "Brand": "FiiO",
+      "Model": "FT3",
+      "Variant": "(Suede Pad)",
+      "Source": "gadgetry-headsets",
+      "File": "FiiO FT3 (Suede Pad)"
+    },
+    {
+      "Id": "EC4ACA8CBCC0EC21F1FFF629",
+      "Brand": "Fractal Design",
+      "Model": "Scape",
+      "Variant": "(Balance)",
+      "Source": "gadgetry-headsets",
+      "File": "Fractal Scape Balance"
+    },
+    {
+      "Id": "EC53623E4455A0C5BDF40164",
+      "Brand": "APOS",
+      "Model": "Caspian",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "APOS Caspian"
+    },
+    {
+      "Id": "ED58562D75E49FD471EB5A9E",
+      "Brand": "Meze",
+      "Model": "Empyrean II",
+      "Variant": "(Suede Pad)",
+      "Source": "gadgetry-headsets",
+      "File": "Meze Empyrean 2 (Suede Pad)"
+    },
+    {
+      "Id": "EDDE1D92D1BC31708803853D",
+      "Brand": "Sennheiser",
+      "Model": "HDB 630",
+      "Variant": "(WickedCushion FreeZe Pad - ANC On)",
+      "Source": "gadgetry-headsets",
+      "File": "Sennheiser HDB 630 (WC FreeZe Pad)"
+    },
+    {
+      "Id": "EE07B09119908481AC4CA119",
+      "Brand": "Audio-Technica",
+      "Model": "x APOS Audio ATH-R70x Refine",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Audio-Technica x APOS R70 Refine"
+    },
+    {
+      "Id": "EF4E4F2CD1B1C2739D7BE0E2",
+      "Brand": "ASUS",
+      "Model": "ROG Delta 2",
+      "Variant": "(Analog)",
+      "Source": "gadgetry-headsets",
+      "File": "ASUS ROG Delta 2 (Analog)"
+    },
+    {
+      "Id": "F07EA68256042F406E9185CF",
+      "Brand": "Audeze",
+      "Model": "Penrose",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Audeze Penrose"
+    },
+    {
+      "Id": "F09C228CAF7CD56CBB0B20D3",
+      "Brand": "Kiwi Ears",
+      "Model": "Ardor",
+      "Variant": "(ANC Off)",
+      "Source": "gadgetry-headsets",
+      "File": "Kiwi Ears Ardor (ANC Off)"
+    },
+    {
+      "Id": "F0C38C97FB16FD7D7F400B7C",
+      "Brand": "Simgot",
+      "Model": "EW300 (Analog)",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "Simgot EW300 (Analog)"
+    },
+    {
+      "Id": "F0CBE11DF3755264D53983BE",
+      "Brand": "HyperX",
+      "Model": "Cloud Stinger 2",
+      "Variant": "(StealthZ Pad)",
+      "Source": "gadgetry-headsets",
+      "File": "HyperX Cloud Stinger 2 (StealthZ Pad)"
+    },
+    {
+      "Id": "F0D980F0EA0A42AC15161A78",
+      "Brand": "beyerdynamic",
+      "Model": "MMX 100",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "beyerdynamic MMX 100"
+    },
+    {
+      "Id": "F105313106456F3B0A40DE7D",
+      "Brand": "tekkusai",
+      "Model": "Lucid",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "tekkusai Lucid"
+    },
+    {
+      "Id": "F1596E9B73533047ED26C2FC",
+      "Brand": "Meze",
+      "Model": "Elite",
+      "Variant": "(Emp 2 Suede Pad)",
+      "Source": "gadgetry-headsets",
+      "File": "Meze Elite (Emp 2 Suede Pad)"
+    },
+    {
+      "Id": "F2415B5EBB05AB7E01E3A8D6",
+      "Brand": "KZ",
+      "Model": "Castor",
+      "Variant": "(DDUU)",
+      "Source": "gadgetry-iems",
+      "File": "KZ Castor (DDUU)"
+    },
+    {
+      "Id": "F2AC5ED37C261151012CC7FD",
+      "Brand": "Kiwi Ears",
+      "Model": "Astral",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "Kiwi Ears Astral"
+    },
+    {
+      "Id": "F2C84CAAD6E10E7607E27420",
+      "Brand": "HiFiMAN",
+      "Model": "Sundara Closed-Back",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Hifiman Sundara Closed"
+    },
+    {
+      "Id": "F39AC3B9C7E39E86CECC3941",
+      "Brand": "Corsair",
+      "Model": "Virtuoso Max",
+      "Variant": "(Direct)",
+      "Source": "gadgetry-headsets",
+      "File": "Corsair Virtuoso Max (Direct)"
+    },
+    {
+      "Id": "F3CA85F5BE8133AF995EF4F5",
+      "Brand": "Meze",
+      "Model": "109 Pro",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Meze 109 Pro"
+    },
+    {
+      "Id": "F47A0CDC11DE6C914D1BD06B",
+      "Brand": "SteelSeries",
+      "Model": "Nova Pro Wired",
+      "Variant": "(Wicked Cushion Freeze)",
+      "Source": "gadgetry-headsets",
+      "File": "SteelSeries Nova Pro Wired (Freeze Pad)"
+    },
+    {
+      "Id": "F4E9DA1879E282C29072C79D",
+      "Brand": "KZ",
+      "Model": "ZSN Pro X",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "KZ ZSN Pro X"
+    },
+    {
+      "Id": "F5D797C66FA4B5959D8C9D59",
+      "Brand": "AceZone",
+      "Model": "A-Spire Wireless",
+      "Variant": "(FLAT+ANC)",
+      "Source": "gadgetry-headsets",
+      "File": "AceZone A-Spire Wireless (FLAT+ANC)"
+    },
+    {
+      "Id": "F5E60DD240450790C44B2353",
+      "Brand": "HiFiMAN",
+      "Model": "Sundara Open-Back",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Hifiman Sundara Open"
+    },
+    {
+      "Id": "F61707BB1E85B3CB8E356721",
+      "Brand": "EPOS",
+      "Model": "GSP 600",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "EPOS GSP 600"
+    },
+    {
+      "Id": "F659E1C54BCF1118809D1C9D",
+      "Brand": "Hisenior",
+      "Model": "Mega5-EST",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "Hisenior Mega5-EST"
+    },
+    {
+      "Id": "F6603747EAE4AB76D3930691",
+      "Brand": "Turtle Beach",
+      "Model": "Scout Air",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "Turtle Beach Scout Air"
+    },
+    {
+      "Id": "F72F79EC7A8A427DCA00D12B",
+      "Brand": "ThieAudio",
+      "Model": "Monarch MKIII",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "ThieAudio Monarch MKIII"
+    },
+    {
+      "Id": "F8DB6F8143F423B3E17F2188",
+      "Brand": "Meze",
+      "Model": "Liric",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Meze Liric"
+    },
+    {
+      "Id": "F8EE07AE14C8A46CF2F33598",
+      "Brand": "Turtle Beach",
+      "Model": "Stealth 500",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Turtle Beach Stealth 500"
+    },
+    {
+      "Id": "F95038BAC7EC3D7B3034353F",
+      "Brand": "Fractal Design",
+      "Model": "Scape",
+      "Variant": "(Depth)",
+      "Source": "gadgetry-headsets",
+      "File": "Fractal Scape Depth"
+    },
+    {
+      "Id": "F9588441D910A2080CF45794",
+      "Brand": "Turtle Beach",
+      "Model": "Stealth Pro",
+      "Variant": "(Stock Pad, Signature EQ)",
+      "Source": "gadgetry-headsets",
+      "File": "Turtle Beach Stealth Pro (Stock Pad - Signature EQ)"
+    },
+    {
+      "Id": "F961FD75B0B2CB628AB0487A",
+      "Brand": "Sennheiser",
+      "Model": "IE 200",
+      "Variant": "",
+      "Source": "gadgetry-iems",
+      "File": "Sennheiser IE 200"
+    },
+    {
+      "Id": "F97A211203B9C6F7774D82E6",
+      "Brand": "64 Audio",
+      "Model": "U4s",
+      "Variant": "(Black mX)",
+      "Source": "gadgetry-iems",
+      "File": "64 Audio U4s (Black mX)"
+    },
+    {
+      "Id": "FA9373D8489C8BDD3EAF2EE2",
+      "Brand": "AceZone",
+      "Model": "A-Spire Wireless",
+      "Variant": "(CoD)",
+      "Source": "gadgetry-headsets",
+      "File": "AceZone A-Spire Wireless (CoD)"
+    },
+    {
+      "Id": "FAA8926A366D20CC2FC628CA",
+      "Brand": "64 Audio",
+      "Model": "Volür",
+      "Variant": "(Silver m20)",
+      "Source": "gadgetry-iems",
+      "File": "64 Audio Volur (Silv m20)"
+    },
+    {
+      "Id": "FAB748A69116C54BCACD9611",
+      "Brand": "Audio-Technica",
+      "Model": "ATH-R50x",
+      "Variant": "(R70xa Pad)",
+      "Source": "gadgetry-headsets",
+      "File": "Audio-Technica ATH-R50X (R70xa Pad)"
+    },
+    {
+      "Id": "FB444812AA7391C7B055A1A4",
+      "Brand": "Truthear",
+      "Model": "Hexa",
+      "Variant": "(Small Bore tip)",
+      "Source": "gadgetry-iems",
+      "File": "Truthear Hexa (Small Bore tip)"
+    },
+    {
+      "Id": "FB4C59DA75E6B08B71D59AE1",
+      "Brand": "Razer",
+      "Model": "Kraken V4 Pro",
+      "Variant": "(Cust-Flat)",
+      "Source": "gadgetry-headsets",
+      "File": "Razer Kraken V4 Pro (Cust-Flat)"
+    },
+    {
+      "Id": "FC492F55E983DDE8E2F238A5",
+      "Brand": "EPOS",
+      "Model": "H6PRO Open back",
+      "Variant": "(WC Freeze)",
+      "Source": "gadgetry-headsets",
+      "File": "EPOS H6PRO Open (WC Freeze)"
+    },
+    {
+      "Id": "FCBCE1A735A356CFEFE750E1",
+      "Brand": "beyerdynamic",
+      "Model": "DT 990 Pro (250 ohm)",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "beyerdynamic DT 990 Pro 250 ohm"
+    },
+    {
+      "Id": "FCC659A61A042CFA9D3F65D4",
+      "Brand": "Razer",
+      "Model": "Kraken V4 Pro",
+      "Variant": "(Music)",
+      "Source": "gadgetry-headsets",
+      "File": "Razer Kraken V4 Pro (Music)"
+    },
+    {
+      "Id": "FCEFA6B8DAD4D22D3C6C2928",
+      "Brand": "beyerdynamic",
+      "Model": "MMX 200 Wireless",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Beyerdynamic MMX 200 Wireless"
+    },
+    {
+      "Id": "FD52D6828F0D21B914EBAE96",
+      "Brand": "EPOS",
+      "Model": "H6PRO Closed Back",
+      "Variant": "(Dekoni Midnight)",
+      "Source": "gadgetry-headsets",
+      "File": "EPOS H6PRO Closed (Dekoni Midnight)"
+    },
+    {
+      "Id": "FDA98E56F87DF3A8D25BD146",
+      "Brand": "Sony",
+      "Model": "INZONE H9",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Sony INZONE H9"
+    },
+    {
+      "Id": "FDEBAE5CE3AA84F7709EEB6C",
+      "Brand": "HiFiMAN",
+      "Model": "Arya Organic",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Hifiman Arya Organic"
+    },
+    {
+      "Id": "FE232F6EE2DA37E8ACAA386F",
+      "Brand": "Corsair",
+      "Model": "HS80",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Corsair HS80"
+    },
+    {
+      "Id": "FE5F8AFEBB86FFB4B3490AEB",
+      "Brand": "Audeze",
+      "Model": "Maxwell",
+      "Variant": "(Deafen Silk)",
+      "Source": "gadgetry-headsets",
+      "File": "Audeze Maxwell (Deafen Silk)"
+    },
+    {
+      "Id": "FE71E683DFBA15CCA7FEA912",
+      "Brand": "Turtle Beach",
+      "Model": "Stealth 600 Gen 3",
+      "Variant": "",
+      "Source": "gadgetry-headsets",
+      "File": "Turtle Beach Stealth 600 Gen 3"
+    },
+    {
+      "Id": "FE742710224D65372B884A68",
+      "Brand": "EPOS",
+      "Model": "H6PRO Open back",
+      "Variant": "(Dekoni Jerzee)",
+      "Source": "gadgetry-headsets",
+      "File": "EPOS H6PRO Open (Dekoni Jerzee)"
+    },
+    {
+      "Id": "FFDFC94F40293E90DB1FD2B2",
+      "Brand": "AceZone",
+      "Model": "A-Blaze",
+      "Variant": "(ANC Off - AZ Gaming/Flat)",
+      "Source": "gadgetry-headsets",
+      "File": "AceZone A-Blaze - Flat, ANC Off"
+    }
+  ]
+}

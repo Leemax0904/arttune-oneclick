@@ -1,0 +1,62 @@
+using System.IO.Compression;
+using System.Security.Cryptography;
+using System.Text.Json;
+namespace ArtTuneOneClick.Core.Installer;
+public sealed record PayloadPackage(string Component, string File, string Version, string Sha256, long Size, string Source);
+public sealed record PayloadManifest(int SchemaVersion, string LibraryVersion, IReadOnlyList<PayloadPackage> Packages);
+public sealed class PayloadManager(AppPaths paths)
+{
+    private PayloadManifest? manifest;
+    public PayloadManifest Manifest => manifest ??= JsonSerializer.Deserialize<PayloadManifest>(File.ReadAllText(Path.Combine(paths.Payloads, "manifest.json")),
+        new JsonSerializerOptions { PropertyNameCaseInsensitive = true }) ?? throw new InvalidDataException("载荷清单无效。");
+    public string Package(string component) => AtomicFile.Under(paths.Payloads, Manifest.Packages.FirstOrDefault(p => p.Component == component)?.File
+        ?? throw new FileNotFoundException("离线载荷缺失：" + component));
+    public async Task Verify(CancellationToken ct = default)
+    {
+        if (Manifest.SchemaVersion != 1) throw new InvalidDataException("不支持的载荷清单格式。");
+        foreach (var required in new[] { "vbcable", "eapo", "hesuvi", "reaplugs", "arttunedb", "leq", "hrir", "vcredist" }) _ = Package(required);
+        foreach (var p in Manifest.Packages)
+        {
+            var path = AtomicFile.Under(paths.Payloads, p.File);
+            if (!File.Exists(path) || new FileInfo(path).Length != p.Size) throw new InvalidDataException("离线文件缺失或大小异常：" + p.File);
+            await using var stream = File.OpenRead(path);
+            var hash = Convert.ToHexString(await SHA256.HashDataAsync(stream, ct));
+            if (!hash.Equals(p.Sha256, StringComparison.OrdinalIgnoreCase)) throw new InvalidDataException("离线文件 SHA256 校验失败：" + p.File);
+        }
+    }
+    public static void ExtractZip(string zip, string destination)
+    {
+        Directory.CreateDirectory(destination);
+        using var archive = ZipFile.OpenRead(zip);
+        foreach (var entry in archive.Entries)
+        {
+            var target = AtomicFile.Under(destination, entry.FullName);
+            if (((entry.ExternalAttributes >> 16) & 0xF000) == 0xA000) throw new InvalidDataException("压缩包不能包含符号链接。");
+            if (entry.FullName.EndsWith('/')) { Directory.CreateDirectory(target); continue; }
+            Directory.CreateDirectory(Path.GetDirectoryName(target)!); entry.ExtractToFile(target, true);
+        }
+    }
+    public async Task<string> ExtractInstaller(string source, string name)
+    {
+        var tools = Path.Combine(paths.Data, "tools", "7zip");
+        var executable = Path.Combine(tools, "7z.exe");
+        if (!File.Exists(executable))
+        {
+            var bootstrap = AtomicFile.Under(paths.Payloads, "tools/7zr.exe");
+            var setup = AtomicFile.Under(paths.Payloads, "tools/7zip.exe");
+            Directory.CreateDirectory(tools);
+            var extracted = await ProcessRunner.Run(bootstrap, ["x", setup, "-o" + tools, "-y"]);
+            if (extracted.ExitCode != 0 || !File.Exists(executable)) throw new IOException("离线解压工具初始化失败。");
+        }
+        var destination = Path.Combine(paths.Data, "staging", name + "-" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(destination);
+        var result = await ProcessRunner.Run(executable, ["x", source, "-o" + destination, "-y"]);
+        if (result.ExitCode != 0) throw new IOException("组件解压失败：" + result.Output);
+        return destination;
+    }
+    public string StageZip(string component)
+    {
+        var stage = Path.Combine(paths.Data, "staging", component + "-" + Guid.NewGuid().ToString("N"));
+        ExtractZip(Package(component), stage); return stage;
+    }
+}

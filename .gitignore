@@ -1,0 +1,12 @@
+**/bin/
+**/obj/
+dist/
+payloads/*
+!payloads/README.txt
+!payloads/manifest.json
+.vs/
+TestResults/
+.local/
+**/preview-data/
+*.user
+*.suo

@@ -1,0 +1,36 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{BE0EAEC7-1BD8-440F-A8DC-D5F354800762}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ArtTuneOneClick", "src\ArtTuneOneClick\ArtTuneOneClick.csproj", "{538A045B-F556-4232-84CB-7633FED98B1B}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{974FD499-3C2A-431C-AA19-CA0AF4079016}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ArtTuneOneClick.Tests", "tests\ArtTuneOneClick.Tests\ArtTuneOneClick.Tests.csproj", "{9439CF92-87CA-4FC4-A744-13F3FBF609E0}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{538A045B-F556-4232-84CB-7633FED98B1B}.Debug|Any CPU.ActiveCfg = Debug|x64
+		{538A045B-F556-4232-84CB-7633FED98B1B}.Debug|Any CPU.Build.0 = Debug|x64
+		{538A045B-F556-4232-84CB-7633FED98B1B}.Release|Any CPU.ActiveCfg = Release|x64
+		{538A045B-F556-4232-84CB-7633FED98B1B}.Release|Any CPU.Build.0 = Release|x64
+		{9439CF92-87CA-4FC4-A744-13F3FBF609E0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9439CF92-87CA-4FC4-A744-13F3FBF609E0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9439CF92-87CA-4FC4-A744-13F3FBF609E0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9439CF92-87CA-4FC4-A744-13F3FBF609E0}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{538A045B-F556-4232-84CB-7633FED98B1B} = {BE0EAEC7-1BD8-440F-A8DC-D5F354800762}
+		{9439CF92-87CA-4FC4-A744-13F3FBF609E0} = {974FD499-3C2A-431C-AA19-CA0AF4079016}
+	EndGlobalSection
+EndGlobal
