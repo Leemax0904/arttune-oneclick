@@ -4,14 +4,23 @@ namespace ArtTuneOneClick.Core.Audio;
 // Peaking biquads use the RBJ Audio EQ Cookbook formula, published by W3C.
 public sealed record PeakEqFilter(double Frequency, double Q, double Gain)
 {
-    public double At(double frequency)
+    internal BiquadCoefficients Coefficients()
     {
         double a = Math.Pow(10, Gain / 40), w = 2 * Math.PI * Frequency / 48000, alpha = Math.Sin(w) / (2 * Q), c = Math.Cos(w);
         double b0 = 1 + alpha * a, b1 = -2 * c, b2 = 1 - alpha * a, a0 = 1 + alpha / a, a1 = -2 * c, a2 = 1 - alpha / a;
-        double angle = 2 * Math.PI * frequency / 48000, cw = Math.Cos(angle), c2w = Math.Cos(2 * angle);
-        double power(double x0, double x1, double x2) => x0 * x0 + x1 * x1 + x2 * x2 + 2 * (x0 * x1 + x1 * x2) * cw + 2 * x0 * x2 * c2w;
-        return 10 * Math.Log10(Math.Max(1e-24, power(b0, b1, b2)) / Math.Max(1e-24, power(a0, a1, a2)));
+        return new(b0 * b0 + b1 * b1 + b2 * b2, 2 * (b0 * b1 + b1 * b2), 2 * b0 * b2,
+            a0 * a0 + a1 * a1 + a2 * a2, 2 * (a0 * a1 + a1 * a2), 2 * a0 * a2);
     }
+    public double At(double frequency)
+    {
+        double angle = 2 * Math.PI * frequency / 48000;
+        return Coefficients().AtCos(Math.Cos(angle), Math.Cos(2 * angle));
+    }
+}
+internal readonly record struct BiquadCoefficients(double BConst, double BCos1, double BCos2, double AConst, double ACos1, double ACos2)
+{
+    public double AtCos(double cw, double c2w)
+        => 10 * Math.Log10(Math.Max(1e-24, BConst + BCos1 * cw + BCos2 * c2w) / Math.Max(1e-24, AConst + ACos1 * cw + ACos2 * c2w));
 }
 public sealed record AutoEqResult(IReadOnlyList<PeakEqFilter> Filters, double Preamp, double BeforeError, double AfterError)
 {
@@ -32,6 +41,15 @@ public static class AutoEqOptimizer
 {
     public const string Algorithm = "ArtTune-PEQ-1";
     private static readonly double[] Frequencies = Enumerable.Range(0, 208).Select(i => 20 * Math.Pow(7500.0 / 20, i / 207.0)).ToArray();
+    private static readonly double[] CosW = Frequencies.Select(f => Math.Cos(2 * Math.PI * f / 48000)).ToArray();
+    private static readonly double[] Cos2W = Frequencies.Select(f => Math.Cos(4 * Math.PI * f / 48000)).ToArray();
+    private static double Loss(double[] residual, PeakEqFilter candidate)
+    {
+        var coeff = candidate.Coefficients();
+        double sum = 0;
+        for (int i = 0; i < residual.Length; i++) { double diff = residual[i] - coeff.AtCos(CosW[i], Cos2W[i]); sum += diff * diff; }
+        return sum / residual.Length;
+    }
     public static AutoEqResult Generate(FrequencyCurve measurement, FrequencyCurve target, CancellationToken ct = default)
     {
         // One-sixth octave smoothing avoids chasing narrow measurement resonances.
@@ -49,12 +67,13 @@ public static class AutoEqOptimizer
             foreach (double q in new[] { 0.5, 0.7, 1.0, 1.4, 2.0, 3.0, 4.5, 6.0 })
             {
                 var candidate = new PeakEqFilter(Frequencies[index], q, Math.Clamp(residual[index], -12, 12));
-                double candidateLoss = Frequencies.Select((f, i) => Math.Pow(residual[i] - candidate.At(f), 2)).Average();
+                double candidateLoss = Loss(residual, candidate);
                 if (candidateLoss < bestLoss) { bestLoss = candidateLoss; best = candidate; }
             }
             if (best == null || loss - bestLoss < 0.0001 || Math.Abs(best.Gain) < 0.05) break;
             filters.Add(best);
-            for (int i = 0; i < response.Length; i++) response[i] += best.At(Frequencies[i]);
+            var bestCoeff = best.Coefficients();
+            for (int i = 0; i < response.Length; i++) response[i] += bestCoeff.AtCos(CosW[i], Cos2W[i]);
         }
         // Coordinate refinement in log-frequency/log-Q/gain space.
         foreach (double step in new[] { 0.18, 0.08, 0.03, 0.01 })
@@ -63,23 +82,42 @@ public static class AutoEqOptimizer
         {
             ct.ThrowIfCancellationRequested();
             var old = filters[band];
-            var residual = smooth.Select((v, i) => v - response[i] + old.At(Frequencies[i])).ToArray();
-            double bestLoss = Frequencies.Select((f, i) => Math.Pow(residual[i] - old.At(f), 2)).Average(); var best = old;
+            var oldCoeff = old.Coefficients();
+            var residual = new double[Frequencies.Length];
+            for (int i = 0; i < Frequencies.Length; i++) residual[i] = smooth[i] - response[i] + oldCoeff.AtCos(CosW[i], Cos2W[i]);
+            double bestLoss = Loss(residual, old); var best = old;
             foreach (double df in new[] { -step, 0, step })
             foreach (double dq in new[] { -step, 0, step })
             foreach (double dg in new[] { -step * 8, 0, step * 8 })
             {
                 var candidate = new PeakEqFilter(Math.Clamp(old.Frequency * Math.Exp(df), 20, 7500), Math.Clamp(old.Q * Math.Exp(dq), 0.5, 8), Math.Clamp(old.Gain + dg, -12, 12));
-                double loss = Frequencies.Select((f, i) => Math.Pow(residual[i] - candidate.At(f), 2)).Average();
+                double loss = Loss(residual, candidate);
                 if (loss < bestLoss) { bestLoss = loss; best = candidate; }
             }
             filters[band] = best;
-            for (int i = 0; i < response.Length; i++) response[i] += best.At(Frequencies[i]) - old.At(Frequencies[i]);
+            var bestCoeff = best.Coefficients();
+            for (int i = 0; i < response.Length; i++) response[i] += bestCoeff.AtCos(CosW[i], Cos2W[i]) - oldCoeff.AtCos(CosW[i], Cos2W[i]);
         }
         var rounded = filters.Where(f => Math.Abs(f.Gain) >= 0.05).Select(f => new PeakEqFilter(Math.Round(f.Frequency, 2), Math.Round(f.Q, 3), Math.Round(f.Gain, 2))).OrderBy(f => f.Frequency).ToArray();
-        double maximum = Enumerable.Range(0, 1200).Select(i => rounded.Sum(f => f.At(20 * Math.Pow(23900.0 / 20, i / 1199.0)))).DefaultIfEmpty(0).Max();
+        var roundedCoeffs = rounded.Select(f => f.Coefficients()).ToArray();
+        double maximum = Enumerable.Range(0, 1200).Select(i =>
+        {
+            double angle = 2 * Math.PI * (20 * Math.Pow(23900.0 / 20, i / 1199.0)) / 48000;
+            double cw = Math.Cos(angle), c2w = Math.Cos(2 * angle);
+            double total = 0;
+            for (int j = 0; j < roundedCoeffs.Length; j++) total += roundedCoeffs[j].AtCos(cw, c2w);
+            return total;
+        }).DefaultIfEmpty(0).Max();
         double preamp = rounded.Length == 0 ? 0 : -Math.Ceiling((Math.Max(0, maximum) + 1) * 100) / 100;
-        double after = Math.Sqrt(Frequencies.Select((f, i) => Math.Pow(smooth[i] - rounded.Sum(filter => filter.At(f)), 2)).Average());
+        double afterSum = 0;
+        for (int i = 0; i < Frequencies.Length; i++)
+        {
+            double total = 0;
+            for (int j = 0; j < roundedCoeffs.Length; j++) total += roundedCoeffs[j].AtCos(CosW[i], Cos2W[i]);
+            double diff = smooth[i] - total;
+            afterSum += diff * diff;
+        }
+        double after = Math.Sqrt(afterSum / Frequencies.Length);
         if (!double.IsFinite(preamp) || !double.IsFinite(after)) throw new InvalidDataException("EQ 计算失败，未生成可用参数。");
         return new(rounded, preamp, before, after);
     }

@@ -2,19 +2,22 @@ using System.Net.Http;
 using System.Net.Http.Headers;
 using System.Security.Cryptography;
 using System.Text.Json;
+using ArtTuneOneClick.Core.Updates;
 namespace ArtTuneOneClick.Core.Library;
 public sealed record LibraryRelease(string Version, string Name, string DownloadUrl, long Size, string? Sha256);
-public sealed class GitHubReleaseService(AppPaths paths)
+public sealed class GitHubReleaseService(AppPaths paths, HttpClient? http = null)
 {
-    private static HttpClient Client()
+    private static readonly HttpClient Shared = CreateClient();
+    private HttpClient Client => http ?? Shared;
+    private static HttpClient CreateClient()
     {
         var client = new HttpClient { Timeout = TimeSpan.FromMinutes(5) };
-        client.DefaultRequestHeaders.UserAgent.Add(new ProductInfoHeaderValue("ArtTuneOneClick", "0.1.0")); return client;
+        client.DefaultRequestHeaders.UserAgent.Add(new ProductInfoHeaderValue(AppUpdateService.Product, AppUpdateService.CurrentVersion));
+        return client;
     }
     public async Task<LibraryRelease> Latest(CancellationToken ct = default)
     {
-        using var client = Client();
-        using var response = await client.GetAsync("https://api.github.com/repos/ArtIsWar/ArtTuneDB/releases/latest", ct); response.EnsureSuccessStatusCode();
+        using var response = await Client.GetAsync("https://api.github.com/repos/ArtIsWar/ArtTuneDB/releases/latest", ct); response.EnsureSuccessStatusCode();
         using var json = JsonDocument.Parse(await response.Content.ReadAsStringAsync(ct));
         var root = json.RootElement;
         var asset = root.GetProperty("assets").EnumerateArray().FirstOrDefault(a => a.GetProperty("name").GetString()!.StartsWith("ArtTuneDB") && a.GetProperty("name").GetString()!.EndsWith(".zip"));
@@ -30,7 +33,7 @@ public sealed class GitHubReleaseService(AppPaths paths)
         Directory.CreateDirectory(Path.GetDirectoryName(temp)!);
         try
         {
-            using var client = Client(); using var response = await client.GetAsync(uri, HttpCompletionOption.ResponseHeadersRead, ct); response.EnsureSuccessStatusCode();
+            using var response = await Client.GetAsync(uri, HttpCompletionOption.ResponseHeadersRead, ct); response.EnsureSuccessStatusCode();
             await using (var input = await response.Content.ReadAsStreamAsync(ct))
             await using (var output = File.Create(temp)) { await input.CopyToAsync(output, ct); }
             if (new FileInfo(temp).Length != release.Size) throw new InvalidDataException("更新包大小不匹配。");

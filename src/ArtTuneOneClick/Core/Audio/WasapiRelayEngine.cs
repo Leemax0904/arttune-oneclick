@@ -6,12 +6,22 @@ using Serilog;
 namespace ArtTuneOneClick.Core.Audio;
 public sealed class WasapiRelayEngine : IDisposable, IMMNotificationClient
 {
+    private static readonly HashSet<Guid> WatchedPropertyFormats =
+    [
+        new("a45c254e-df1c-4efd-8020-67d146a850e0"), // PKEY_Device_FriendlyName / DeviceDesc
+        new("b3f8fa53-0004-438e-9003-51a46e139bfc"), // PKEY_DeviceInterface_FriendlyName
+        new("1da5d803-d492-4edd-8c23-e0c0ffee7f0e"), // PKEY_AudioEndpoint_FormFactor
+        new("f19f064d-082c-4e27-bc73-6882a1bb8e4c"), // PKEY_AudioEngine_DeviceFormat
+    ];
     private readonly SemaphoreSlim gate = new(1, 1);
+    private readonly object reconnectGate = new();
     private readonly MMDeviceEnumerator monitor = new();
     private WasapiCapture? capture;
     private WasapiOut? output;
     private MMDevice? inputDevice, outputDevice;
     private BufferedWaveProvider? buffer;
+    private EventHandler<StoppedEventArgs>? onRecordingStopped;
+    private EventHandler<StoppedEventArgs>? onPlaybackStopped;
     private string? inputId, outputId;
     private CancellationTokenSource? reconnect;
     private bool requested, disposed;
@@ -42,8 +52,10 @@ public sealed class WasapiRelayEngine : IDisposable, IMMNotificationClient
         try
         {
             if (disposed) throw new ObjectDisposedException(nameof(WasapiRelayEngine));
-            requested = true; inputId = sourceId; outputId = physicalId; Error = null;
+            CancelReconnect();
+            requested = false;
             StopCore();
+            requested = true; inputId = sourceId; outputId = physicalId; Error = null;
             inputDevice = monitor.GetDevice(sourceId); outputDevice = monitor.GetDevice(physicalId);
             if (inputDevice.DataFlow != DataFlow.Capture || outputDevice.DataFlow != DataFlow.Render) throw new InvalidOperationException("音频中继设备方向错误。");
             capture = new WasapiCapture(inputDevice, true, 10);
@@ -59,9 +71,11 @@ public sealed class WasapiRelayEngine : IDisposable, IMMNotificationClient
             meter.StreamVolume += (_, e) => Peak = e.MaxSampleValues.Max();
             output = new WasapiOut(outputDevice, AudioClientShareMode.Shared, true, RequestedLatencyMs);
             output.Init(new SharedOutputWaveProvider(meter, mix));
+            onRecordingStopped = (_, e) => OnFault(e.Exception);
+            onPlaybackStopped = (_, e) => { if (e.Exception != null) OnFault(e.Exception); };
             capture.DataAvailable += OnData;
-            capture.RecordingStopped += (_, e) => OnFault(e.Exception);
-            output.PlaybackStopped += (_, e) => { if (e.Exception != null) OnFault(e.Exception); };
+            capture.RecordingStopped += onRecordingStopped;
+            output.PlaybackStopped += onPlaybackStopped;
             // Start capture first to avoid the initial empty-buffer burst.
             capture.StartRecording(); await Task.Delay(20);
             output.Play(); IsRunning = true;
@@ -78,18 +92,35 @@ public sealed class WasapiRelayEngine : IDisposable, IMMNotificationClient
     }
     private void OnFault(Exception? exception)
     {
-        if (exception == null || !requested) return;
+        if (exception == null || !requested || disposed) return;
         Error = exception.Message; IsRunning = false; Log.Warning(exception, "Relay device stopped"); ScheduleReconnect();
+    }
+    private void CancelReconnect()
+    {
+        CancellationTokenSource? previous;
+        lock (reconnectGate) { previous = reconnect; reconnect = null; }
+        if (previous == null) return;
+        try { previous.Cancel(); }
+        finally { previous.Dispose(); }
     }
     private void ScheduleReconnect()
     {
         if (!requested || disposed) return;
-        reconnect?.Cancel(); reconnect = new(); var token = reconnect.Token;
+        CancellationToken token;
+        CancellationTokenSource? previous;
+        lock (reconnectGate)
+        {
+            if (!requested || disposed) return;
+            previous = reconnect;
+            reconnect = new CancellationTokenSource();
+            token = reconnect.Token;
+        }
+        if (previous != null) { try { previous.Cancel(); } finally { previous.Dispose(); } }
         _ = Task.Run(async () =>
         {
             for (int attempt = 0; attempt < 8 && !token.IsCancellationRequested; attempt++)
             {
-                try { await Task.Delay(Math.Min(1000 * (attempt + 1), 5000), token); if (requested && inputId != null && outputId != null) { await Start(inputId, outputId); return; } }
+                try { await Task.Delay(Math.Min(1000 * (attempt + 1), 5000), token); if (requested && !disposed && inputId != null && outputId != null) { await Start(inputId, outputId); return; } }
                 catch (OperationCanceledException) { return; }
                 catch (Exception ex) { Error = ex.Message; Log.Warning(ex, "Relay reconnect {Attempt}", attempt); }
             }
@@ -97,20 +128,34 @@ public sealed class WasapiRelayEngine : IDisposable, IMMNotificationClient
     }
     public async Task Stop()
     {
-        requested = false; reconnect?.Cancel();
+        requested = false; CancelReconnect();
         await gate.WaitAsync(); try { StopCore(); } finally { gate.Release(); }
     }
     private void StopCore()
     {
         IsRunning = false; Peak = 0;
-        if (capture != null) { capture.DataAvailable -= OnData; capture.StopRecording(); capture.Dispose(); capture = null; }
-        if (output != null) { output.Stop(); output.Dispose(); output = null; }
+        if (capture != null)
+        {
+            capture.DataAvailable -= OnData;
+            if (onRecordingStopped != null) capture.RecordingStopped -= onRecordingStopped;
+            capture.StopRecording(); capture.Dispose(); capture = null; onRecordingStopped = null;
+        }
+        if (output != null)
+        {
+            if (onPlaybackStopped != null) output.PlaybackStopped -= onPlaybackStopped;
+            output.Stop(); output.Dispose(); output = null; onPlaybackStopped = null;
+        }
         inputDevice?.Dispose(); inputDevice = null; outputDevice?.Dispose(); outputDevice = null; buffer = null;
     }
-    public void Dispose() { disposed = true; requested = false; reconnect?.Cancel(); monitor.UnregisterEndpointNotificationCallback(this); StopCore(); monitor.Dispose(); }
+    public void Dispose()
+    {
+        disposed = true; requested = false; CancelReconnect();
+        monitor.UnregisterEndpointNotificationCallback(this);
+        StopCore(); monitor.Dispose(); gate.Dispose();
+    }
     public void OnDeviceStateChanged(string id, DeviceState state) { DevicesChanged?.Invoke(); if (id == inputId || id == outputId) { if (state != DeviceState.Active) IsRunning = false; ScheduleReconnect(); } }
     public void OnDeviceAdded(string id) { DevicesChanged?.Invoke(); if (id == inputId || id == outputId) ScheduleReconnect(); }
     public void OnDeviceRemoved(string id) { DevicesChanged?.Invoke(); if (id == inputId || id == outputId) { IsRunning = false; ScheduleReconnect(); } }
     public void OnDefaultDeviceChanged(DataFlow flow, Role role, string id) { if (flow != DataFlow.Capture) DevicesChanged?.Invoke(); }
-    public void OnPropertyValueChanged(string id, PropertyKey key) => DevicesChanged?.Invoke();
+    public void OnPropertyValueChanged(string id, PropertyKey key) { if (WatchedPropertyFormats.Contains(key.formatId)) DevicesChanged?.Invoke(); }
 }

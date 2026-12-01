@@ -128,8 +128,14 @@ public partial class MainViewModel : ObservableObject, IDisposable
         var root = Paths.Library;
         if (!Directory.Exists(root))
         {
-            var pm = new PayloadManager(Paths); await pm.Verify();
-            root = await Task.Run(() => pm.StageZip("arttunedb"));
+            var pm = new PayloadManager(Paths); await pm.VerifyPackage("arttunedb");
+            var preinstallStage = Path.Combine(Paths.Data, "staging", "preinstall-library");
+            root = await Task.Run(() =>
+            {
+                PayloadManager.TryCleanupDirectory(preinstallStage);
+                PayloadManager.ExtractZip(pm.Package("arttunedb"), preinstallStage);
+                return preinstallStage;
+            });
         }
         var library = await Task.Run(() => new LibraryScanner().Scan(root)); libraryRoot = root;
         LibraryVersion = library.Version; Games.Clear(); foreach (var g in library.Games) Games.Add(g);
@@ -204,7 +210,10 @@ public partial class MainViewModel : ObservableObject, IDisposable
     {
         OutputAdvice = OutputDeviceSelection.Advice(value);
         if (value == null) return;
-        State.OutputDeviceId = value.Id; Store.Save(State); RefreshRoutingGuide();
+        bool changed = State.OutputDeviceId != value.Id;
+        State.OutputDeviceId = value.Id;
+        if (changed && !Preview && !IsBusy) Store.Save(State);
+        RefreshRoutingGuide();
     }
     partial void OnShowAllOutputsChanged(bool value)
     {
@@ -223,7 +232,7 @@ public partial class MainViewModel : ObservableObject, IDisposable
     }
     private async Task SaveListeningVolume(CancellationToken token)
     {
-        try { await Task.Delay(150, token); Store.Save(State); }
+        try { await Task.Delay(150, token); if (!Preview && !IsBusy && !disposed) Store.Save(State); }
         catch (OperationCanceledException) { }
         catch (Exception e) { Log.Error(e, "Listening volume save failed"); Message = "音量已调整，但保存失败：" + e.Message; }
     }
@@ -235,7 +244,7 @@ public partial class MainViewModel : ObservableObject, IDisposable
     }
     private async Task UpdateBoost(double value, CancellationToken ct)
     {
-        try { await Task.Delay(120, ct); await Task.Run(() => new EapoConfigGenerator(Paths).UpdateBoostDb(value), ct); State.BoostDb = value; Store.Save(State); }
+        try { await Task.Delay(120, ct); await Task.Run(() => new EapoConfigGenerator(Paths).UpdateBoostDb(value), ct); State.BoostDb = value; if (!Preview && !IsBusy && !disposed) Store.Save(State); }
         catch (OperationCanceledException) { }
         catch (Exception e) { Log.Error(e, "Boost write failed"); Message = "音量调整失败：" + e.Message; }
     }
@@ -300,9 +309,13 @@ public partial class MainViewModel : ObservableObject, IDisposable
     {
         if (SelectedOutput == null) throw new InvalidOperationException("请先选择耳机。");
         using var enumerator = new MMDeviceEnumerator(); using var device = enumerator.GetDevice(SelectedOutput.Id);
+        using var client = device.AudioClient;
+        var mix = client.MixFormat;
+        StereoOutputAdapter.Validate(mix.Channels, mix.SampleRate);
         using var player = new WasapiOut(device, AudioClientShareMode.Shared, true, 50);
-        var signal = new SignalGenerator(48000, 2) { Gain = 0.025, Frequency = 440, Type = SignalGeneratorType.Sin };
-        player.Init(signal.Take(TimeSpan.FromSeconds(1))); player.Play(); await Task.Delay(1200);
+        var signal = new SignalGenerator(mix.SampleRate, 2) { Gain = 0.025, Frequency = 440, Type = SignalGeneratorType.Sin };
+        var adapted = new SharedOutputWaveProvider(new StereoOutputAdapter(signal.Take(TimeSpan.FromSeconds(1)), mix.Channels), mix);
+        player.Init(adapted); player.Play(); await Task.Delay(1200);
     }, "测试音播放完成。如果听见声音，可以继续部署。");
     [RelayCommand] private async Task Install() => await Run(async () =>
     {
@@ -316,7 +329,7 @@ public partial class MainViewModel : ObservableObject, IDisposable
             await Application.Current.Dispatcher.InvokeAsync(async () =>
             {
                 await LoadLibrary(); State.Installed = true;
-                try { await ApplyCore(); } catch { State.Installed = false; throw; }
+                try { await ApplyCore(); } catch { State.Installed = false; Store.Save(State); throw; }
             }).Task.Unwrap();
         }));
         IsInstalled = true; EngineStatus = "部署完成"; await CheckHealthCore();

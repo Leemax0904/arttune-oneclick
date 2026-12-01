@@ -80,6 +80,37 @@ public sealed class AppUpdateTests
         using var temp = new TestDirectory(); using var updater = new AppUpdateService(new(data: temp.Root));
         Assert.Throws<InvalidDataException>(() => updater.InstallerStart(Path.Combine(temp.Root, "elsewhere.exe"), Manifest()));
     }
+    [Fact] public async Task CheckManyFallsBackToSecondarySourceWhenPrimaryFails()
+    {
+        using var temp = new TestDirectory();
+        const string mirror1 = "https://primary.example.test/latest.json";
+        const string mirror2 = "https://fallback.example.test/latest.json";
+        using var http = Client(req => req.RequestUri!.AbsoluteUri == mirror1
+            ? new HttpResponseMessage(HttpStatusCode.ServiceUnavailable)
+            : Json(Manifest("0.2.0")));
+        using var updater = new AppUpdateService(new(data: temp.Root), http);
+        var offer = await updater.CheckMany([mirror1, mirror2], "0.1.9");
+        Assert.NotNull(offer);
+        Assert.Equal("0.2.0", offer!.Version);
+    }
+    [Fact] public async Task DownloadFallsBackToSecondaryMirrorWhenPrimaryFails()
+    {
+        using var temp = new TestDirectory();
+        const string primary = "https://primary.example.test/setup.exe";
+        const string fallback = "https://fallback.example.test/setup.exe";
+        var manifest = Manifest() with { DownloadUrl = primary, DownloadUrls = [primary, fallback] };
+        using var http = Client(req => req.RequestUri!.AbsoluteUri == primary
+            ? new HttpResponseMessage(HttpStatusCode.BadGateway)
+            : new HttpResponseMessage(HttpStatusCode.OK) { Content = new ByteArrayContent(Package) });
+        using var updater = new AppUpdateService(new(data: temp.Root), http);
+        var file = await updater.Download(manifest);
+        Assert.True(await AppUpdateService.Verify(file, manifest));
+    }
+    [Fact] public void InvalidFallbackDownloadUrlsAreRejected()
+    {
+        var bad = Manifest() with { DownloadUrls = ["https://ok.example.test/a.exe", "http://insecure.example.test/b.exe"] };
+        Assert.Throws<InvalidDataException>(() => AppUpdateService.Validate(bad));
+    }
     private static HttpResponseMessage Json(AppUpdateManifest manifest) => new(HttpStatusCode.OK) { Content = new StringContent(JsonSerializer.Serialize(manifest), Encoding.UTF8, "application/json") };
     private static HttpClient Client(Func<HttpRequestMessage, HttpResponseMessage> response) => new(new Handler(response));
     private sealed class Handler(Func<HttpRequestMessage, HttpResponseMessage> response) : HttpMessageHandler

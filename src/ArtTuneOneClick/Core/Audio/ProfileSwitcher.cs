@@ -20,7 +20,8 @@ public sealed class ProfileSwitcher(AppPaths paths, AppState state, StateStore s
         var configPath = Path.Combine(paths.Config, "config.txt");
         var oldConfig = File.Exists(configPath) ? File.ReadAllText(configPath) : null;
         var leq = new LeqController();
-        var leqSnapshot = snapshot.Where(d => d.Kind is EndpointKind.Cable8 or EndpointKind.Cable16).Select(d => (Device: d, Enabled: leq.IsEnabled(d), Release: leq.Release(d))).ToArray();
+        var leqSnapshot = snapshot.Where(d => d.Kind == EndpointKind.Cable8 || (d.Kind == EndpointKind.Cable16 && leq.IsEnabled(d)))
+            .Select(d => (Device: d, Enabled: leq.IsEnabled(d), Release: leq.Release(d))).ToArray();
         var hesuvi = Path.Combine(paths.Config, "HeSuVi");
         var hesuviSnapshot = Directory.Exists(hesuvi) ? Directory.GetFiles(hesuvi, "*.txt", SearchOption.AllDirectories).ToDictionary(f => f, File.ReadAllText) : [];
         bool wasRunning = relay.IsRunning;
@@ -43,9 +44,12 @@ public sealed class ProfileSwitcher(AppPaths paths, AppState state, StateStore s
             // bypass, and restore our complete config after normal preset loading.
             if (!state.Bypass) await new HeSuViController(paths).Apply(version, profile);
             generator.Write(content);
-            foreach (var device in snapshot.Where(d => d.Kind is EndpointKind.Cable8 or EndpointKind.Cable16))
-                await leq.Apply(device, LeqPolicy.Required(version, state.LeqAuto, state.Bypass) && device.Kind == EndpointKind.Cable8,
-                    version.LeqRelease, install: version.Channels == 8 && device.Kind == EndpointKind.Cable8 && version.LeqRelease != null);
+            foreach (var item in leqSnapshot)
+            {
+                bool enableLeq = LeqPolicy.Required(version, state.LeqAuto, state.Bypass) && item.Device.Kind == EndpointKind.Cable8;
+                bool installChain = version.Channels == 8 && item.Device.Kind == EndpointKind.Cable8 && version.LeqRelease != null;
+                await leq.Apply(item.Device, enableLeq, version.LeqRelease, install: installChain);
+            }
             target = await endpoints.Activate(version.Channels, state.OutputDeviceId ?? "");
             if (state.UseRelay) await relay.Start(EndpointManager.Require(endpoints.Enumerate(), EndpointKind.CableCapture).Id, state.OutputDeviceId!);
             EqAssignments.MigrateLegacy(state);

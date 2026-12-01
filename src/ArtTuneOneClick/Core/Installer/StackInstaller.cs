@@ -56,21 +56,26 @@ public sealed class StackInstaller(AppPaths paths, AppState state, StateStore st
                 case 6:
                     var hesuvi = Path.Combine(paths.Config, "HeSuVi");
                     if (!Directory.Exists(hesuvi)) Own("hesuvi");
-                    var heStage = await payloads.ExtractInstaller(payloads.Package("hesuvi"), "hesuvi");
-                    var heRoot = Directory.GetFiles(heStage, "HeSuVi.exe", SearchOption.AllDirectories).Select(Path.GetDirectoryName).FirstOrDefault() ?? throw new IOException("环绕安装包结构未知。");
-                    var journal = new DeploymentJournal(paths);
-                    journal.CopyTree(heRoot!, hesuvi);
-                    var hrir = payloads.StageZip("hrir");
-                    var waves = Directory.GetFiles(hrir, "EAC_*.wav", SearchOption.AllDirectories).Where(f => Path.GetRelativePath(hrir, f).Contains("hrir", StringComparison.OrdinalIgnoreCase)).ToArray();
-                    foreach (var wave in waves)
+                    string? heStage = null, hrir = null;
+                    try
                     {
-                        var relative = Path.GetRelativePath(hrir, wave); var index = relative.IndexOf("hrir" + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase);
-                        var target = AtomicFile.Under(hesuvi, relative[index..]); journal.Copy(wave, target);
+                        heStage = await payloads.ExtractInstaller(payloads.Package("hesuvi"), "hesuvi");
+                        var heRoot = Directory.GetFiles(heStage, "HeSuVi.exe", SearchOption.AllDirectories).Select(Path.GetDirectoryName).FirstOrDefault() ?? throw new IOException("环绕安装包结构未知。");
+                        var journal = new DeploymentJournal(paths);
+                        journal.CopyTree(heRoot!, hesuvi);
+                        hrir = payloads.StageZip("hrir");
+                        var waves = Directory.GetFiles(hrir, "EAC_*.wav", SearchOption.AllDirectories).Where(f => Path.GetRelativePath(hrir, f).Contains("hrir", StringComparison.OrdinalIgnoreCase)).ToArray();
+                        foreach (var wave in waves)
+                        {
+                            var relative = Path.GetRelativePath(hrir, wave); var index = relative.IndexOf("hrir" + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase);
+                            var target = AtomicFile.Under(hesuvi, relative[index..]); journal.Copy(wave, target);
+                        }
+                        if (!File.Exists(Path.Combine(hesuvi, "hrir", "EAC_Default.wav"))) throw new IOException("默认 HRIR 缺失。");
+                        journal.Copy(payloads.Package("hrir-refined48"), Path.Combine(hesuvi, "hrir", "EAC_Refined.wav"));
+                        Directory.CreateDirectory(Path.Combine(hesuvi, "hrir", "44"));
+                        journal.Copy(payloads.Package("hrir-refined44"), Path.Combine(hesuvi, "hrir", "44", "EAC_Refined.wav"));
                     }
-                    if (!File.Exists(Path.Combine(hesuvi, "hrir", "EAC_Default.wav"))) throw new IOException("默认 HRIR 缺失。");
-                    journal.Copy(payloads.Package("hrir-refined48"), Path.Combine(hesuvi, "hrir", "EAC_Refined.wav"));
-                    Directory.CreateDirectory(Path.Combine(hesuvi, "hrir", "44"));
-                    journal.Copy(payloads.Package("hrir-refined44"), Path.Combine(hesuvi, "hrir", "44", "EAC_Refined.wav"));
+                    finally { PayloadManager.TryCleanupDirectory(heStage); PayloadManager.TryCleanupDirectory(hrir); }
                     break;
                 case 7:
                     if (!Directory.Exists(paths.Library)) Own("library");
@@ -96,11 +101,15 @@ public sealed class StackInstaller(AppPaths paths, AppState state, StateStore st
             if (devices.Any(d => d.Kind is EndpointKind.Cable8 or EndpointKind.Cable16 or EndpointKind.CableCapture))
                 throw new InvalidOperationException("检测到不完整的旧版 VB-CABLE。请先用其官方卸载程序移除并重启，再继续部署。");
             var stage = payloads.StageZip("vbcable");
-            var setup = Directory.GetFiles(stage, "VBCABLE_Setup_x64.exe", SearchOption.AllDirectories).Single();
-            Own("vbcable");
-            // VB-CABLE's vendor-specific success codes are 0/1; reboot is always required.
-            var result = await ProcessRunner.Run(setup, ["-i", "-h"], ct);
-            if (result.ExitCode is not (0 or 1 or 3010)) throw new IOException("VB-CABLE 驱动安装失败：" + result.ExitCode);
+            try
+            {
+                var setup = Directory.GetFiles(stage, "VBCABLE_Setup_x64.exe", SearchOption.AllDirectories).Single();
+                Own("vbcable");
+                // VB-CABLE's vendor-specific success codes are 0/1; reboot is always required.
+                var result = await ProcessRunner.Run(setup, ["-i", "-h"], ct);
+                if (result.ExitCode is not (0 or 1 or 3010)) throw new IOException("VB-CABLE 驱动安装失败：" + result.ExitCode);
+            }
+            finally { PayloadManager.TryCleanupDirectory(stage); }
             state.RebootPending = true; state.RebootBootId = await BootId(); store.Save(state); await RegistryHelper.ResumeOnce(true);
             throw new RebootRequiredException();
         }
@@ -124,14 +133,18 @@ public sealed class StackInstaller(AppPaths paths, AppState state, StateStore st
             var vc = await ProcessRunner.Run(payloads.Package("vcredist"), ["/install", "/quiet", "/norestart"], ct);
             if (vc.ExitCode is not (0 or 3010 or 1638)) throw new IOException("VC++ 运行库安装失败：" + vc.ExitCode);
             var stage = await payloads.ExtractInstaller(payloads.Package("eapo"), "eapo");
-            var source = Directory.GetFiles(stage, "EqualizerAPO.dll", SearchOption.AllDirectories).Select(Path.GetDirectoryName).FirstOrDefault() ?? throw new IOException("APO 安装包结构未知。");
-            Directory.CreateDirectory(paths.Eapo);
-            foreach (var file in Directory.EnumerateFiles(source!, "*", SearchOption.AllDirectories))
+            try
             {
-                var relative = Path.GetRelativePath(source!, file);
-                if (relative.StartsWith('$') || relative.StartsWith("config" + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase)) continue;
-                var target = AtomicFile.Under(paths.Eapo, relative); new DeploymentJournal(paths).Copy(file, target);
+                var source = Directory.GetFiles(stage, "EqualizerAPO.dll", SearchOption.AllDirectories).Select(Path.GetDirectoryName).FirstOrDefault() ?? throw new IOException("APO 安装包结构未知。");
+                Directory.CreateDirectory(paths.Eapo);
+                foreach (var file in Directory.EnumerateFiles(source!, "*", SearchOption.AllDirectories))
+                {
+                    var relative = Path.GetRelativePath(source!, file);
+                    if (relative.StartsWith('$') || relative.StartsWith("config" + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase)) continue;
+                    var target = AtomicFile.Under(paths.Eapo, relative); new DeploymentJournal(paths).Copy(file, target);
+                }
             }
+            finally { PayloadManager.TryCleanupDirectory(stage); }
             using var key = Registry.LocalMachine.CreateSubKey("SOFTWARE\\EqualizerAPO"); key.SetValue("InstallPath", paths.Eapo); key.SetValue("ConfigPath", paths.Config);
             using var audio = Registry.LocalMachine.CreateSubKey("SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Audio");
             var oldProtected = audio.GetValue("DisableProtectedAudioDG");
@@ -184,9 +197,14 @@ public sealed class StackInstaller(AppPaths paths, AppState state, StateStore st
         else if (File.Exists(Path.Combine(paths.Config, "config.txt"))) AtomicFile.Write(Path.Combine(paths.Config, "config.txt"), "# ArtTune One-Click removed\n");
         if (state.OwnedComponents.Contains("vbcable") && devices.Any(d => d.Kind is EndpointKind.Cable8 or EndpointKind.Cable16 or EndpointKind.CableCapture))
         {
-            await payloads.Verify(); var stage = payloads.StageZip("vbcable");
-            var code = (await ProcessRunner.Run(Directory.GetFiles(stage, "VBCABLE_Setup_x64.exe", SearchOption.AllDirectories).Single(), ["-u", "-h"])).ExitCode;
-            if (code is not (0 or 1 or 3010)) throw new IOException("声卡卸载失败，请使用官方驱动安装包卸载。");
+            await payloads.VerifyPackage("vbcable");
+            var stage = payloads.StageZip("vbcable");
+            try
+            {
+                var code = (await ProcessRunner.Run(Directory.GetFiles(stage, "VBCABLE_Setup_x64.exe", SearchOption.AllDirectories).Single(), ["-u", "-h"])).ExitCode;
+                if (code is not (0 or 1 or 3010)) throw new IOException("声卡卸载失败，请使用官方驱动安装包卸载。");
+            }
+            finally { PayloadManager.TryCleanupDirectory(stage); }
         }
         if (state.OwnedComponents.Contains("eapo"))
         {

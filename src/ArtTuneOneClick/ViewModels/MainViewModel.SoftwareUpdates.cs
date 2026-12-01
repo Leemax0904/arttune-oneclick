@@ -26,22 +26,26 @@ public partial class MainViewModel
     [ObservableProperty] private string appUpdateVersion = "";
     [ObservableProperty] private double appUpdateProgress;
     public bool ShowAppUpdateBanner => AppUpdateAvailable && !RebootPending && !UninstallPending;
-    private string UpdateSource => State.AppUpdateManifestUrl ?? AppUpdateService.BundledSource();
+    private IReadOnlyList<string> UpdateSources => State.AppUpdateManifestUrl != null
+        ? (string.IsNullOrWhiteSpace(State.AppUpdateManifestUrl) ? [] : [State.AppUpdateManifestUrl])
+        : AppUpdateService.BundledSources();
+    private string UpdateSource => UpdateSources.FirstOrDefault() ?? "";
     private void InitializeSoftwareUpdates()
     {
         AppUpdateSourceInput = UpdateSource; AutoCheckAppUpdates = State.AutoCheckAppUpdates; updatePreferencesReady = true;
-        AppUpdateStatus = string.IsNullOrWhiteSpace(UpdateSource) ? "尚未配置固定下载地址，在线更新通道暂未启用。" : "可检查程序新版本，个人 EQ 与设置保留。";
+        AppUpdateStatus = UpdateSources.Count == 0 ? "尚未配置固定下载地址，在线更新通道暂未启用。" : "可检查程序新版本，个人 EQ 与设置保留。";
     }
     partial void OnAppUpdateAvailableChanged(bool value) => OnPropertyChanged(nameof(ShowAppUpdateBanner));
     partial void OnAutoCheckAppUpdatesChanged(bool value)
     {
         if (!updatePreferencesReady || Preview) return;
         State.AutoCheckAppUpdates = value;
+        if (IsBusy) return;
         try { Store.Save(State); } catch (Exception e) { AppUpdateStatus = "更新偏好保存失败：" + e.Message; }
     }
     private async Task CheckAppUpdateOnStartup()
     {
-        if (Preview || !AutoCheckAppUpdates || string.IsNullOrWhiteSpace(UpdateSource) || State.LastAppUpdateCheck > DateTimeOffset.UtcNow.AddHours(-6)) return;
+        if (Preview || !AutoCheckAppUpdates || UpdateSources.Count == 0 || State.LastAppUpdateCheck > DateTimeOffset.UtcNow.AddHours(-6)) return;
         try { await Task.Delay(3000, updateLifetime.Token); await CheckSoftwareUpdateCore(updateLifetime.Token); }
         catch (OperationCanceledException) { }
         catch (Exception e) { Log.Warning(e, "Automatic app update check failed"); AppUpdateStatus = "程序更新暂时无法检查，可稍后手动重试。"; }
@@ -51,11 +55,11 @@ public partial class MainViewModel
         await updateCheckGate.WaitAsync(ct);
         try
         {
-            string source = UpdateSource;
-            if (string.IsNullOrWhiteSpace(source)) { AppUpdateStatus = "尚未配置固定更新地址，等待 leegro 公布更新通道。"; return; }
+            var sources = UpdateSources;
+            if (sources.Count == 0) { AppUpdateStatus = "尚未配置固定更新地址，等待 leegro 公布更新通道。"; return; }
             AppUpdateStatus = "正在检查程序更新…";
-            var offer = await SoftwareUpdater.Check(source, CurrentAppVersion, ct);
-            if (source != UpdateSource) return;
+            var offer = await SoftwareUpdater.CheckMany(sources, CurrentAppVersion, ct);
+            if (!sources.SequenceEqual(UpdateSources, StringComparer.OrdinalIgnoreCase)) return;
             softwareOffer = offer; AppUpdateAvailable = offer != null; AppUpdateNotes = offer?.ReleaseNotes ?? ""; AppUpdateVersion = offer?.Version ?? "";
             AppUpdateStatus = offer == null ? "当前已是该更新通道的最新版本。" : $"发现 v{offer.Version} · 安装包 {offer.Size / 1024d / 1024:F1} MB，点击下载并安装。";
             State.LastAppUpdateCheck = DateTimeOffset.UtcNow;

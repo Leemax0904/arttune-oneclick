@@ -104,9 +104,16 @@ public sealed class EndpointDiscoveryTests
         Assert.Contains("Bluetooth headphones", report); Assert.Contains("未插入", report); Assert.Contains("OtherVirtual", report);
         Assert.Contains("ghost: device invalidated", report); Assert.Contains("windows-default", report);
     }
-    [Theory] [InlineData(1)] [InlineData(2)] [InlineData(8)]
+    [Theory] [InlineData(1)] [InlineData(2)] [InlineData(6)] [InlineData(8)]
     public void MultiChannelOutputExplainsAutomaticFrontPairRouting(int channels)
-        => Assert.Equal(channels > 2, OutputDeviceSelection.Advice(Device(channels: channels)).Contains("前置左右声道"));
+    {
+        var advice = OutputDeviceSelection.Advice(Device(channels: channels));
+        Assert.Equal(channels > 2, advice.Contains("前置左右声道"));
+        Assert.Equal(channels > 2, advice.Contains("虚拟 7.1"));
+        Assert.Equal(channels != 2, advice.Contains("切回双声道"));
+        Assert.Equal(channels == 1, advice.Contains("单声道"));
+        Assert.Equal(channels == 2, advice.Contains("符合推荐模式"));
+    }
     [Fact] public void DeviceNotificationsArePublishedWithoutStartingAudio()
     {
         using var relay = new WasapiRelayEngine(); int changes = 0;

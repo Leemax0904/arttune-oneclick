@@ -55,6 +55,13 @@ public sealed class RelayCompatibilityTests
         });
         Assert.Equal(new[] { "defaults", "LEQ" }, completed); Assert.Single(errors); Assert.Contains("restore format", errors[0].Message); Assert.Contains("access denied", errors[0].Message);
     }
+    [Fact] public void HeSuViArgumentParserSupportsQuotedSpacesAndRejectsShellOperators()
+    {
+        var args = HeSuViController.ParseArguments("-deactivateeverything -common \"EAC Default.wav\" -preset \"BO7 V3+\"");
+        Assert.Equal(new[] { "-deactivateeverything", "-common", "EAC Default.wav", "-preset", "BO7 V3+" }, args);
+        Assert.Throws<InvalidDataException>(() => HeSuViController.ParseArguments("-common a & calc.exe"));
+        Assert.Throws<InvalidDataException>(() => HeSuViController.ParseArguments("-common \"unterminated"));
+    }
     private sealed class Samples(float[] data, int maxRead = int.MaxValue) : ISampleProvider
     {
         private int position;

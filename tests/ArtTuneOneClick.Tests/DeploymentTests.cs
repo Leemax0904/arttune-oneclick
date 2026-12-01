@@ -68,4 +68,15 @@ public sealed class DeploymentTests
         using var d=new TestDirectory();var packages=new List<PayloadPackage>();foreach(var c in new[]{"vbcable","eapo","hesuvi","reaplugs","arttunedb","leq","hrir","vcredist"}){d.Write(c+".zip","bad");packages.Add(new(c,c+".zip","1",new string('0',64),3,"https://example.com"));}
         d.Write("manifest.json",System.Text.Json.JsonSerializer.Serialize(new PayloadManifest(1,"test",packages)));await Assert.ThrowsAsync<InvalidDataException>(()=>new PayloadManager(new(d.Root,d.Root,d.Root)).Verify());
     }
+    [Fact] public async Task SinglePackageVerificationDoesNotRequireUnrelatedPayloads()
+    {
+        using var d=new TestDirectory();
+        var file=d.Write("vbcable.zip","ok");
+        var hash=Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes("ok")));
+        var packages=new PayloadPackage[]{new("vbcable","vbcable.zip","45",hash,2,"https://example.com"),new("leq","missing.exe","1",new string('0',64),10,"https://example.com")};
+        d.Write("manifest.json",System.Text.Json.JsonSerializer.Serialize(new PayloadManifest(1,"test",packages)));
+        var pm=new PayloadManager(new(d.Root,d.Root,d.Root));
+        await pm.VerifyPackage("vbcable");
+        await Assert.ThrowsAsync<InvalidDataException>(()=>pm.Verify());
+    }
 }

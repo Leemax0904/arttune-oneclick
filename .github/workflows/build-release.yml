@@ -1,4 +1,4 @@
-name: Build Windows offline package
+name: Build and Release Windows Package
 on:
   workflow_dispatch:
   push:
@@ -7,7 +7,7 @@ jobs:
   build:
     runs-on: windows-latest
     permissions:
-      contents: read
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
@@ -18,12 +18,86 @@ jobs:
         run: ./scripts/fetch-payloads.ps1 -Pinned
       - name: Build, test, publish and package
         shell: pwsh
-        run: ./scripts/build.ps1 -SkipFetch -Iscc 'C:\Program Files (x86)\Inno Setup 6\ISCC.exe'
-      - uses: actions/upload-artifact@v4
+        env:
+          R2_PUBLIC_BASE_URL: ${{ vars.R2_PUBLIC_BASE_URL }}
+          GITHUB_REPO: ${{ github.repository }}
+        run: |
+          $ghLatest = "https://github.com/$env:GITHUB_REPO/releases/latest/download/latest.json"
+          if (![string]::IsNullOrWhiteSpace($env:R2_PUBLIC_BASE_URL)) {
+            $base = $env:R2_PUBLIC_BASE_URL.TrimEnd('/')
+            ./scripts/build.ps1 -SkipFetch -Iscc 'C:\Program Files (x86)\Inno Setup 6\ISCC.exe' `
+              -UpdateManifestUrl "$base/latest.json" `
+              -FallbackUpdateManifestUrls @($ghLatest)
+          } else {
+            ./scripts/build.ps1 -SkipFetch -Iscc 'C:\Program Files (x86)\Inno Setup 6\ISCC.exe' `
+              -UpdateManifestUrl $ghLatest
+          }
+      - name: Generate latest.json for lightweight online update
+        shell: pwsh
+        env:
+          R2_PUBLIC_BASE_URL: ${{ vars.R2_PUBLIC_BASE_URL }}
+          GITHUB_REPO: ${{ github.repository }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          $tag = if ($env:REF_NAME -match '^v') { $env:REF_NAME } else { "v" + (Get-Item dist/ArtTuneOneClick_AppUpdate_Setup.exe).VersionInfo.ProductVersion.Trim() }
+          $ghUrl = "https://github.com/$env:GITHUB_REPO/releases/download/$tag/ArtTuneOneClick_AppUpdate_Setup.exe"
+          if (![string]::IsNullOrWhiteSpace($env:R2_PUBLIC_BASE_URL)) {
+            $base = $env:R2_PUBLIC_BASE_URL.TrimEnd('/')
+            ./scripts/new-app-update.ps1 `
+              -Installer dist/ArtTuneOneClick_AppUpdate_Setup.exe `
+              -DownloadUrl "$base/releases/$tag/ArtTuneOneClick_AppUpdate_Setup.exe" `
+              -FallbackDownloadUrls @($ghUrl) `
+              -OutputPath dist/latest.json `
+              -ReleaseNotes "ArtTune One-Click $tag"
+          } else {
+            ./scripts/new-app-update.ps1 `
+              -Installer dist/ArtTuneOneClick_AppUpdate_Setup.exe `
+              -DownloadUrl $ghUrl `
+              -OutputPath dist/latest.json `
+              -ReleaseNotes "ArtTune One-Click $tag"
+          }
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
         with:
           name: ArtTuneOneClick-win-x64
           path: |
             dist/ArtTuneOneClick_AllInOne_Setup.exe
+            dist/ArtTuneOneClick_AppUpdate_Setup.exe
             dist/ArtTuneOneClick-Portable.zip
+            dist/SHA256SUMS.txt
+            dist/latest.json
             TestResults/*.trx
             payloads/manifest.json
+      - name: Sync release files to Cloudflare R2 (China-friendly mirror)
+        if: startsWith(github.ref, 'refs/tags/v') && vars.R2_PUBLIC_BASE_URL != ''
+        shell: pwsh
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ENDPOINT: ${{ vars.R2_ENDPOINT }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          if ([string]::IsNullOrWhiteSpace($env:AWS_ACCESS_KEY_ID) -or [string]::IsNullOrWhiteSpace($env:AWS_SECRET_ACCESS_KEY)) {
+            Write-Host 'Skipping R2 upload because credentials are not configured.'
+            exit 0
+          }
+          aws s3 cp dist/ArtTuneOneClick_AppUpdate_Setup.exe "s3://$env:R2_BUCKET/releases/$env:TAG/ArtTuneOneClick_AppUpdate_Setup.exe" --endpoint-url $env:R2_ENDPOINT --content-type application/octet-stream
+          aws s3 cp dist/ArtTuneOneClick_AllInOne_Setup.exe "s3://$env:R2_BUCKET/releases/$env:TAG/ArtTuneOneClick_AllInOne_Setup.exe" --endpoint-url $env:R2_ENDPOINT --content-type application/octet-stream
+          aws s3 cp dist/latest.json "s3://$env:R2_BUCKET/latest.json" --endpoint-url $env:R2_ENDPOINT --content-type application/json --cache-control "no-cache, max-age=60"
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          gh release create $env:TAG `
+            dist/ArtTuneOneClick_AllInOne_Setup.exe `
+            dist/ArtTuneOneClick_AppUpdate_Setup.exe `
+            dist/ArtTuneOneClick-Portable.zip `
+            dist/SHA256SUMS.txt `
+            dist/latest.json `
+            --title "ArtTune One-Click $env:TAG" `
+            --generate-notes

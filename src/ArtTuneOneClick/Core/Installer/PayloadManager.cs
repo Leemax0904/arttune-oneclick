@@ -11,18 +11,26 @@ public sealed class PayloadManager(AppPaths paths)
         new JsonSerializerOptions { PropertyNameCaseInsensitive = true }) ?? throw new InvalidDataException("载荷清单无效。");
     public string Package(string component) => AtomicFile.Under(paths.Payloads, Manifest.Packages.FirstOrDefault(p => p.Component == component)?.File
         ?? throw new FileNotFoundException("离线载荷缺失：" + component));
+    public async Task VerifyPackage(string component, CancellationToken ct = default)
+    {
+        if (Manifest.SchemaVersion != 1) throw new InvalidDataException("不支持的载荷清单格式。");
+        var matches = Manifest.Packages.Where(p => p.Component == component).ToArray();
+        if (matches.Length == 0) throw new FileNotFoundException("离线载荷缺失：" + component);
+        foreach (var p in matches) await VerifyEntry(p, ct);
+    }
     public async Task Verify(CancellationToken ct = default)
     {
         if (Manifest.SchemaVersion != 1) throw new InvalidDataException("不支持的载荷清单格式。");
         foreach (var required in new[] { "vbcable", "eapo", "hesuvi", "reaplugs", "arttunedb", "leq", "hrir", "vcredist" }) _ = Package(required);
-        foreach (var p in Manifest.Packages)
-        {
-            var path = AtomicFile.Under(paths.Payloads, p.File);
-            if (!File.Exists(path) || new FileInfo(path).Length != p.Size) throw new InvalidDataException("离线文件缺失或大小异常：" + p.File);
-            await using var stream = File.OpenRead(path);
-            var hash = Convert.ToHexString(await SHA256.HashDataAsync(stream, ct));
-            if (!hash.Equals(p.Sha256, StringComparison.OrdinalIgnoreCase)) throw new InvalidDataException("离线文件 SHA256 校验失败：" + p.File);
-        }
+        foreach (var p in Manifest.Packages) await VerifyEntry(p, ct);
+    }
+    private async Task VerifyEntry(PayloadPackage p, CancellationToken ct)
+    {
+        var path = AtomicFile.Under(paths.Payloads, p.File);
+        if (!File.Exists(path) || new FileInfo(path).Length != p.Size) throw new InvalidDataException("离线文件缺失或大小异常：" + p.File);
+        await using var stream = File.OpenRead(path);
+        var hash = Convert.ToHexString(await SHA256.HashDataAsync(stream, ct));
+        if (!hash.Equals(p.Sha256, StringComparison.OrdinalIgnoreCase)) throw new InvalidDataException("离线文件 SHA256 校验失败：" + p.File);
     }
     public static void ExtractZip(string zip, string destination)
     {
@@ -58,5 +66,10 @@ public sealed class PayloadManager(AppPaths paths)
     {
         var stage = Path.Combine(paths.Data, "staging", component + "-" + Guid.NewGuid().ToString("N"));
         ExtractZip(Package(component), stage); return stage;
+    }
+    public static void TryCleanupDirectory(string? path)
+    {
+        if (string.IsNullOrWhiteSpace(path) || !Directory.Exists(path)) return;
+        try { Directory.Delete(path, true); } catch { }
     }
 }
