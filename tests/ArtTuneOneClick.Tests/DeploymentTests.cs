@@ -77,6 +77,6 @@ public sealed class DeploymentTests
         d.Write("manifest.json",System.Text.Json.JsonSerializer.Serialize(new PayloadManifest(1,"test",packages)));
         var pm=new PayloadManager(new(d.Root,d.Root,d.Root));
         await pm.VerifyPackage("vbcable");
-        await Assert.ThrowsAsync<InvalidDataException>(()=>pm.Verify());
+        await Assert.ThrowsAsync<FileNotFoundException>(()=>pm.Verify());
     }
 }
