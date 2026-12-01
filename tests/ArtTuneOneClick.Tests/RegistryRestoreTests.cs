@@ -159,4 +159,27 @@ public sealed class RegistryRestoreTests
             Registry.CurrentUser.DeleteSubKeyTree(Root, false);
         }
     }
+
+    [Fact] public void WindowsListenPropertiesAreManagedForBackupAndRestore()
+    {
+        Assert.True(EndpointRegistryBackup.ManagedValue("Properties", WindowsListenController.TargetKey));
+        Assert.True(EndpointRegistryBackup.ManagedValue("Properties", WindowsListenController.EnableKey));
+    }
+    [Fact] public void WindowsListenControllerTogglesAndCleansUpTargetInIsolatedKey()
+    {
+        var rootPath = "Software\\ArtTuneOneClickTests\\" + Guid.NewGuid().ToString("N");
+        try
+        {
+            using (var props = Registry.CurrentUser.CreateSubKey(rootPath + "\\Properties")) { }
+            Assert.False(WindowsListenController.IsEnabled(Registry.CurrentUser, rootPath));
+            Assert.True(WindowsListenController.SetValues(Registry.CurrentUser, rootPath, true, "{0.0.0.00000000}.{11111111-1111-1111-1111-111111111111}"));
+            Assert.True(WindowsListenController.IsEnabled(Registry.CurrentUser, rootPath));
+            Assert.Equal("{0.0.0.00000000}.{11111111-1111-1111-1111-111111111111}", WindowsListenController.TargetDeviceId(Registry.CurrentUser, rootPath));
+            Assert.False(WindowsListenController.SetValues(Registry.CurrentUser, rootPath, true, "{0.0.0.00000000}.{11111111-1111-1111-1111-111111111111}"));
+            Assert.True(WindowsListenController.SetValues(Registry.CurrentUser, rootPath, false));
+            Assert.False(WindowsListenController.IsEnabled(Registry.CurrentUser, rootPath));
+            Assert.Null(WindowsListenController.TargetDeviceId(Registry.CurrentUser, rootPath));
+        }
+        finally { Registry.CurrentUser.DeleteSubKeyTree(rootPath, false); }
+    }
 }

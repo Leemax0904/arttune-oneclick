@@ -16,6 +16,7 @@ public sealed class AppState
     public bool Bypass { get; set; }
     public bool UseRelay { get; set; } = true;
     public bool MinimizeToTray { get; set; } = true;
+    public bool ListenOnExit { get; set; }
     public bool LeqAuto { get; set; } = true;
     public bool Installed { get; set; }
     public int InstallStep { get; set; }

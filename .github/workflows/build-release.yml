@@ -85,6 +85,7 @@ jobs:
           }
           aws s3 cp dist/ArtTuneOneClick_AppUpdate_Setup.exe "s3://$env:R2_BUCKET/releases/$env:TAG/ArtTuneOneClick_AppUpdate_Setup.exe" --endpoint-url $env:R2_ENDPOINT --content-type application/octet-stream
           aws s3 cp dist/ArtTuneOneClick_AllInOne_Setup.exe "s3://$env:R2_BUCKET/releases/$env:TAG/ArtTuneOneClick_AllInOne_Setup.exe" --endpoint-url $env:R2_ENDPOINT --content-type application/octet-stream
+          aws s3 cp dist/ArtTuneOneClick_AllInOne_Setup.exe "s3://$env:R2_BUCKET/latest/ArtTuneOneClick_AllInOne_Setup.exe" --endpoint-url $env:R2_ENDPOINT --content-type application/octet-stream --cache-control "no-cache, max-age=60"
           aws s3 cp dist/latest.json "s3://$env:R2_BUCKET/latest.json" --endpoint-url $env:R2_ENDPOINT --content-type application/json --cache-control "no-cache, max-age=60"
       - name: Publish GitHub Release
         if: startsWith(github.ref, 'refs/tags/v')

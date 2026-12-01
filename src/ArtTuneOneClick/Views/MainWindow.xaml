@@ -196,7 +196,7 @@
        <Button Content="查看原始 GitHub 项目 ↗" Click="OpenUpstream" Style="{StaticResource LinkButton}" Margin="0,15,0,0"/>
       </StackPanel></Border>
       <Border Style="{StaticResource Card}"><StackPanel><TextBlock Text="日常使用" Style="{StaticResource Title}"/>
-       <CheckBox Content="使用内置声音转发（推荐）" IsChecked="{Binding UseRelay}"/><CheckBox Content="按预设自动调整响度均衡" IsChecked="{Binding LeqAuto}"/><CheckBox Content="关闭窗口后留在系统托盘" IsChecked="{Binding MinimizeToTray}"/>
+       <CheckBox Content="使用内置声音转发（推荐）" IsChecked="{Binding UseRelay}"/><CheckBox Content="按预设自动调整响度均衡" IsChecked="{Binding LeqAuto}"/><CheckBox Content="关闭窗口后留在系统托盘" IsChecked="{Binding MinimizeToTray}"/><CheckBox Content="彻底退出后改用 Windows 原生侦听保持出声（0 后台进程，延迟略高，建议进游戏前退出）" IsChecked="{Binding ListenOnExit}" IsEnabled="{Binding UseRelay}"/>
        <TextBlock Text="快捷键：Ctrl + Alt + B 对比原声　/　Ctrl + Alt + M 静音" Style="{StaticResource Caption}" Margin="0,8,0,16"/>
        <WrapPanel><Button Content="保存设置" Style="{StaticResource Primary}" Command="{Binding SaveSettingsCommand}"/><Button Content="开机自启" Command="{Binding EnableAutoStartCommand}"/><Button Content="取消自启" Command="{Binding DisableAutoStartCommand}"/></WrapPanel>
       </StackPanel></Border>

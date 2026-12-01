@@ -69,6 +69,7 @@ public partial class MainViewModel : ObservableObject, IDisposable
     [ObservableProperty] private bool useRelay = true;
     [ObservableProperty] private bool leqAuto = true;
     [ObservableProperty] private bool minimizeToTray = true;
+    [ObservableProperty] private bool listenOnExit;
     [ObservableProperty] private double boostDb;
     [ObservableProperty] private double listeningVolumePercent = 100;
     [ObservableProperty] private double progress;
@@ -94,7 +95,7 @@ public partial class MainViewModel : ObservableObject, IDisposable
         InitializeAutomaticEq();
         ShowAllOutputs = State.ShowAllOutputs;
         EqAssignments.MigrateLegacy(State);
-        IsInstalled = State.Installed; BoostDb = State.BoostDb; Bypass = State.Bypass; UseRelay = State.UseRelay; LeqAuto = State.LeqAuto; MinimizeToTray = State.MinimizeToTray;
+        IsInstalled = State.Installed; BoostDb = State.BoostDb; Bypass = State.Bypass; UseRelay = State.UseRelay; LeqAuto = State.LeqAuto; MinimizeToTray = State.MinimizeToTray; ListenOnExit = State.ListenOnExit;
         RefreshSetupState(); ShowSetupSteps = State.RebootPending || State.InstallStep is > 0 and < 9;
         ListeningVolumePercent = State.ListeningVolumePercent;
         Relay.ListeningGain = ListeningVolumeProvider.FromPercent(ListeningVolumePercent);
@@ -115,6 +116,8 @@ public partial class MainViewModel : ObservableObject, IDisposable
             MixerNotice = mixers.Count > 0 ? "检测到 " + string.Join("、", mixers) + "。可在设置中选择保留现有路由。" : "内置声音转发会把游戏声音送到所选耳机。";
             await LoadLibrary();
             EngineStatus = State.Installed ? "已部署 · 可体检" : "等待首次部署";
+            if (State.Installed && !State.RebootPending && !State.UninstallPending && !Preview)
+                await DisableWindowsListenIfActive();
             if (State.Installed && !State.RebootPending && !State.UninstallPending && State.UseRelay && !Preview && SelectedOutput != null)
                 await Relay.Start(EndpointManager.Require(Endpoints.Enumerate(), EndpointKind.CableCapture).Id, SelectedOutput.Id);
             if (State.Installed && !Preview) await CheckHealthCore();
@@ -494,9 +497,32 @@ public partial class MainViewModel : ObservableObject, IDisposable
     }, "EQ 恢复操作完成");
     [RelayCommand] private async Task SaveSettings() => await Run(async () =>
     {
-        CanMutate(); State.UseRelay = UseRelay; State.LeqAuto = LeqAuto; State.MinimizeToTray = MinimizeToTray; Store.Save(State);
-        if (State.Installed) { await Relay.Stop(); await ApplyCore(); }
+        CanMutate(); State.UseRelay = UseRelay; State.LeqAuto = LeqAuto; State.MinimizeToTray = MinimizeToTray; State.ListenOnExit = ListenOnExit; Store.Save(State);
+        if (State.Installed) { await Relay.Stop(); await DisableWindowsListenIfActive(); await ApplyCore(); }
     }, "设置已保存");
+    public bool CanHandoverListenOnExit => State.Installed && !State.RebootPending && !State.UninstallPending && State.UseRelay && ListenOnExit && !Preview && !string.IsNullOrWhiteSpace(State.OutputDeviceId);
+    private async Task DisableWindowsListenIfActive()
+    {
+        try
+        {
+            var capture = Endpoints.Enumerate().FirstOrDefault(d => d.Kind == EndpointKind.CableCapture);
+            if (capture != null && WindowsListenController.IsEnabled(capture))
+                await Task.Run(() => WindowsListenController.Apply(capture, false));
+        }
+        catch (Exception e) { Log.Warning(e, "Failed to disable Windows native listen"); }
+    }
+    public async Task HandoverToWindowsListenOnExit()
+    {
+        if (!CanHandoverListenOnExit) return;
+        try
+        {
+            await Relay.Stop();
+            var capture = Endpoints.Enumerate().FirstOrDefault(d => d.Kind == EndpointKind.CableCapture);
+            if (capture != null)
+                await Task.Run(() => WindowsListenController.Apply(capture, true, State.OutputDeviceId));
+        }
+        catch (Exception e) { Log.Warning(e, "Failed to hand over to Windows native listen on exit"); }
+    }
     [RelayCommand] private async Task EnableAutoStart() => await Run(async () => { CanMutate(); await RegistryHelper.AutoStart(true); }, "已启用登录后启动");
     [RelayCommand] private async Task DisableAutoStart() => await Run(async () => { CanMutate(); await RegistryHelper.AutoStart(false); }, "已关闭登录后启动");
     [RelayCommand] private void OpenLogs() { Directory.CreateDirectory(Paths.Data); Process.Start(new ProcessStartInfo("explorer.exe", Paths.Data) { UseShellExecute = true }); }

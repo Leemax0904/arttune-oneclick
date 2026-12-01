@@ -51,7 +51,9 @@ public sealed class ProfileSwitcher(AppPaths paths, AppState state, StateStore s
                 await leq.Apply(item.Device, enableLeq, version.LeqRelease, install: installChain);
             }
             target = await endpoints.Activate(version.Channels, state.OutputDeviceId ?? "");
-            if (state.UseRelay) await relay.Start(EndpointManager.Require(endpoints.Enumerate(), EndpointKind.CableCapture).Id, state.OutputDeviceId!);
+            var captureDevice = EndpointManager.Require(endpoints.Enumerate(), EndpointKind.CableCapture);
+            if (WindowsListenController.IsEnabled(captureDevice)) await WindowsListenController.Apply(captureDevice, false);
+            if (state.UseRelay) await relay.Start(captureDevice.Id, state.OutputDeviceId!);
             EqAssignments.MigrateLegacy(state);
             state.Game = version.Game; state.Version = version.Name; state.ProfileFile = profile.File; state.EqFile = eq;
             EqAssignments.Remember(state, version, eq);

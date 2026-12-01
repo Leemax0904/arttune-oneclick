@@ -22,7 +22,7 @@ public static class EndpointRegistryBackup
     public static bool ManagedValue(string scope, string name)
     {
         if (scope.Equals("Properties", StringComparison.OrdinalIgnoreCase))
-            return new[] { "{a45c254e-df1c-4efd-8020-67d146a850e0},2", "{259abffc-50a7-47ce-af08-68c9a7d73366},12", "{1e94c58f-3e40-4ddb-b10c-a86d8b870a31},2" }.Contains(name, StringComparer.OrdinalIgnoreCase);
+            return new[] { "{a45c254e-df1c-4efd-8020-67d146a850e0},2", "{259abffc-50a7-47ce-af08-68c9a7d73366},12", "{1e94c58f-3e40-4ddb-b10c-a86d8b870a31},2", "{24dbb0fc-9311-4b3d-9cf0-18ff155639d4},0", "{24dbb0fc-9311-4b3d-9cf0-18ff155639d4},1" }.Contains(name, StringComparer.OrdinalIgnoreCase);
         bool leq = Regex.IsMatch(name, @"^\{(?:fc52a749-4be9-4510-896e-966ba6525980|9c00eeed-edce-4cd8-ae08-cb05e8ef57a0)\},\d+$", RegexOptions.IgnoreCase);
         if (scope.Equals(Scopes[2], StringComparison.OrdinalIgnoreCase)) return leq;
         return scope.Equals("FxProperties", StringComparison.OrdinalIgnoreCase) && (leq || Regex.IsMatch(name,

@@ -1,5 +1,5 @@
 #define AppName "ArtTune One-Click"
-#define AppVersion "0.2.0"
+#define AppVersion "0.2.1"
 [Setup]
 AppId={{E78907AE-036B-44C2-B672-81003A2C5961}
 AppName={#AppName}

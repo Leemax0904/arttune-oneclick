@@ -91,14 +91,17 @@ public partial class MainWindow : FluentWindow
         catch (Exception ex) { vm.Message = "无法打开浏览器：" + ex.Message; }
     }
     private async void FavoriteClick(object sender, RoutedEventArgs e) { if (sender is System.Windows.Controls.MenuItem { DataContext: FavoriteProfile favorite }) await vm.ApplyFavorite(favorite); }
-    private void ExitApp(object sender, RoutedEventArgs e)
+    private async void ExitApp(object sender, RoutedEventArgs e)
     {
         if (vm.IsBusy) { vm.Message = "当前操作尚未结束，请等待完成后退出。"; return; }
-        App.Exiting = true; Close(); Application.Current.Shutdown();
+        App.Exiting = true;
+        await vm.HandoverToWindowsListenOnExit();
+        Close(); Application.Current.Shutdown();
     }
     protected override void OnClosing(CancelEventArgs e)
     {
         if (!App.Exiting && (vm.IsBusy || (!vm.Preview && vm.MinimizeToTray))) { e.Cancel = true; if (!vm.IsBusy) Hide(); else vm.Message = "正在处理，请等待操作完成。"; }
+        else if (!App.Exiting && vm.CanHandoverListenOnExit) { e.Cancel = true; ExitApp(this, new RoutedEventArgs()); }
         else { vm.PropertyChanged -= UpdateGuide; if (source != null) { UnregisterHotKey(source.Handle, 1); UnregisterHotKey(source.Handle, 2); UnregisterHotKey(source.Handle, 3); source.RemoveHook(WndProc); } Tray.Dispose(); }
         base.OnClosing(e);
     }
