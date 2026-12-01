@@ -10,7 +10,7 @@ ArtTune 原作者为 [ArtIsWar](https://youtube.com/artiswar)，上游 [ArtTuneD
 
 ## 在另一台电脑开始
 
-1. 下载源码 ZIP 解压；若下载的是 Git bundle，执行 `git clone ArtTuneOneClick-0.1.9-Git.bundle ArtTuneOneClick`。源码不包含个人设置、现场日志或密钥。
+1. 登录已获权限的 GitHub 账号，从私有仓库执行 `git clone https://github.com/Leemax0904/arttune-oneclick.git`，以 `main` 接续开发。也可以下载源码 ZIP 解压；若下载的是 Git bundle，执行 `git clone ArtTuneOneClick-0.1.9-Git.bundle ArtTuneOneClick`。源码不包含个人设置、现场日志或密钥。
 2. 安装 Git、.NET 8 SDK（x64）；完整打包还需 Inno Setup 6。
 3. 从项目根目录运行 `powershell -ExecutionPolicy Bypass -File scripts/fetch-payloads.ps1 -Pinned`，按跟踪的 manifest 获取并验证 12 个离线载荷。也可以把保留的原始 payloads 目录完整放回项目根目录。
 4. 执行 `dotnet test ArtTuneOneClick.sln -c Release`。当前基线 195 项通过。
@@ -79,7 +79,9 @@ ArtTune 原作者为 [ArtIsWar](https://youtube.com/artiswar)，上游 [ArtTuneD
 
 发布者目前没有固定公开下载地址，`channel.json` 为空。在线更新尚未对用户接通。确定地址后用 `build.ps1 -UpdateManifestUrl <HTTPS JSON 直链>` 构建，上传 EXE，并用 `new-app-update.ps1` 生成和上传同一固定位置的 latest.json。0.1.8 以前需手动升级一次带来源的版本；0.1.9 也支持手动配置发布者来源。
 
-源码 ZIP 和完整 Git bundle 已在本机生成并验证可恢复。此前上传的 ChatGPT 私有交接页虽然可由后台读取，但用户打开显示“Page unavailable”，不能作为已验证可用的交接入口。GitHub 私有仓库上传正在等待重新登录；旧登录凭据验证返回 401。只有远端仓库与文件读回验证成功后，才可记录为已上线。不要从文件、聊天或历史中提取密钥并提交；远端授权与公共发布地址应另行确认真实可用状态。
+开发交接入口为 [GitHub 私有仓库 Leemax0904/arttune-oneclick](https://github.com/Leemax0904/arttune-oneclick)，登录有权限的账号后访问。`main` 包含最新交接文档，`v0.1.9` 保留已测试应用的版本基线。安装包、原始离线载荷、源码 ZIP 与 Git bundle 放在该仓库的 [0.1.9 Release 附件](https://github.com/Leemax0904/arttune-oneclick/releases/tag/v0.1.9)，不要将大二进制提交到 Git。离线载荷 ZIP 解压到项目根目录，会生成 `payloads/`；按 manifest 验证后可跳过重新下载。
+
+GitHub 仓库及附件均为私有，不能作为普通用户无需登录的程序更新源，`channel.json` 仍为空。此前 ChatGPT 私有交接页用户打开显示“Page unavailable”，不再作为交接入口。源码 ZIP 与 Git bundle 同时保留本机副本；不要从文件、聊天或历史中提取密钥并提交。
 
 ## 状态与敏感数据
 

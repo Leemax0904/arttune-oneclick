@@ -4,6 +4,8 @@ Windows 10 2004+ / Windows 11 x64 的中文音频调优管理器，使用 .NET 8
 
 ArtTune 原作者为 YouTube 的 [ArtIsWar](https://youtube.com/artiswar)，上游项目为 [ArtTuneDB](https://github.com/ArtIsWar/ArtTuneDB)。本版本由 **leegro 二次封装开发**，提供中文界面、自动耳机 EQ 与一键配置管理。第三方组件保留各自的作者与许可证。
 
+换电脑或换 Agent 继续开发：先阅读 [AGENTS.md](AGENTS.md) 和 [开发交接文档](docs/AGENT_HANDOFF.md)。当前代码在 `main`；[0.1.9 Release](https://github.com/Leemax0904/arttune-oneclick/releases/tag/v0.1.9) 保存安装包、离线构建载荷和完整 Git 备份。仓库及附件均为私有，需要使用获授权的 GitHub 账号访问。
+
 ## 0.1.9：注册表兼容、多声道耳机与程序更新
 
 - 移除应用集成层对 MMDevices / Render 整树的 PowerShell 枚举。设备备份、名称、APO 槽位和 LEQ 使用已识别端点的具体路径，只申请 QueryValues / SetValue；无需给整个 Render 目录增加权限。新备份只记录本程序管理的属性，使用 UTF-16 .reg 格式，旧版完整备份继续可读。
