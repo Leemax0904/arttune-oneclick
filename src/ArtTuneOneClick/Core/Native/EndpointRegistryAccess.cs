@@ -23,6 +23,20 @@ public sealed class EndpointRegistryAccess(RegistryKey hive)
         }
         catch (Exception e) when (e is UnauthorizedAccessException or SecurityException) { throw Denied(path, "读取", e); }
     }
+    public void EnsureSubKey(string parentPath, string subKeyName)
+    {
+        var fullPath = parentPath + "\\" + subKeyName;
+        using (var existing = Read(fullPath))
+            if (existing != null) return;
+        try
+        {
+            using var parent = hive.OpenSubKey(parentPath, RegistryKeyPermissionCheck.ReadWriteSubTree, RegistryRights.CreateSubKey)
+                ?? throw new IOException("设备音频属性不存在：" + parentPath);
+            using var created = parent.CreateSubKey(subKeyName, RegistryKeyPermissionCheck.ReadWriteSubTree)
+                ?? throw new IOException("无法创建设备音效属性项：" + fullPath);
+        }
+        catch (Exception e) when (e is UnauthorizedAccessException or SecurityException) { throw Denied(fullPath, "创建", e); }
+    }
     public void PreflightWrite(string path)
     {
         try

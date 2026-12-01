@@ -41,14 +41,6 @@
       "source": "https://github.com/ArtIsWar/ArtTuneDB/releases/download/2026.11-MW4/ArtTuneDB-2026.11-MW4.zip"
     },
     {
-      "component": "leq",
-      "file": "leq/LEQControlPanel.exe",
-      "version": "v1.0.1",
-      "sha256": "d4214d0fe263602b0f6e3ed4b2a90e19bee58cb16847e912f52347e4b478bd5e",
-      "size": 210310336,
-      "source": "https://github.com/ArtIsWar/LEQControlPanel/releases/download/v1.0.1/LEQControlPanel.exe"
-    },
-    {
       "component": "hrir",
       "file": "hrir/hrir.zip",
       "version": "2026.11-MW4",

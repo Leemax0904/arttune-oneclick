@@ -182,4 +182,21 @@ public sealed class RegistryRestoreTests
         }
         finally { Registry.CurrentUser.DeleteSubKeyTree(rootPath, false); }
     }
+
+    [Fact] public void EnsureSubKeyCreatesMissingFxPropertiesWithoutFailingWhenPresent()
+    {
+        var rootPath = "Software\\ArtTuneOneClickTests\\" + Guid.NewGuid().ToString("N");
+        try
+        {
+            using (var parent = Registry.CurrentUser.CreateSubKey(rootPath)) { }
+            var access = new EndpointRegistryAccess(Registry.CurrentUser);
+            Assert.Null(access.Read(rootPath + "\\FxProperties"));
+            access.EnsureSubKey(rootPath, "FxProperties");
+            using (var created = access.Read(rootPath + "\\FxProperties")) Assert.NotNull(created);
+            access.PreflightWrite(rootPath + "\\FxProperties");
+            // Second call is a pure read no-op and never requires CreateSubKey again.
+            access.EnsureSubKey(rootPath, "FxProperties");
+        }
+        finally { Registry.CurrentUser.DeleteSubKeyTree(rootPath, false); }
+    }
 }

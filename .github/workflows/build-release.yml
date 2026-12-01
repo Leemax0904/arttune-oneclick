@@ -16,6 +16,11 @@ jobs:
       - name: Fetch offline packages and SHA256 manifest
         shell: pwsh
         run: ./scripts/fetch-payloads.ps1 -Pinned
+      - name: Refresh multi-source AutoEQ catalog (IEC 711 + GadgetryTech)
+        shell: pwsh
+        run: |
+          try { ./scripts/update-eq-catalog.ps1 }
+          catch { Write-Warning "AutoEQ catalog refresh skipped; using tracked catalog.json: $($_.Exception.Message)" }
       - name: Build, test, publish and package
         shell: pwsh
         env:

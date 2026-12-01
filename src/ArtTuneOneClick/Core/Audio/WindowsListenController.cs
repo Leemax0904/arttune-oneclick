@@ -37,13 +37,13 @@ public static class WindowsListenController
         if (captureDevice.Kind != EndpointKind.CableCapture || !captureDevice.Capture) return false;
         return IsEnabled(Registry.LocalMachine, RegistryHelper.EndpointKey(captureDevice));
     }
-    public static async Task<bool> Apply(AudioEndpointInfo captureDevice, bool enabled, string? targetDeviceId = null)
+    public static async Task<bool> Apply(AudioEndpointInfo captureDevice, bool enabled, string? targetDeviceId = null, bool deferRestart = false)
     {
         EndpointRegistryAccess.Validate(captureDevice);
         if (captureDevice.Kind != EndpointKind.CableCapture || !captureDevice.Capture)
             throw new InvalidOperationException("仅允许在 Art Tune Unified Output 上配置 Windows 原生侦听。");
         bool changed = SetValues(Registry.LocalMachine, RegistryHelper.EndpointKey(captureDevice), enabled, targetDeviceId);
-        if (changed) await RegistryHelper.RestartAudio();
+        if (changed && !deferRestart) await RegistryHelper.RestartAudio();
         return changed;
     }
 }

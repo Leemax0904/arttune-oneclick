@@ -3,6 +3,7 @@ using ArtTuneOneClick.Core.Audio;
 using ArtTuneOneClick.Core.Library;
 using ArtTuneOneClick.Core.Native;
 using ArtTuneOneClick.Models;
+using Serilog;
 namespace ArtTuneOneClick.Core.Installer;
 public sealed record InstallProgress(int Step, string Message);
 public sealed class RebootRequiredException() : Exception("虚拟声卡安装完成，需要重启电脑。登录后程序将自动继续部署。");
@@ -79,12 +80,22 @@ public sealed class StackInstaller(AppPaths paths, AppState state, StateStore st
                     if (!Directory.Exists(paths.Library)) Own("library");
                     new LibraryDeployer(paths).Deploy(payloads.Package("arttunedb")); break;
                 case 8:
-                    var leq = Path.Combine(paths.TuneRoot, "LEQControlPanel.exe");
-                    if (!File.Exists(leq)) Own("leq"); new DeploymentJournal(paths).Copy(payloads.Package("leq"), leq); break;
+                    if (payloads.HasPackage("leq"))
+                    {
+                        var leq = Path.Combine(paths.TuneRoot, "LEQControlPanel.exe");
+                        if (!File.Exists(leq)) Own("leq");
+                        new DeploymentJournal(paths).Copy(payloads.Package("leq"), leq);
+                    }
+                    else if (!File.Exists(RegistryHelper.LeqScript))
+                    {
+                        throw new FileNotFoundException("内置响度均衡脚本缺失。", RegistryHelper.LeqScript);
+                    }
+                    break;
                 case 9: await finish(); break;
             }
         }, ct);
-        await RegistryHelper.ResumeOnce(false);
+        try { await RegistryHelper.ResumeOnce(false); }
+        catch (Exception e) { Log.Warning(e, "Failed to clear resume task after install"); }
         state.Installed = true; state.RebootPending = false; state.UninstallPending = false; store.Save(state);
         progress.Report(new(9, "部署完成。请按游戏指南选择对应输出设备。"));
     }
@@ -111,13 +122,15 @@ public sealed class StackInstaller(AppPaths paths, AppState state, StateStore st
             try
             {
                 var setup = Directory.GetFiles(stage, "VBCABLE_Setup_x64.exe", SearchOption.AllDirectories).Single();
-                Own("vbcable");
                 // VB-CABLE's vendor-specific success codes are 0/1; reboot is always required.
                 var result = await ProcessRunner.Run(setup, ["-i", "-h"], ct);
                 if (result.ExitCode is not (0 or 1 or 3010)) throw new IOException("VB-CABLE 驱动安装失败：" + result.ExitCode);
+                Own("vbcable");
             }
             finally { PayloadManager.TryCleanupDirectory(stage); }
-            state.RebootPending = true; state.RebootBootId = await BootId(); store.Save(state); await RegistryHelper.ResumeOnce(true);
+            state.RebootPending = true; state.RebootBootId = await BootId(); store.Save(state);
+            try { await RegistryHelper.ResumeOnce(true); }
+            catch (Exception e) { Log.Warning(e, "Failed to register resume task; user can reopen ArtTune after reboot"); }
             throw new RebootRequiredException();
         }
         foreach (var (kind, name) in new[] { (EndpointKind.Cable8, "Art Tune"), (EndpointKind.Cable16, "Art Tune +"), (EndpointKind.CableCapture, "Art Tune Unified Output") })
@@ -134,11 +147,11 @@ public sealed class StackInstaller(AppPaths paths, AppState state, StateStore st
     }
     private async Task InstallEapo(CancellationToken ct)
     {
+        var vc = await ProcessRunner.Run(payloads.Package("vcredist"), ["/install", "/quiet", "/norestart"], ct);
+        if (vc.ExitCode is not (0 or 3010 or 1638)) throw new IOException("VC++ 运行库安装失败：" + vc.ExitCode);
         if (!File.Exists(Path.Combine(paths.Eapo, "EqualizerAPO.dll")) || state.OwnedComponents.Contains("eapo"))
         {
             Own("eapo");
-            var vc = await ProcessRunner.Run(payloads.Package("vcredist"), ["/install", "/quiet", "/norestart"], ct);
-            if (vc.ExitCode is not (0 or 3010 or 1638)) throw new IOException("VC++ 运行库安装失败：" + vc.ExitCode);
             var stage = await payloads.ExtractInstaller(payloads.Package("eapo"), "eapo");
             try
             {
@@ -153,7 +166,9 @@ public sealed class StackInstaller(AppPaths paths, AppState state, StateStore st
             }
             finally { PayloadManager.TryCleanupDirectory(stage); }
             using var key = Registry.LocalMachine.CreateSubKey("SOFTWARE\\EqualizerAPO"); key.SetValue("InstallPath", paths.Eapo); key.SetValue("ConfigPath", paths.Config);
-            using var audio = Registry.LocalMachine.CreateSubKey("SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Audio");
+        }
+        using (var audio = Registry.LocalMachine.CreateSubKey("SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Audio"))
+        {
             var oldProtected = audio.GetValue("DisableProtectedAudioDG");
             if (!File.Exists(Path.Combine(paths.Backups, "protected-audio.json"))) AtomicFile.Write(Path.Combine(paths.Backups, "protected-audio.json"), System.Text.Json.JsonSerializer.Serialize(oldProtected));
             audio.SetValue("DisableProtectedAudioDG", 1, RegistryValueKind.DWord);
@@ -162,6 +177,7 @@ public sealed class StackInstaller(AppPaths paths, AppState state, StateStore st
         if (registration.ExitCode != 0) throw new IOException("APO DLL 注册失败。");
         foreach (var device in endpoints.Enumerate().Where(d => d.Kind is EndpointKind.Cable8 or EndpointKind.Cable16)) await new RegistryHelper(paths).AttachApo(device);
         await RegistryHelper.RestartAudio();
+        await endpoints.WaitForCablesReady(ct);
     }
     public static IReadOnlyList<string> DetectMixers()
     {
@@ -235,7 +251,8 @@ public sealed class StackInstaller(AppPaths paths, AppState state, StateStore st
             if (uninstall != null) await ProcessRunner.Install(uninstall, ["/S"], CancellationToken.None);
         }
         await RegistryHelper.RestartAudio(); new DeploymentJournal(paths).Restore();
-        await RegistryHelper.AutoStart(false); await RegistryHelper.ResumeOnce(false);
+        try { await RegistryHelper.AutoStart(false); } catch (Exception e) { Log.Warning(e, "Failed to clear AutoStart task during uninstall"); }
+        try { await RegistryHelper.ResumeOnce(false); } catch (Exception e) { Log.Warning(e, "Failed to clear ResumeOnce task during uninstall"); }
         await RegistryHelper.RestartAudio();
         state.Installed = false; state.InstallStep = 0; state.RebootPending = false; state.UninstallPending = false; store.Save(state);
     }

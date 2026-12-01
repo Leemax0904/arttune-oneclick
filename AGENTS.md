@@ -1,6 +1,6 @@
 # ArtTune One-Click 开发接续
 
-先阅读 `docs/AGENT_HANDOFF.md`、`README.md` 和 `QA-REPORT.md`。本项目是 Windows x64 的 .NET 8 WPF 应用，当前版本 0.1.9。
+先阅读 `docs/AGENT_HANDOFF.md`、`README.md` 和 `QA-REPORT.md`。本项目是 Windows x64 的 .NET 8 WPF 应用，当前版本 0.2.3。
 
 - 原作署名为 YouTube 的 ArtIsWar，leegro 负责二次封装开发。保留源码、UI、安装包及第三方许可证的署名。
 - 优先在临时目录、`.local/` 或 `--preview` 中验证。调试源码不等同于允许安装／卸载用户主机驱动、修改现场注册表、切换默认设备或重启机器；现场操作按用户明确授权范围执行。

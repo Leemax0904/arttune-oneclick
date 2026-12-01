@@ -15,7 +15,7 @@ public sealed class DeploymentTests
     [Fact] public async Task ActualOfflinePayloadsMatchEveryRecordedHash()
     {
         using var d=new TestDirectory();var p=new AppPaths(Path.Combine(d.Root,"eapo","config"),d.Root,PayloadRoot(),Path.Combine(d.Root,"vst"));
-        var payloads=new PayloadManager(p);await payloads.Verify();Assert.True(payloads.Manifest.Packages.Count>=12);
+        var payloads=new PayloadManager(p);await payloads.Verify();Assert.True(payloads.Manifest.Packages.Count>=11);
     }
     [Fact] public void ActualReleaseHasEveryReferencedSpatialPlugin()
     {
@@ -65,7 +65,7 @@ public sealed class DeploymentTests
     }
     [Fact] public async Task CorruptedPayloadStopsBeforeDeployment()
     {
-        using var d=new TestDirectory();var packages=new List<PayloadPackage>();foreach(var c in new[]{"vbcable","eapo","hesuvi","reaplugs","arttunedb","leq","hrir","vcredist"}){d.Write(c+".zip","bad");packages.Add(new(c,c+".zip","1",new string('0',64),3,"https://example.com"));}
+        using var d=new TestDirectory();var packages=new List<PayloadPackage>();foreach(var c in new[]{"vbcable","eapo","hesuvi","reaplugs","arttunedb","hrir","vcredist"}){d.Write(c+".zip","bad");packages.Add(new(c,c+".zip","1",new string('0',64),3,"https://example.com"));}
         d.Write("manifest.json",System.Text.Json.JsonSerializer.Serialize(new PayloadManifest(1,"test",packages)));await Assert.ThrowsAsync<InvalidDataException>(()=>new PayloadManager(new(d.Root,d.Root,d.Root)).Verify());
     }
     [Fact] public async Task SinglePackageVerificationDoesNotRequireUnrelatedPayloads()
@@ -93,5 +93,34 @@ public sealed class DeploymentTests
         Assert.Equal(Models.AudioRoutingModes.WindowsListen, Models.AudioRoutingModes.Normalize(new Models.AppState()));
         Assert.Equal(Models.AudioRoutingModes.ExternalMixer, Models.AudioRoutingModes.Normalize(new Models.AppState { UseRelay = false }));
         Assert.Equal(Models.AudioRoutingModes.BuiltInRelay, Models.AudioRoutingModes.Normalize(new Models.AppState { RoutingMode = Models.AudioRoutingModes.BuiltInRelay }));
+    }
+    [Fact] public async Task VerifySucceedsWithoutOptionalLeqPayload()
+    {
+        using var d = new TestDirectory();
+        var packages = new List<PayloadPackage>();
+        foreach (var c in new[] { "vbcable", "eapo", "hesuvi", "reaplugs", "arttunedb", "hrir", "vcredist" })
+        {
+            d.Write(c + ".bin", "ok-" + c);
+            var bytes = System.Text.Encoding.UTF8.GetBytes("ok-" + c);
+            var hash = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(bytes));
+            packages.Add(new(c, c + ".bin", "1", hash, bytes.Length, "https://example.com"));
+        }
+        d.Write("manifest.json", System.Text.Json.JsonSerializer.Serialize(new PayloadManifest(1, "test", packages)));
+        var pm = new PayloadManager(new(d.Root, d.Root, d.Root));
+        await pm.Verify();
+        Assert.False(pm.HasPackage("leq"));
+    }
+    [Fact] public async Task ExtractInstallerHandlesZipDirectlyWithoutSevenZip()
+    {
+        using var d = new TestDirectory();
+        var src = Path.Combine(d.Root, "src");
+        Directory.CreateDirectory(src);
+        File.WriteAllText(Path.Combine(src, "EqualizerAPO.dll"), "stub");
+        var zip = Path.Combine(d.Root, "eapo.zip");
+        System.IO.Compression.ZipFile.CreateFromDirectory(src, zip);
+        var pm = new PayloadManager(new(d.Root, d.Root, d.Root));
+        var staged = await pm.ExtractInstaller(zip, "eapo");
+        try { Assert.True(File.Exists(Path.Combine(staged, "EqualizerAPO.dll"))); }
+        finally { PayloadManager.TryCleanupDirectory(staged); }
     }
 }

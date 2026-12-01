@@ -1,6 +1,6 @@
 # ArtTune One-Click 调试与开发交接
 
-更新日期：2026-12-01，Asia/Shanghai。当前版本：0.1.9。此文档用于换电脑或换 Agent 后接续，源码与测试才是实现事实；原始开发计划是历史需求资料，不代表所有里程碑已经验收。
+更新日期：2026-12-01，Asia/Shanghai。当前版本：0.2.3。此文档用于换电脑或换 Agent 后接续，源码与测试才是实现事实；原始开发计划是历史需求资料，不代表所有里程碑已经验收。
 
 ## 项目与署名
 
@@ -53,6 +53,7 @@ ArtTune 原作者为 [ArtIsWar](https://youtube.com/artiswar)，上游 [ArtTuneD
 - 0.1.7：简化深色 UI，加入 ArtIsWar 与 leegro 署名。
 - 0.1.8：常驻安装／重新配置入口、九步进度和重启横幅；撤销改为逐值恢复并保留未完成状态。
 - 0.1.9：移除集成层的 Render 根目录枚举和整设备 reg export；多声道耳机不再因非双声道被直接拒绝；增加程序更新客户端和诊断权限检查。
+- 0.2.0–0.2.3：多源自动更新与轻量更新包；默认 Windows 原生侦听 3 选 1 路由；兼容自定义路径 Equalizer APO；按需创建缺失的 `FxProperties`；多源 IEC 711 与本地离线 AutoEQ；合并 `Audiosrv` 重启与端点稳定等待、非致命续跑任务注册、移除未调用的 210 MB `LEQControlPanel.exe` 载荷及 `vcredist` Authenticode 签名回退校验。
 
 ## 最新反馈与边界
 

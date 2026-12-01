@@ -22,7 +22,14 @@ public partial class MainViewModel
     [ObservableProperty] private string autoEqContext = "请先选择游戏与调音版本。";
     private void InitializeAutomaticEq()
     {
-        autoEqCatalog = AutomaticEq.Catalog(); AutoEqEnabled = State.AutoEqEnabled; RefreshAutomaticHeadphones();
+        autoEqCatalog = AutomaticEq.Catalog(string.IsNullOrWhiteSpace(libraryRoot) ? null : libraryRoot);
+        AutoEqEnabled = State.AutoEqEnabled;
+        RefreshAutomaticHeadphones();
+    }
+    private void ReloadAutomaticEqCatalog()
+    {
+        autoEqCatalog = AutomaticEq.Catalog(string.IsNullOrWhiteSpace(libraryRoot) ? null : libraryRoot);
+        RefreshAutomaticHeadphones();
     }
     partial void OnAutoEqQueryChanged(string value) => RefreshAutomaticHeadphones();
     partial void OnAutoEqKindChanged(string value) => RefreshAutomaticHeadphones();
@@ -30,7 +37,9 @@ public partial class MainViewModel
     partial void OnSelectedAutoEqHeadphoneChanged(HeadphoneMeasurement? value)
     {
         if (value != null) State.AutoEqMeasurementId = value.Id;
-        AutoEqStatus = value == null ? "请选择实际耳机型号；没有对应型号时可先使用默认调音。" : "已选择：" + value.Label + "。请确认连接模式、降噪和耳罩与测量版本一致。";
+        AutoEqStatus = value == null ? "请选择实际耳机型号；没有对应型号时可先使用默认调音。"
+            : value.Source == MeasurementCatalog.LocalSource ? $"已选择：{value.Label}（调音库内置测量，支持完全离线生成）。"
+            : $"已选择：{value.Label}（{MeasurementCatalog.SourceLabel(value.Source)}）。请确认连接模式、降噪和耳罩与测量版本一致。";
         RefreshAutomaticEqContext();
     }
     private void RefreshAutomaticHeadphones()
@@ -42,7 +51,9 @@ public partial class MainViewModel
         var previous = matches.FirstOrDefault(h => h.Id == remembered);
         if (previous != null && visible.All(h => h.Id != previous.Id)) visible.Insert(0, previous);
         AutoEqHeadphones.Clear(); foreach (var item in visible) AutoEqHeadphones.Add(item); SelectedAutoEqHeadphone = previous;
-        AutoEqCatalogStatus = $"内置 {autoEqCatalog.Items.Count} 个测量版本；本次匹配 {matches.Length} 个" + (matches.Length > 100 ? "，请继续输入型号缩小范围。" : "。") + "首次生成需联网，已缓存的型号可离线使用。";
+        var localCount = autoEqCatalog.Items.Count(i => i.Source == MeasurementCatalog.LocalSource);
+        var localNote = localCount > 0 ? $"（含 {localCount} 个调音库内置离线测量）" : "";
+        AutoEqCatalogStatus = $"共 {autoEqCatalog.Items.Count} 个测量版本{localNote}；本次匹配 {matches.Length} 个" + (matches.Length > 100 ? "，请继续输入型号缩小范围。" : "。") + "内置测量可离线使用，其余型号首次生成需联网后自动缓存。";
     }
     private void RefreshAutomaticEqContext()
     {
@@ -55,7 +66,7 @@ public partial class MainViewModel
             ?? throw new InvalidOperationException("请到“耳机 EQ”搜索并选择耳机型号，再生成自动 EQ。");
         AutoEqStatus = Message = $"正在为 {item.Label} 匹配 {version.Game} {version.Name} 的 EQ…";
         GeneratedEq generated;
-        try { generated = await AutomaticEq.Generate(version, item); }
+        try { generated = await AutomaticEq.Generate(version, item, libraryRoot: string.IsNullOrWhiteSpace(libraryRoot) ? null : libraryRoot); }
         catch (Exception e) when (e is HttpRequestException or TaskCanceledException)
         { throw new IOException("测量数据暂时无法下载，请检查网络后重试。当前生效的 EQ 没有被替换。", e); }
         if (!Eqs.Contains(generated.FileName)) Eqs.Add(generated.FileName);
@@ -76,6 +87,7 @@ public partial class MainViewModel
     }, "已应用手动选择的 EQ，并关闭自动匹配。");
     [RelayCommand] private async Task RefreshAutoEqCatalog() => await Run(async () =>
     {
-        autoEqCatalog = await AutomaticEq.RefreshCatalog(); RefreshAutomaticHeadphones();
+        autoEqCatalog = await AutomaticEq.RefreshCatalog(libraryRoot: string.IsNullOrWhiteSpace(libraryRoot) ? null : libraryRoot);
+        RefreshAutomaticHeadphones();
     }, "耳机型号列表已更新，已有 EQ 和测量缓存保留。");
 }

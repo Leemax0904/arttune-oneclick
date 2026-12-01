@@ -1,6 +1,14 @@
 # 开发交付验收记录
 
-日期：2026-12-01（Asia/Shanghai）。版本：0.1.9。
+日期：2026-12-01（Asia/Shanghai）。版本：0.2.3。
+
+## 0.2.3 一键部署鲁棒性加固与瘦身（源码静态审查与修复，待 Windows 环境编译/实机回归）
+
+- `StackInstaller`：`Own("vbcable")` 移至安装退出码校验之后；`ResumeOnce` / `AutoStart` 失败改为警告日志，避免吞掉 `RebootRequiredException` 或阻断安装/卸载完成；复用自定义路径 Equalizer APO 时仍执行 VC++ 运行库检查与 `DisableProtectedAudioDG = 1`；重启音频服务后等待虚拟声卡端点就绪。
+- `ProfileSwitcher` / `LeqController` / `WindowsListenController`：支持 `deferRestart`，将同一次切换中的 LEQ 子链与 Windows 原生侦听合并为最多一次 `Audiosrv` 重启，并在重启后轮询确认虚拟声卡就绪，消除连续重启导致的瞬态枚举失败与体检误报。
+- `PayloadManager` / `fetch-payloads.ps1` / `payloads/manifest.json`：移除未调用的 ~201 MiB `LEQControlPanel.exe` 载荷（默认原生 C# + `LEQ-Engine.ps1`，可选 `-IncludeLeqGui`）；优化轻量包更新后载荷缺失提示；`ExtractInstaller` 支持直接解压 `.zip` 并补充杀软拦截提示；`-Pinned` 模式下对微软浮动 `vc_redist.x64.exe` 增加 Microsoft Corporation Authenticode 签名验证回退。
+- `MainViewModel`：启动时内置转发失败后仍执行 `CheckHealthCore()`，再上报错误。
+- 说明：本次修复在无 `.NET` SDK 的 Linux 环境中完成代码审查与修改，尚需在 Windows / GitHub Actions 中运行 `dotnet test -c Release` 与实机验收。
 
 ## 0.1.9 注册表、输出适配与程序更新回归
 

@@ -7,10 +7,18 @@ public sealed record PayloadManifest(int SchemaVersion, string LibraryVersion, I
 public sealed class PayloadManager(AppPaths paths)
 {
     private PayloadManifest? manifest;
-    public PayloadManifest Manifest => manifest ??= JsonSerializer.Deserialize<PayloadManifest>(File.ReadAllText(Path.Combine(paths.Payloads, "manifest.json")),
-        new JsonSerializerOptions { PropertyNameCaseInsensitive = true }) ?? throw new InvalidDataException("载荷清单无效。");
+    public PayloadManifest Manifest => manifest ??= LoadManifest();
+    private PayloadManifest LoadManifest()
+    {
+        var manifestPath = Path.Combine(paths.Payloads, "manifest.json");
+        if (!File.Exists(manifestPath))
+            throw new FileNotFoundException("未找到离线载荷清单（payloads/manifest.json）。如通过轻量更新升级或仅复制了主程序，请下载最新完整离线安装包覆盖安装（个人设置和 EQ 会保留）。", manifestPath);
+        return JsonSerializer.Deserialize<PayloadManifest>(File.ReadAllText(manifestPath),
+            new JsonSerializerOptions { PropertyNameCaseInsensitive = true }) ?? throw new InvalidDataException("载荷清单无效。");
+    }
+    public bool HasPackage(string component) => Manifest.Packages.Any(p => p.Component == component);
     public string Package(string component) => AtomicFile.Under(paths.Payloads, Manifest.Packages.FirstOrDefault(p => p.Component == component)?.File
-        ?? throw new FileNotFoundException("离线载荷缺失：" + component));
+        ?? throw new FileNotFoundException($"离线载荷缺失组件「{component}」。如刚通过轻量包升级，请下载最新完整离线安装包覆盖安装（个人设置和 EQ 会保留）。"));
     public async Task VerifyPackage(string component, CancellationToken ct = default)
     {
         if (Manifest.SchemaVersion != 1) throw new InvalidDataException("不支持的载荷清单格式。");
@@ -21,7 +29,8 @@ public sealed class PayloadManager(AppPaths paths)
     public async Task Verify(CancellationToken ct = default)
     {
         if (Manifest.SchemaVersion != 1) throw new InvalidDataException("不支持的载荷清单格式。");
-        foreach (var required in new[] { "vbcable", "eapo", "hesuvi", "reaplugs", "arttunedb", "leq", "hrir", "vcredist" }) _ = Package(required);
+        // LEQ is handled natively via C# + bundled LEQ-Engine.ps1; LEQControlPanel.exe payload is optional.
+        foreach (var required in new[] { "vbcable", "eapo", "hesuvi", "reaplugs", "arttunedb", "hrir", "vcredist" }) _ = Package(required);
         foreach (var p in Manifest.Packages) await VerifyEntry(p, ct);
     }
     private async Task VerifyEntry(PayloadPackage p, CancellationToken ct)
@@ -46,6 +55,12 @@ public sealed class PayloadManager(AppPaths paths)
     }
     public async Task<string> ExtractInstaller(string source, string name)
     {
+        var destination = Path.Combine(paths.Data, "staging", name + "-" + Guid.NewGuid().ToString("N"));
+        if (source.EndsWith(".zip", StringComparison.OrdinalIgnoreCase))
+        {
+            ExtractZip(source, destination);
+            return destination;
+        }
         var tools = Path.Combine(paths.Data, "tools", "7zip");
         var executable = Path.Combine(tools, "7z.exe");
         if (!File.Exists(executable))
@@ -54,12 +69,13 @@ public sealed class PayloadManager(AppPaths paths)
             var setup = AtomicFile.Under(paths.Payloads, "tools/7zip.exe");
             Directory.CreateDirectory(tools);
             var extracted = await ProcessRunner.Run(bootstrap, ["x", setup, "-o" + tools, "-y"]);
-            if (extracted.ExitCode != 0 || !File.Exists(executable)) throw new IOException("离线解压工具初始化失败。");
+            if (extracted.ExitCode != 0 || !File.Exists(executable))
+                throw new IOException("离线解压工具初始化失败（如被杀毒软件拦截，请将 ArtTuneOneClick 加入白名单后重试）。");
         }
-        var destination = Path.Combine(paths.Data, "staging", name + "-" + Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(destination);
         var result = await ProcessRunner.Run(executable, ["x", source, "-o" + destination, "-y"]);
-        if (result.ExitCode != 0) throw new IOException("组件解压失败：" + result.Output);
+        if (result.ExitCode != 0)
+            throw new IOException("组件解压失败（如被杀毒软件拦截，请放行后重试）：" + result.Output);
         return destination;
     }
     public string StageZip(string component)

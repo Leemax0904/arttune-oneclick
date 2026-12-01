@@ -66,6 +66,18 @@ public sealed class EndpointManager
         return result;
         void Warn(string field, Exception e) { issues.Add(field + "：" + e.Message); Log.Warning(e, "Audio device discovery: {Field}", field); }
     }
+    public async Task WaitForCablesReady(CancellationToken ct = default, int maxAttempts = 15, int delayMs = 300)
+    {
+        for (int attempt = 0; attempt < maxAttempts; attempt++)
+        {
+            var devices = Enumerate();
+            if (devices.Any(d => d.Kind == EndpointKind.Cable8)
+                && devices.Any(d => d.Kind == EndpointKind.Cable16)
+                && devices.Any(d => d.Kind == EndpointKind.CableCapture))
+                return;
+            await Task.Delay(delayMs, ct);
+        }
+    }
     public static AudioEndpointInfo Require(IEnumerable<AudioEndpointInfo> devices, EndpointKind kind)
     {
         var matches = devices.Where(d => d.Kind == kind).ToArray();

@@ -49,22 +49,35 @@ public sealed class ProfileSwitcher(AppPaths paths, AppState state, StateStore s
             // bypass, and restore our complete config after normal preset loading.
             if (!state.Bypass) await new HeSuViController(paths).Apply(version, profile);
             generator.Write(content);
+            bool needsAudioRestart = false;
             foreach (var item in leqSnapshot)
             {
                 bool enableLeq = LeqPolicy.Required(version, state.LeqAuto, state.Bypass) && item.Device.Kind == EndpointKind.Cable8;
                 bool installChain = version.Channels == 8 && item.Device.Kind == EndpointKind.Cable8 && version.LeqRelease != null;
-                await leq.Apply(item.Device, enableLeq, version.LeqRelease, install: installChain);
+                if (await leq.Apply(item.Device, enableLeq, version.LeqRelease, install: installChain, deferRestart: true))
+                    needsAudioRestart = true;
             }
-            target = await endpoints.Activate(version.Channels, state.OutputDeviceId ?? "");
-            var captureDevice = EndpointManager.Require(endpoints.Enumerate(), EndpointKind.CableCapture);
+            var captureBeforeRestart = EndpointManager.Require(snapshot, EndpointKind.CableCapture);
             if (mode == AudioRoutingModes.WindowsListen)
             {
-                await WindowsListenController.Apply(captureDevice, true, state.OutputDeviceId);
+                if (await WindowsListenController.Apply(captureBeforeRestart, true, state.OutputDeviceId, deferRestart: true))
+                    needsAudioRestart = true;
             }
-            else
+            else if (WindowsListenController.IsEnabled(captureBeforeRestart))
             {
-                if (WindowsListenController.IsEnabled(captureDevice)) await WindowsListenController.Apply(captureDevice, false);
-                if (mode == AudioRoutingModes.BuiltInRelay) await relay.Start(captureDevice.Id, state.OutputDeviceId!);
+                if (await WindowsListenController.Apply(captureBeforeRestart, false, deferRestart: true))
+                    needsAudioRestart = true;
+            }
+            if (needsAudioRestart)
+            {
+                await RegistryHelper.RestartAudio();
+                await endpoints.WaitForCablesReady();
+            }
+            target = await endpoints.Activate(version.Channels, state.OutputDeviceId ?? "");
+            if (mode == AudioRoutingModes.BuiltInRelay)
+            {
+                var captureDevice = EndpointManager.Require(endpoints.Enumerate(), EndpointKind.CableCapture);
+                await relay.Start(captureDevice.Id, state.OutputDeviceId!);
             }
             EqAssignments.MigrateLegacy(state);
             state.Game = version.Game; state.Version = version.Name; state.ProfileFile = profile.File; state.EqFile = eq;
@@ -88,7 +101,7 @@ public sealed class ProfileSwitcher(AppPaths paths, AppState state, StateStore s
             foreach (var item in originalDefaults.Where(d => d.Id != null)) recovery.Add(("恢复默认输出 " + item.Role, () => { using var policy = new PolicyConfigInterop(); policy.SetDefault(item.Id!, item.Role); return Task.CompletedTask; }));
             foreach (var item in leqSnapshot) recovery.Add(("恢复响度控制 " + item.Device.Name, () => leq.Apply(item.Device, item.Enabled, item.Release)));
             if (captureSnapshot != null) recovery.Add(("恢复系统原生侦听状态", () => WindowsListenController.Apply(captureSnapshot, oldListenEnabled, oldListenTarget)));
-            if (wasRunning && state.OutputDeviceId != null) recovery.Add(("恢复原声音转发", () => relay.Start(EndpointManager.Require(endpoints.Enumerate(), EndpointKind.CableCapture).Id, state.OutputDeviceId)));
+            if (wasRunning && state.OutputDeviceId != null) recovery.Add(("恢复原声音转发", async () => { await endpoints.WaitForCablesReady(); await relay.Start(EndpointManager.Require(endpoints.Enumerate(), EndpointKind.CableCapture).Id, state.OutputDeviceId); }));
             var failures = await ProfileRecovery.Run(recovery);
             if (failures.Count > 0)
             {

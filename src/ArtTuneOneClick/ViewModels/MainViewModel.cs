@@ -138,13 +138,18 @@ public partial class MainViewModel : ObservableObject, IDisposable
             await LoadLibrary();
             EngineStatus = State.Installed ? "已部署 · 可体检" : "等待首次部署";
             var mode = AudioRoutingModes.Normalize(State);
+            Exception? startupRelayError = null;
             if (State.Installed && !State.RebootPending && !State.UninstallPending && !Preview)
             {
                 if (mode != AudioRoutingModes.WindowsListen) await DisableWindowsListenIfActive();
                 if (mode == AudioRoutingModes.BuiltInRelay && SelectedOutput != null)
-                    await Relay.Start(EndpointManager.Require(Endpoints.Enumerate(), EndpointKind.CableCapture).Id, SelectedOutput.Id);
+                {
+                    try { await Relay.Start(EndpointManager.Require(Endpoints.Enumerate(), EndpointKind.CableCapture).Id, SelectedOutput.Id); }
+                    catch (Exception ex) { startupRelayError = ex; Log.Warning(ex, "Startup relay failed"); }
+                }
             }
             if (State.Installed && !Preview) await CheckHealthCore();
+            if (startupRelayError != null) throw startupRelayError;
         }, "初始化完成");
         initialized = true;
         if (State.RebootPending && !State.UninstallPending && !Preview) await Install();
@@ -165,6 +170,7 @@ public partial class MainViewModel : ObservableObject, IDisposable
             });
         }
         var library = await Task.Run(() => new LibraryScanner().Scan(root)); libraryRoot = root;
+        ReloadAutomaticEqCatalog();
         LibraryVersion = library.Version; Games.Clear(); foreach (var g in library.Games) Games.Add(g);
         SelectedGame = Games.FirstOrDefault(g => g.Name == State.Game) ?? Games.FirstOrDefault(g => g.Versions.Any(v => v.Recommended.Style == "TheaterClear")) ?? Games.FirstOrDefault();
         RefreshEqOverview();

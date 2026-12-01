@@ -1,10 +1,22 @@
-# ArtTune One-Click · 0.2.2
+# ArtTune One-Click · 0.2.3
 
 Windows 10 2004+ / Windows 11 x64 的中文音频调优管理器，使用 .NET 8、WPF、WPF-UI、NAudio。随包内置 ArtTuneDB `2026.11-MW4`、驱动、空间插件、HRIR、LEQ 和必要工具。
 
 ArtTune 原作者为 YouTube 的 [ArtIsWar](https://youtube.com/artiswar)，上游项目为 [ArtTuneDB](https://github.com/ArtIsWar/ArtTuneDB)。本版本由 **leegro 二次封装开发**，提供中文界面、自动耳机 EQ 与一键配置管理。第三方组件保留各自的作者与许可证。
 
 换电脑或换 Agent 继续开发：先阅读 [AGENTS.md](AGENTS.md) 和 [开发交接文档](docs/AGENT_HANDOFF.md)。
+
+## 0.2.3：扩充多源 IEC 711 耳机库、本地离线测量与部署修复
+
+- **修复全新 VB-CABLE 端点缺少 `FxProperties` 导致第 5 步失败**：仅在已识别的 `Art Tune` / `Art Tune +` 端点确实缺少 `FxProperties` 时按需创建该子项；若已存在则保持纯最小权限 `QueryValues` / `SetValue` 访问，不触碰 `Render` 父目录权限。
+- **一键部署鲁棒性加固与包体瘦身**：
+  - `InstallCable` 仅在 VB-CABLE 安装返回成功码后才标记组件归属；注册开机续跑任务失败时降级记录日志，不再吞掉重启引导弹窗。
+  - 复用已有自定义路径 Equalizer APO 时，仍确保检查 VC++ 运行库并写入 `DisableProtectedAudioDG = 1`（保留原值备份）。
+  - 合并 `ProfileSwitcher` 内的 LEQ 子链与 Windows 原生侦听音频服务重启为最多一次，并在重启后等待虚拟声卡端点就绪，降低部署末尾瞬态失败与体检误报。
+  - 默认移除未调用的 ~201 MiB `LEQControlPanel.exe` 载荷（LEQ 已由 C# + 内置 `LEQ-Engine.ps1` 原生管理，构建期可选 `-IncludeLeqGui`），`fetch-payloads.ps1 -Pinned` 对微软浮动 `vc_redist.x64.exe` 增加 Microsoft Authenticode 签名回退校验；启动时内置转发失败不再阻断健康体检。
+
+- **调音库内置 `measurements/` 接入一键 AutoEQ（纯离线）**：自动扫描 ArtTuneDB 调音库自带的 `measurements/` 目录（含单文件与左右声道成对测量），直接出现在“耳机专属 EQ”列表中并优先排序，无需联网即可一键生成匹配当前目标曲线的 EQ。
+- **扩充同耦合器（IEC 711）Squig.link 入耳式数据库**：在原有 GadgetryTech 头戴式/入耳式库的基础上，新增 Super* Review、HBB、TimmyV 三套同为 IEC 711 耦合器的入耳式测量源（单源超时自动跳过不阻断），并扩充国内常见 HiFi 耳机品牌中文搜索别名；CI 构建阶段自动刷新合并目录并打入安装包。
 
 ## 0.2.2：默认 Windows 原生侦听、兼容自定义 Equalizer APO 与部署加固
 
@@ -88,11 +100,13 @@ ArtTune 原作者为 YouTube 的 [ArtIsWar](https://youtube.com/artiswar)，上�
 - 每个“游戏 / 调音版本”分别记住最后成功应用的 EQ；新导入 EQ 记录所选版本的目标曲线指纹，相同目标允许一键复制复用。
 - COD 与 BF6 完整中文指南内置到程序，保留英文选项原名；设置页解释内置转发与 Voicemeeter 路由，并提供将系统默认播放改为所选耳机的快捷按钮。
 
-## 两种声音路由
+## 三种声音路由
 
-**默认：内置转发，不安装 Voicemeeter。** 游戏选择 Art Tune / Art Tune +，音效处理后从 Unified Output 经本程序转发到所选物理耳机。Windows 的系统、浏览器和语音声音直接播放到系统默认设备；将默认播放也设为同一副耳机，两类声音由 Windows 共享播放混合后输出。如希望打游戏时彻底退出本程序，可在设置中勾选“彻底退出后改用 Windows 原生侦听保持出声”。
+**默认：Windows 原生侦听（退出软件仍有效，0 后台进程）。** 游戏选择 Art Tune / Art Tune +，音效处理后由 Windows 原生将 Unified Output 侦听转发至所选物理耳机，应用预设后可直接关闭本程序。
 
-**搭配已有 Voicemeeter：** 在本程序取消“使用内置声音转发”并保存；Voicemeeter 的一个硬件输入选择 WDM: Art Tune Unified Output，打开该输入的 A1；A1 选择物理耳机。系统默认播放选择 Voicemeeter Input，其虚拟输入也打开 A1。游戏仍输出到 Art Tune / Art Tune +。
+**内置低延迟转发（不安装 Voicemeeter）：** 在设置中切换为“内置低延迟转发”并保存，由本程序以 WASAPI 共享模式转发至所选物理耳机，支持 0～100% 聆听音量与快捷键静音；可选勾选“彻底退出后改用 Windows 原生侦听保持出声”。
+
+**搭配已有 Voicemeeter / Wave Link：** 在设置中选择“外部混音器”模式并保存；Voicemeeter 的一个硬件输入选择 WDM: Art Tune Unified Output，打开该输入的 A1；A1 选择物理耳机。系统默认播放选择 Voicemeeter Input，其虚拟输入也打开 A1。游戏仍输出到 Art Tune / Art Tune +。
 
 ## 使用
 

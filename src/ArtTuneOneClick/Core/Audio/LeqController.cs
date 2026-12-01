@@ -9,9 +9,9 @@ public sealed class LeqController
         using var child = new EndpointRegistryAccess(Registry.LocalMachine).Read("SOFTWARE\\EqualizerAPO\\Child APOs\\" + device.Guid);
         return RegistryHelper.ApoAttached(device) && LeqPolicy.ChainMatches(child?.GetValue("PreMixChild") as string, child?.GetValue("PostMixChild") as string);
     }
-    private async Task EnsureChain(AudioEndpointInfo device)
+    private async Task<bool> EnsureChain(AudioEndpointInfo device, bool deferRestart = false)
     {
-        if (IsChained(device)) return;
+        if (IsChained(device)) return false;
         if (!RegistryHelper.ApoAttached(device)) throw new InvalidOperationException("请先修复 Equalizer APO 挂载，再开启响度均衡。");
         // Keep Equalizer APO in LFX/GFX. The standalone LEQ installer replaces
         // those slots; for coexistence Windows LEQ must be its child APO instead.
@@ -25,8 +25,9 @@ public sealed class LeqController
             ["{d04e05a6-594b-4fb6-a80d-01af5eed7d1d},3"] = new(RegistryValueKind.String, "{5860E1C5-F95C-4a7a-8EC8-8AEF24F379A1}")
         }));
         access.Apply(changes);
-        await RegistryHelper.RestartAudio();
+        if (!deferRestart) await RegistryHelper.RestartAudio();
         if (!IsChained(device)) throw new IOException("响度均衡子链校验失败。");
+        return true;
     }
     public bool IsEnabled(AudioEndpointInfo device)
     {
@@ -38,13 +39,15 @@ public sealed class LeqController
         using var key = new EndpointRegistryAccess(Registry.LocalMachine).Read(RegistryHelper.EndpointKey(device) + "\\FxProperties");
         return key?.GetValue("{9c00eeed-edce-4cd8-ae08-cb05e8ef57a0},3") is byte[] value && value.Length > 8 ? value[8] : null;
     }
-    public async Task Apply(AudioEndpointInfo device, bool enabled, int? release, bool install = false)
+    public async Task<bool> Apply(AudioEndpointInfo device, bool enabled, int? release, bool install = false, bool deferRestart = false)
     {
         EndpointRegistryAccess.Validate(device, renderOnly: true);
         int time = release ?? Release(device) ?? 4;
-        if (enabled && install) await EnsureChain(device);
+        bool restartNeeded = false;
+        if (enabled && install) restartNeeded = await EnsureChain(device, deferRestart);
         SetValues(Registry.LocalMachine, RegistryHelper.EndpointKey(device), enabled, time);
         if (IsEnabled(device) != enabled || (enabled && (Release(device) != time || !IsChained(device)))) throw new IOException("LEQ 开关、释放时间或音效子链未生效。");
+        return restartNeeded;
     }
     public static void SetValues(RegistryKey hive, string endpointKey, bool enabled, int release)
     {

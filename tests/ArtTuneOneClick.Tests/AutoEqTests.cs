@@ -131,4 +131,40 @@ public sealed class AutoEqTests
         var text = GameSettingsGuide.Chinese(version, true, "耳机");
         Assert.Contains("**本预设游戏输出：" + device + "**", text); Assert.Contains("**扬声器输出：" + layout, text); Assert.DoesNotContain("{{", text);
     }
+
+    [Fact] public async Task LocalArtTuneDbMeasurementsGenerateEqCompletelyOffline()
+    {
+        using var d = new TestDirectory();
+        var libRoot = Path.Combine(d.Root, "library");
+        var rawCurve = Raw(f => 80 + 3 * Math.Sin(Math.Log(f)));
+        d.Write("library/measurements/Logitech G PRO X.txt", rawCurve);
+        d.Write("library/measurements/Tipsy M3 L.txt", rawCurve);
+        d.Write("library/measurements/Tipsy M3 R.txt", rawCurve);
+        var localItems = MeasurementCatalog.ScanLocalMeasurements(libRoot);
+        Assert.Equal(2, localItems.Count);
+        Assert.All(localItems, i => Assert.Equal(MeasurementCatalog.LocalSource, i.Source));
+        var targetPath = d.Write("library/MW4/V1/MW4_Target_V1.txt", Raw(_ => 0));
+        var version = new TuneVersion("MW4", "V1", Path.GetDirectoryName(targetPath)!, 16, [], [], [], [targetPath], null, false);
+        var handler = new Handler(_ => throw new Exception("local measurements must not make HTTP requests"));
+        using var http = new HttpClient(handler);
+        var service = new AutoEqService(new(Path.Combine(d.Root, "config"), Path.Combine(d.Root, "data")), http);
+        var first = await service.Generate(version, localItems[0], libraryRoot: libRoot);
+        Assert.False(first.Reused);
+        Assert.Equal(0, handler.Calls);
+        var second = await service.Generate(version, localItems[1], libraryRoot: libRoot);
+        Assert.False(second.Reused);
+        Assert.Equal(0, handler.Calls);
+    }
+    [Fact] public void ExtraIec711SourcesAreRecognizedAsIemsAndRankedAfterPrimary()
+    {
+        foreach (var src in new[] { "superreview-iems", "hbb-iems", "timmyv-iems" })
+        {
+            Assert.Equal("https", MeasurementCatalog.BaseUri(src).Scheme);
+            var item = new HeadphoneMeasurement(MeasurementCatalog.Id(src, "Demo IEM"), "Demo", "IEM", "", src, "Demo IEM");
+            MeasurementCatalog.Validate(item);
+            Assert.Equal("入耳式", item.Kind);
+            Assert.True(MeasurementCatalog.SourcePriority(src) > MeasurementCatalog.SourcePriority("gadgetry-iems"));
+        }
+        Assert.True(MeasurementCatalog.SourcePriority(MeasurementCatalog.LocalSource) < MeasurementCatalog.SourcePriority("gadgetry-headsets"));
+    }
 }
