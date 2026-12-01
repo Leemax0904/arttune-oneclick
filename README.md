@@ -1,10 +1,16 @@
-# ArtTune One-Click · 0.2.1
+# ArtTune One-Click · 0.2.2
 
 Windows 10 2004+ / Windows 11 x64 的中文音频调优管理器，使用 .NET 8、WPF、WPF-UI、NAudio。随包内置 ArtTuneDB `2026.11-MW4`、驱动、空间插件、HRIR、LEQ 和必要工具。
 
 ArtTune 原作者为 YouTube 的 [ArtIsWar](https://youtube.com/artiswar)，上游项目为 [ArtTuneDB](https://github.com/ArtIsWar/ArtTuneDB)。本版本由 **leegro 二次封装开发**，提供中文界面、自动耳机 EQ 与一键配置管理。第三方组件保留各自的作者与许可证。
 
 换电脑或换 Agent 继续开发：先阅读 [AGENTS.md](AGENTS.md) 和 [开发交接文档](docs/AGENT_HANDOFF.md)。
+
+## 0.2.2：默认 Windows 原生侦听、兼容自定义 Equalizer APO 与部署加固
+
+- **声音转发改为清晰 3 选 1，默认“Windows 原生侦听（退出软件仍有效，0 后台进程）”**：应用预设后直接关闭软件即可保持游戏出声，开关软件不再反复重启音频服务；需要更低延迟、聆听音量滑块和快捷键静音时可随时切到“内置低延迟转发”；Voicemeeter / Wave Link 用户选择“外部混音器”模式，全程不启内置转发也不改原生侦听。
+- **自动兼容用户已安装的自定义路径 Equalizer APO**：若系统已将 Equalizer APO 安装在自定义路径（如 `D:\EqualizerAPO`）且 `EqualizerAPO.dll` 存在，自动复用其现有目录，不再卡在第一步也不删除用户原有配置；若仅残留失效注册表项（DLL 不存在），则自动忽略并按标准路径部署。
+- **一键部署鲁棒性加固**：`RestartAudio()` 等待 `Audiosrv` 真正进入 `Running` 状态（最长 15 秒）；声道切换格式校验改为最多 6×300 ms 轮询重试；重启续装 VB-CABLE 时等待最多 10 秒让虚拟声卡端点完成枚举，减少慢速设备或刚开机时的误报失败。
 
 ## 0.2.1：退出保持出声、声道检测提示与双源更新
 

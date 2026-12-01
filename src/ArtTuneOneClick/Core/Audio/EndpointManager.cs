@@ -110,10 +110,13 @@ public sealed class EndpointManager
             var capture = Require(devices, EndpointKind.CableCapture);
             policy.SetEnabled(capture.Id, true); policy.SetFormat(capture.Id, 2, 48000, 24);
         }
-        await Task.Delay(350, ct);
-        var verified = Require(Enumerate(), target.Kind);
-        if (!verified.IsEnabled || verified.Channels != channels || verified.SampleRate != 48000)
-            throw new InvalidOperationException("Windows 未接受声道格式，已停止切换。请重启后重试。");
-        return verified;
+        AudioEndpointInfo verified = target;
+        for (int attempt = 0; attempt < 6; attempt++)
+        {
+            await Task.Delay(300, ct);
+            verified = Require(Enumerate(), target.Kind);
+            if (verified.IsEnabled && verified.Channels == channels && verified.SampleRate == 48000) return verified;
+        }
+        throw new InvalidOperationException("Windows 未接受声道格式，已停止切换。请重启后重试。");
     }
 }

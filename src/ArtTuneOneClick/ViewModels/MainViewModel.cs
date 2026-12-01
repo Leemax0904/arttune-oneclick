@@ -66,10 +66,22 @@ public partial class MainViewModel : ObservableObject, IDisposable
     [ObservableProperty] private bool showLegacy;
     [ObservableProperty, NotifyPropertyChangedFor(nameof(BypassButtonText))] private bool bypass;
     [ObservableProperty] private bool muted;
-    [ObservableProperty] private bool useRelay = true;
+    public IReadOnlyList<RoutingModeOption> RoutingModes { get; } =
+    [
+        new(AudioRoutingModes.WindowsListen, "Windows 原生侦听（默认推荐 · 退出软件仍出声，0 后台进程）"),
+        new(AudioRoutingModes.BuiltInRelay, "内置低延迟转发（留托盘运行 · 支持聆听音量与快捷键静音）"),
+        new(AudioRoutingModes.ExternalMixer, "外部混音器（Voicemeeter / Wave Link · 不启内置转发也不改原生侦听）"),
+    ];
+    [ObservableProperty, NotifyPropertyChangedFor(nameof(IsBuiltInRelay), nameof(IsExternalMixer), nameof(CanSetSystemHeadphones), nameof(ShouldMinimizeToTray))]
+    private RoutingModeOption selectedRoutingMode;
+    [ObservableProperty] private bool useRelay;
     [ObservableProperty] private bool leqAuto = true;
-    [ObservableProperty] private bool minimizeToTray = true;
+    [ObservableProperty, NotifyPropertyChangedFor(nameof(ShouldMinimizeToTray))] private bool minimizeToTray = true;
     [ObservableProperty] private bool listenOnExit;
+    public bool IsBuiltInRelay => SelectedRoutingMode.Id == AudioRoutingModes.BuiltInRelay;
+    public bool IsExternalMixer => SelectedRoutingMode.Id == AudioRoutingModes.ExternalMixer;
+    public bool CanSetSystemHeadphones => !IsExternalMixer;
+    public bool ShouldMinimizeToTray => !Preview && IsBuiltInRelay && MinimizeToTray;
     [ObservableProperty] private double boostDb;
     [ObservableProperty] private double listeningVolumePercent = 100;
     [ObservableProperty] private double progress;
@@ -95,12 +107,21 @@ public partial class MainViewModel : ObservableObject, IDisposable
         InitializeAutomaticEq();
         ShowAllOutputs = State.ShowAllOutputs;
         EqAssignments.MigrateLegacy(State);
-        IsInstalled = State.Installed; BoostDb = State.BoostDb; Bypass = State.Bypass; UseRelay = State.UseRelay; LeqAuto = State.LeqAuto; MinimizeToTray = State.MinimizeToTray; ListenOnExit = State.ListenOnExit;
+        var initialMode = AudioRoutingModes.Normalize(State);
+        selectedRoutingMode = RoutingModes.First(m => m.Id == initialMode);
+        IsInstalled = State.Installed; BoostDb = State.BoostDb; Bypass = State.Bypass; UseRelay = initialMode == AudioRoutingModes.BuiltInRelay; LeqAuto = State.LeqAuto; MinimizeToTray = State.MinimizeToTray; ListenOnExit = State.ListenOnExit;
         RefreshSetupState(); ShowSetupSteps = State.RebootPending || State.InstallStep is > 0 and < 9;
         ListeningVolumePercent = State.ListeningVolumePercent;
         Relay.ListeningGain = ListeningVolumeProvider.FromPercent(ListeningVolumePercent);
         foreach (var favorite in State.Favorites) Favorites.Add(favorite);
-        timer = new(TimeSpan.FromMilliseconds(150), DispatcherPriority.Background, (_, _) => { Peak = Relay.Peak * 100; RelayStatus = !State.UseRelay ? "外部混音器转发" : Relay.IsRunning ? "运行中 → " + (Outputs.FirstOrDefault(o => o.Id == State.OutputDeviceId)?.Name ?? "耳机") : Relay.Error ?? "未运行"; }, Application.Current.Dispatcher);
+        timer = new(TimeSpan.FromMilliseconds(150), DispatcherPriority.Background, (_, _) =>
+        {
+            var mode = AudioRoutingModes.Normalize(State);
+            Peak = mode == AudioRoutingModes.BuiltInRelay ? Relay.Peak * 100 : 0;
+            RelayStatus = mode == AudioRoutingModes.WindowsListen ? "Windows 原生侦听（退出软件仍有效）"
+                : mode == AudioRoutingModes.ExternalMixer ? "外部混音器转发"
+                : Relay.IsRunning ? "运行中 → " + (Outputs.FirstOrDefault(o => o.Id == State.OutputDeviceId)?.Name ?? "耳机") : Relay.Error ?? "未运行";
+        }, Application.Current.Dispatcher);
         timer.Start();
         deviceRefreshTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(600) };
         deviceRefreshTimer.Tick += RefreshAfterDeviceChange;
@@ -116,10 +137,13 @@ public partial class MainViewModel : ObservableObject, IDisposable
             MixerNotice = mixers.Count > 0 ? "检测到 " + string.Join("、", mixers) + "。可在设置中选择保留现有路由。" : "内置声音转发会把游戏声音送到所选耳机。";
             await LoadLibrary();
             EngineStatus = State.Installed ? "已部署 · 可体检" : "等待首次部署";
+            var mode = AudioRoutingModes.Normalize(State);
             if (State.Installed && !State.RebootPending && !State.UninstallPending && !Preview)
-                await DisableWindowsListenIfActive();
-            if (State.Installed && !State.RebootPending && !State.UninstallPending && State.UseRelay && !Preview && SelectedOutput != null)
-                await Relay.Start(EndpointManager.Require(Endpoints.Enumerate(), EndpointKind.CableCapture).Id, SelectedOutput.Id);
+            {
+                if (mode != AudioRoutingModes.WindowsListen) await DisableWindowsListenIfActive();
+                if (mode == AudioRoutingModes.BuiltInRelay && SelectedOutput != null)
+                    await Relay.Start(EndpointManager.Require(Endpoints.Enumerate(), EndpointKind.CableCapture).Id, SelectedOutput.Id);
+            }
             if (State.Installed && !Preview) await CheckHealthCore();
         }, "初始化完成");
         initialized = true;
@@ -191,8 +215,14 @@ public partial class MainViewModel : ObservableObject, IDisposable
     private void RefreshRoutingGuide()
     {
         var name = SelectedOutput?.DisplayName ?? "所选耳机或输出设备";
-        RoutingGuide = GameSettingsGuide.Routing(UseRelay, name);
-        if (SelectedVersion != null) Guide = GameSettingsGuide.Chinese(SelectedVersion, UseRelay, name);
+        var mode = SelectedRoutingMode.Id;
+        RoutingGuide = GameSettingsGuide.Routing(mode, name);
+        if (SelectedVersion != null) Guide = GameSettingsGuide.Chinese(SelectedVersion, mode != AudioRoutingModes.ExternalMixer, name);
+    }
+    partial void OnSelectedRoutingModeChanged(RoutingModeOption value)
+    {
+        UseRelay = value.Id == AudioRoutingModes.BuiltInRelay;
+        RefreshRoutingGuide();
     }
     private void RefreshSystemOutput()
     {
@@ -297,7 +327,7 @@ public partial class MainViewModel : ObservableObject, IDisposable
     [RelayCommand] private async Task RefreshDevices() => await Run(async () =>
     {
         await RefreshOutputDevicesCore();
-        if (State.Installed && !State.RebootPending && !State.UninstallPending && State.UseRelay && !Preview && SelectedOutput != null) await Relay.Start(EndpointManager.Require(Endpoints.Enumerate(), EndpointKind.CableCapture).Id, SelectedOutput.Id);
+        if (State.Installed && !State.RebootPending && !State.UninstallPending && AudioRoutingModes.Normalize(State) == AudioRoutingModes.BuiltInRelay && !Preview && SelectedOutput != null) await Relay.Start(EndpointManager.Require(Endpoints.Enumerate(), EndpointKind.CableCapture).Id, SelectedOutput.Id);
     }, "耳机列表已刷新");
     [RelayCommand] private void OpenSoundSettings() => Process.Start(new ProcessStartInfo("ms-settings:sound") { UseShellExecute = true });
     [RelayCommand] private async Task ExportDevices() => await Run(async () =>
@@ -324,7 +354,7 @@ public partial class MainViewModel : ObservableObject, IDisposable
     {
         CanMutate(); if (SelectedOutput == null) throw new InvalidOperationException("请先选择耳机。");
         State.Game = SelectedGame?.Name; State.Version = SelectedVersion?.Name; State.ProfileFile = CurrentProfile?.File; State.EqFile = SelectedEq ?? "Flat_EQ.txt";
-        State.UseRelay = UseRelay; State.LeqAuto = LeqAuto; Store.Save(State);
+        State.RoutingMode = SelectedRoutingMode.Id; State.UseRelay = IsBuiltInRelay; State.LeqAuto = LeqAuto; Store.Save(State);
         IsInstalling = true; ShowSetupSteps = true;
         var progress = new Progress<InstallProgress>(ReportSetupProgress);
         await Task.Run(() => new StackInstaller(Paths, State, Store, Endpoints).Install(progress, async () =>
@@ -345,7 +375,7 @@ public partial class MainViewModel : ObservableObject, IDisposable
         var v = SelectedVersion ?? throw new InvalidOperationException("请选择游戏版本。");
         var p = CurrentProfile ?? throw new InvalidOperationException("当前参数组合不存在，请重新选择。");
         if (AutoEqEnabled) await PrepareAutomaticEq(v);
-        State.UseRelay = UseRelay; State.LeqAuto = LeqAuto; State.Bypass = Bypass;
+        State.RoutingMode = SelectedRoutingMode.Id; State.UseRelay = IsBuiltInRelay; State.LeqAuto = LeqAuto; State.Bypass = Bypass;
         await new ProfileSwitcher(Paths, State, Store, Endpoints, Relay).Apply(v, p, SelectedEq ?? "Flat_EQ.txt");
         RefreshEqOverview(); UpdateEqContext(); RefreshSystemOutput();
     }
@@ -411,7 +441,7 @@ public partial class MainViewModel : ObservableObject, IDisposable
         finally
         {
             // Failed file maintenance must not strand the user's game without its relay.
-            if (State.Installed && !State.UninstallPending && !State.RebootPending && State.UseRelay && !Relay.IsRunning && State.OutputDeviceId != null)
+            if (State.Installed && !State.UninstallPending && !State.RebootPending && AudioRoutingModes.Normalize(State) == AudioRoutingModes.BuiltInRelay && !Relay.IsRunning && State.OutputDeviceId != null)
             {
                 try { await Relay.Start(EndpointManager.Require(Endpoints.Enumerate(), EndpointKind.CableCapture).Id, State.OutputDeviceId); }
                 catch (Exception recovery) { Log.Warning(recovery, "Relay recovery after repair failed"); }
@@ -458,7 +488,7 @@ public partial class MainViewModel : ObservableObject, IDisposable
     }, "耳机备注已保存；仅修改备注，不改变声音或目标曲线记录");
     [RelayCommand] private async Task SetSystemHeadphones() => await Run(() =>
     {
-        CanMutate(); if (!UseRelay) throw new InvalidOperationException("外部混音器模式请在 Windows 中选择 Voicemeeter Input 作为系统默认输出。");
+        CanMutate(); if (IsExternalMixer) throw new InvalidOperationException("外部混音器模式请在 Windows 中选择 Voicemeeter Input 作为系统默认输出。");
         var physical = SelectedOutput ?? throw new InvalidOperationException("请先选择物理耳机。");
         Endpoints.SetDefaultAll(physical.Id); RefreshSystemOutput(); return Task.CompletedTask;
     }, "系统声音已改为所选耳机；游戏仍通过 Art Tune 处理");
@@ -482,7 +512,7 @@ public partial class MainViewModel : ObservableObject, IDisposable
         if (MessageBox.Show($"发现调音库 {release.Version}，是否下载并更新？更新前会备份当前库，并保留耳机 EQ 和音量增益。", "更新调音库", MessageBoxButton.YesNo) != MessageBoxResult.Yes) return;
         await Relay.Stop();
         try { await service.DownloadAndApply(release); await LoadLibrary(); await ApplyCore(); Message = "调音库已更新至 " + release.Version; }
-        finally { if (State.Installed && !State.RebootPending && !State.UninstallPending && State.UseRelay && !Relay.IsRunning && State.OutputDeviceId != null) await Relay.Start(EndpointManager.Require(Endpoints.Enumerate(), EndpointKind.CableCapture).Id, State.OutputDeviceId); }
+        finally { if (State.Installed && !State.RebootPending && !State.UninstallPending && AudioRoutingModes.Normalize(State) == AudioRoutingModes.BuiltInRelay && !Relay.IsRunning && State.OutputDeviceId != null) await Relay.Start(EndpointManager.Require(Endpoints.Enumerate(), EndpointKind.CableCapture).Id, State.OutputDeviceId); }
     }, "");
     [RelayCommand] private async Task BackupEq() => await Run(async () =>
     {
@@ -497,10 +527,10 @@ public partial class MainViewModel : ObservableObject, IDisposable
     }, "EQ 恢复操作完成");
     [RelayCommand] private async Task SaveSettings() => await Run(async () =>
     {
-        CanMutate(); State.UseRelay = UseRelay; State.LeqAuto = LeqAuto; State.MinimizeToTray = MinimizeToTray; State.ListenOnExit = ListenOnExit; Store.Save(State);
-        if (State.Installed) { await Relay.Stop(); await DisableWindowsListenIfActive(); await ApplyCore(); }
+        CanMutate(); State.RoutingMode = SelectedRoutingMode.Id; State.UseRelay = IsBuiltInRelay; State.LeqAuto = LeqAuto; State.MinimizeToTray = MinimizeToTray; State.ListenOnExit = ListenOnExit; Store.Save(State);
+        if (State.Installed) { await Relay.Stop(); await ApplyCore(); }
     }, "设置已保存");
-    public bool CanHandoverListenOnExit => State.Installed && !State.RebootPending && !State.UninstallPending && State.UseRelay && ListenOnExit && !Preview && !string.IsNullOrWhiteSpace(State.OutputDeviceId);
+    public bool CanHandoverListenOnExit => State.Installed && !State.RebootPending && !State.UninstallPending && IsBuiltInRelay && ListenOnExit && !Preview && !string.IsNullOrWhiteSpace(State.OutputDeviceId);
     private async Task DisableWindowsListenIfActive()
     {
         try

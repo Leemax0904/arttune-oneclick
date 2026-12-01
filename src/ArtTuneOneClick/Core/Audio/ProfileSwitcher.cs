@@ -12,7 +12,9 @@ public sealed class ProfileSwitcher(AppPaths paths, AppState state, StateStore s
         try
         {
         if (!state.Installed) throw new InvalidOperationException("请先完成离线部署。");
-        if (state.UseRelay) relay.ValidateOutput(state.OutputDeviceId ?? throw new InvalidOperationException("请先选择耳机或 DAC。"));
+        var mode = AudioRoutingModes.Normalize(state);
+        if (mode == AudioRoutingModes.BuiltInRelay) relay.ValidateOutput(state.OutputDeviceId ?? throw new InvalidOperationException("请先选择耳机或 DAC。"));
+        else if (mode == AudioRoutingModes.WindowsListen && string.IsNullOrWhiteSpace(state.OutputDeviceId)) throw new InvalidOperationException("请先选择耳机或 DAC。");
         var snapshot = endpoints.Enumerate();
         using var policySnapshot = new PolicyConfigInterop();
         var formats = snapshot.Where(d => d.Kind is EndpointKind.Cable8 or EndpointKind.Cable16 or EndpointKind.CableCapture).ToDictionary(d => d.Id, d => policySnapshot.ReadFormat(d.Id));
@@ -22,6 +24,9 @@ public sealed class ProfileSwitcher(AppPaths paths, AppState state, StateStore s
         var leq = new LeqController();
         var leqSnapshot = snapshot.Where(d => d.Kind == EndpointKind.Cable8 || (d.Kind == EndpointKind.Cable16 && leq.IsEnabled(d)))
             .Select(d => (Device: d, Enabled: leq.IsEnabled(d), Release: leq.Release(d))).ToArray();
+        var captureSnapshot = snapshot.FirstOrDefault(d => d.Kind == EndpointKind.CableCapture);
+        bool oldListenEnabled = captureSnapshot != null && WindowsListenController.IsEnabled(captureSnapshot);
+        string? oldListenTarget = captureSnapshot != null ? WindowsListenController.TargetDeviceId(Microsoft.Win32.Registry.LocalMachine, RegistryHelper.EndpointKey(captureSnapshot)) : null;
         var hesuvi = Path.Combine(paths.Config, "HeSuVi");
         var hesuviSnapshot = Directory.Exists(hesuvi) ? Directory.GetFiles(hesuvi, "*.txt", SearchOption.AllDirectories).ToDictionary(f => f, File.ReadAllText) : [];
         bool wasRunning = relay.IsRunning;
@@ -52,10 +57,18 @@ public sealed class ProfileSwitcher(AppPaths paths, AppState state, StateStore s
             }
             target = await endpoints.Activate(version.Channels, state.OutputDeviceId ?? "");
             var captureDevice = EndpointManager.Require(endpoints.Enumerate(), EndpointKind.CableCapture);
-            if (WindowsListenController.IsEnabled(captureDevice)) await WindowsListenController.Apply(captureDevice, false);
-            if (state.UseRelay) await relay.Start(captureDevice.Id, state.OutputDeviceId!);
+            if (mode == AudioRoutingModes.WindowsListen)
+            {
+                await WindowsListenController.Apply(captureDevice, true, state.OutputDeviceId);
+            }
+            else
+            {
+                if (WindowsListenController.IsEnabled(captureDevice)) await WindowsListenController.Apply(captureDevice, false);
+                if (mode == AudioRoutingModes.BuiltInRelay) await relay.Start(captureDevice.Id, state.OutputDeviceId!);
+            }
             EqAssignments.MigrateLegacy(state);
             state.Game = version.Game; state.Version = version.Name; state.ProfileFile = profile.File; state.EqFile = eq;
+            state.RoutingMode = mode; state.UseRelay = mode == AudioRoutingModes.BuiltInRelay;
             EqAssignments.Remember(state, version, eq);
             store.Save(state);
         }
@@ -74,6 +87,7 @@ public sealed class ProfileSwitcher(AppPaths paths, AppState state, StateStore s
             }));
             foreach (var item in originalDefaults.Where(d => d.Id != null)) recovery.Add(("恢复默认输出 " + item.Role, () => { using var policy = new PolicyConfigInterop(); policy.SetDefault(item.Id!, item.Role); return Task.CompletedTask; }));
             foreach (var item in leqSnapshot) recovery.Add(("恢复响度控制 " + item.Device.Name, () => leq.Apply(item.Device, item.Enabled, item.Release)));
+            if (captureSnapshot != null) recovery.Add(("恢复系统原生侦听状态", () => WindowsListenController.Apply(captureSnapshot, oldListenEnabled, oldListenTarget)));
             if (wasRunning && state.OutputDeviceId != null) recovery.Add(("恢复原声音转发", () => relay.Start(EndpointManager.Require(endpoints.Enumerate(), EndpointKind.CableCapture).Id, state.OutputDeviceId)));
             var failures = await ProfileRecovery.Run(recovery);
             if (failures.Count > 0)

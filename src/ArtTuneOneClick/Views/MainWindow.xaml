@@ -196,11 +196,13 @@
        <Button Content="查看原始 GitHub 项目 ↗" Click="OpenUpstream" Style="{StaticResource LinkButton}" Margin="0,15,0,0"/>
       </StackPanel></Border>
       <Border Style="{StaticResource Card}"><StackPanel><TextBlock Text="日常使用" Style="{StaticResource Title}"/>
-       <CheckBox Content="使用内置声音转发（推荐）" IsChecked="{Binding UseRelay}"/><CheckBox Content="按预设自动调整响度均衡" IsChecked="{Binding LeqAuto}"/><CheckBox Content="关闭窗口后留在系统托盘" IsChecked="{Binding MinimizeToTray}"/><CheckBox Content="彻底退出后改用 Windows 原生侦听保持出声（0 后台进程，延迟略高，建议进游戏前退出）" IsChecked="{Binding ListenOnExit}" IsEnabled="{Binding UseRelay}"/>
+       <TextBlock Text="声音转发模式（更改后点击下方保存设置生效）" Style="{StaticResource Caption}" Margin="0,4,0,6"/>
+       <ComboBox ItemsSource="{Binding RoutingModes}" SelectedItem="{Binding SelectedRoutingMode}" Margin="0,0,0,10" AutomationProperties.Name="声音转发模式"/>
+       <CheckBox Content="按预设自动调整响度均衡" IsChecked="{Binding LeqAuto}"/><CheckBox Content="关闭窗口后留在系统托盘（仅内置低延迟转发模式生效）" IsChecked="{Binding MinimizeToTray}" IsEnabled="{Binding IsBuiltInRelay}"/>
        <TextBlock Text="快捷键：Ctrl + Alt + B 对比原声　/　Ctrl + Alt + M 静音" Style="{StaticResource Caption}" Margin="0,8,0,16"/>
        <WrapPanel><Button Content="保存设置" Style="{StaticResource Primary}" Command="{Binding SaveSettingsCommand}"/><Button Content="开机自启" Command="{Binding EnableAutoStartCommand}"/><Button Content="取消自启" Command="{Binding DisableAutoStartCommand}"/></WrapPanel>
       </StackPanel></Border>
-      <Border Style="{StaticResource Card}"><StackPanel><TextBlock Text="游戏与系统声音" Style="{StaticResource Title}"/><TextBlock Text="{Binding SystemOutputStatus}" Style="{StaticResource Caption}" Margin="0,0,0,14"/><Button Content="将系统声音也送到所选耳机" Command="{Binding SetSystemHeadphonesCommand}" IsEnabled="{Binding UseRelay}" HorizontalAlignment="Left"/>
+      <Border Style="{StaticResource Card}"><StackPanel><TextBlock Text="游戏与系统声音" Style="{StaticResource Title}"/><TextBlock Text="{Binding SystemOutputStatus}" Style="{StaticResource Caption}" Margin="0,0,0,14"/><Button Content="将系统声音也送到所选耳机" Command="{Binding SetSystemHeadphonesCommand}" IsEnabled="{Binding CanSetSystemHeadphones}" HorizontalAlignment="Left"/>
        <Expander Header="声音路由与 Voicemeeter 使用说明" Margin="0,8,0,0"><TextBlock Text="{Binding RoutingGuide}" Style="{StaticResource Caption}" Margin="0,10,0,0"/></Expander>
       </StackPanel></Border>
       <Expander Header="调音库更新与 EQ 备份" Margin="0,0,0,16"><Border Style="{StaticResource Card}" Margin="0,10,0,0"><StackPanel><TextBlock Text="{Binding LibraryVersion}" Foreground="{StaticResource Accent}" Margin="0,0,0,14"/><WrapPanel><Button Content="检查调音库更新" Command="{Binding CheckUpdateCommand}"/><Button Content="备份耳机 EQ" Command="{Binding BackupEqCommand}"/><Button Content="恢复耳机 EQ" Command="{Binding RestoreEqCommand}"/><Button Content="从离线包重新部署" Command="{Binding RepairCommand}"/></WrapPanel><TextBlock Text="在线更新需联网，部署与修复使用本地组件。" Style="{StaticResource Caption}"/></StackPanel></Border></Expander>

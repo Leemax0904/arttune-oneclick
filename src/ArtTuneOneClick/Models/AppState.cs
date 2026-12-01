@@ -1,5 +1,21 @@
 namespace ArtTuneOneClick.Models;
 
+public static class AudioRoutingModes
+{
+    public const string WindowsListen = "WindowsListen";
+    public const string BuiltInRelay = "BuiltInRelay";
+    public const string ExternalMixer = "ExternalMixer";
+    public static bool IsValid(string? mode) => mode is WindowsListen or BuiltInRelay or ExternalMixer;
+    public static string Normalize(AppState state)
+    {
+        if (IsValid(state.RoutingMode)) return state.RoutingMode!;
+        return state.UseRelay ? WindowsListen : ExternalMixer;
+    }
+}
+public sealed record RoutingModeOption(string Id, string Label)
+{
+    public override string ToString() => Label;
+}
 public sealed class AppState
 {
     public string? OutputDeviceId { get; set; }
@@ -14,6 +30,7 @@ public sealed class AppState
     public double BoostDb { get; set; }
     public double ListeningVolumePercent { get; set; } = 100;
     public bool Bypass { get; set; }
+    public string? RoutingMode { get; set; }
     public bool UseRelay { get; set; } = true;
     public bool MinimizeToTray { get; set; } = true;
     public bool ListenOnExit { get; set; }

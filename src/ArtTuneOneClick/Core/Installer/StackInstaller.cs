@@ -28,9 +28,7 @@ public sealed class StackInstaller(AppPaths paths, AppState state, StateStore st
                     if (!OperatingSystem.IsWindowsVersionAtLeast(10, 0, 19041) || System.Runtime.InteropServices.RuntimeInformation.OSArchitecture != System.Runtime.InteropServices.Architecture.X64)
                         throw new PlatformNotSupportedException("需要 Windows 10 2004 或更高版本 / Windows 11 x64。");
                     if (!endpoints.Enumerate().Any(d => d.Id == state.OutputDeviceId && OutputDeviceSelection.CanSelect(d))) throw new InvalidOperationException("请先选择已连接的耳机或播放设备。");
-                    using (var existingApo = Registry.LocalMachine.OpenSubKey("SOFTWARE\\EqualizerAPO"))
-                        if (existingApo?.GetValue("InstallPath") is string existingPath && !Path.GetFullPath(existingPath).TrimEnd('\\').Equals(paths.Eapo.TrimEnd('\\'), StringComparison.OrdinalIgnoreCase))
-                            throw new InvalidOperationException("检测到自定义安装路径的 Equalizer APO，请使用标准路径安装后继续：" + existingPath);
+                    Directory.CreateDirectory(paths.Config);
                     state.OriginalDefaultId ??= endpoints.DefaultId();
                     if (state.OriginalDefaultRoles.Count == 0) for (int role = 0; role < 3; role++) if (endpoints.DefaultId(role) is { } defaultId) state.OriginalDefaultRoles[role] = defaultId;
                     Directory.CreateDirectory(paths.Backups);
@@ -40,8 +38,8 @@ public sealed class StackInstaller(AppPaths paths, AppState state, StateStore st
                     break;
                 case 2: await InstallCable(ct); break;
                 case 3:
-                    // UseRelay=false is the explicit "keep my mixer" option in the UI.
-                    if (!state.UseRelay && DetectMixers().Count == 0) throw new InvalidOperationException("未检测到现有混音器。请启用内置声音转发。");
+                    if (AudioRoutingModes.Normalize(state) == AudioRoutingModes.ExternalMixer && DetectMixers().Count == 0)
+                        throw new InvalidOperationException("未检测到现有混音器。请改用 Windows 原生侦听或内置声音转发。");
                     break;
                 case 4:
                     var reaplugs = Path.Combine(paths.Vst, "ReaPlugs");
@@ -96,6 +94,15 @@ public sealed class StackInstaller(AppPaths paths, AppState state, StateStore st
     private async Task InstallCable(CancellationToken ct)
     {
         var devices = endpoints.Enumerate();
+        if (state.OwnedComponents.Contains("vbcable") && (!devices.Any(d => d.Kind == EndpointKind.Cable8) || !devices.Any(d => d.Kind == EndpointKind.Cable16)))
+        {
+            for (int wait = 0; wait < 10; wait++)
+            {
+                await Task.Delay(1000, ct);
+                devices = endpoints.Enumerate();
+                if (devices.Any(d => d.Kind == EndpointKind.Cable8) && devices.Any(d => d.Kind == EndpointKind.Cable16)) break;
+            }
+        }
         if (!devices.Any(d => d.Kind == EndpointKind.Cable8) || !devices.Any(d => d.Kind == EndpointKind.Cable16))
         {
             if (devices.Any(d => d.Kind is EndpointKind.Cable8 or EndpointKind.Cable16 or EndpointKind.CableCapture))

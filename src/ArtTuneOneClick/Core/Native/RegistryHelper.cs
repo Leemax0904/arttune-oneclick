@@ -86,7 +86,7 @@ public sealed class RegistryHelper(AppPaths paths)
             if (childResult.ExitCode != 0) throw new IOException("恢复原音效链失败：" + childResult.Output);
         }
     }
-    public static Task RestartAudio() => ProcessRunner.PowerShell("Restart-Service -Name Audiosrv -Force -ErrorAction Stop; if((Get-Service Audiosrv).Status -ne 'Running'){throw 'Windows Audio 服务未运行'}");
+    public static Task RestartAudio() => ProcessRunner.PowerShell("Restart-Service -Name Audiosrv -Force -ErrorAction Stop; $svc = Get-Service Audiosrv; if($svc.Status -ne 'Running'){ Start-Service Audiosrv -ErrorAction SilentlyContinue }; $svc.WaitForStatus('Running', [TimeSpan]::FromSeconds(15)); if((Get-Service Audiosrv).Status -ne 'Running'){throw 'Windows Audio 服务未运行'}");
     public static async Task ResumeOnce(bool enable)
     {
         // ! keeps the RunOnce entry until successful execution. Actual completion removes it.

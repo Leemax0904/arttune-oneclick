@@ -71,7 +71,7 @@ public partial class MainWindow : FluentWindow
         if (msg == 0x0312 && !vm.IsBusy)
         {
             if (wp.ToInt32() == 1) vm.ToggleBypassCommand.Execute(null);
-            if (wp.ToInt32() == 2) { if (vm.State.UseRelay) vm.Muted = !vm.Muted; else vm.Message = "外部混音器模式请在 Voicemeeter／Wave Link 中静音。"; }
+            if (wp.ToInt32() == 2) { if (vm.IsBuiltInRelay) vm.Muted = !vm.Muted; else vm.Message = vm.IsExternalMixer ? "外部混音器模式请在 Voicemeeter／Wave Link 中静音。" : "Windows 原生侦听模式请直接调节系统或游戏音量。"; }
             if (wp.ToInt32() == 3) vm.NextFavoriteCommand.Execute(null);
             handled = true;
         }
@@ -100,7 +100,7 @@ public partial class MainWindow : FluentWindow
     }
     protected override void OnClosing(CancelEventArgs e)
     {
-        if (!App.Exiting && (vm.IsBusy || (!vm.Preview && vm.MinimizeToTray))) { e.Cancel = true; if (!vm.IsBusy) Hide(); else vm.Message = "正在处理，请等待操作完成。"; }
+        if (!App.Exiting && (vm.IsBusy || vm.ShouldMinimizeToTray)) { e.Cancel = true; if (!vm.IsBusy) Hide(); else vm.Message = "正在处理，请等待操作完成。"; }
         else if (!App.Exiting && vm.CanHandoverListenOnExit) { e.Cancel = true; ExitApp(this, new RoutedEventArgs()); }
         else { vm.PropertyChanged -= UpdateGuide; if (source != null) { UnregisterHotKey(source.Handle, 1); UnregisterHotKey(source.Handle, 2); UnregisterHotKey(source.Handle, 3); source.RemoveHook(WndProc); } Tray.Dispose(); }
         base.OnClosing(e);

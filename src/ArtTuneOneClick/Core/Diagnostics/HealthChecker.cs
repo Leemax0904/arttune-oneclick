@@ -1,6 +1,7 @@
 using ArtTuneOneClick.Core.Audio;
 using ArtTuneOneClick.Core.Native;
 using ArtTuneOneClick.Models;
+using Microsoft.Win32;
 namespace ArtTuneOneClick.Core.Diagnostics;
 public sealed class HealthChecker(AppPaths paths, EndpointManager endpoints, WasapiRelayEngine relay)
 {
@@ -9,6 +10,7 @@ public sealed class HealthChecker(AppPaths paths, EndpointManager endpoints, Was
         var result = new List<DiagnosticResult>(); var devices = endpoints.Enumerate();
         var eight = devices.FirstOrDefault(d => d.Kind == EndpointKind.Cable8);
         var sixteen = devices.FirstOrDefault(d => d.Kind == EndpointKind.Cable16);
+        var capture = devices.FirstOrDefault(d => d.Kind == EndpointKind.CableCapture);
         string? registryError = null;
         bool ReadRegistry(Func<bool> read)
         {
@@ -34,8 +36,24 @@ public sealed class HealthChecker(AppPaths paths, EndpointManager endpoints, Was
         var plugins = version != null && profile != null ? PluginDependencies.Read(paths, version, profile) : new[] { Path.Combine(paths.TuneRoot, "not-deployed") };
         var missing = plugins.Where(f => !File.Exists(f)).Select(Path.GetFileName).ToArray();
         result.Add(new("空间插件与头模", missing.Length == 0 ? HealthStatus.Healthy : HealthStatus.Error, missing.Length == 0 ? "当前预设所需插件齐全" : "缺少：" + string.Join("、", missing)));
-        result.Add(new("声音转发", !state.UseRelay ? HealthStatus.Warning : relay.IsRunning ? HealthStatus.Healthy : HealthStatus.Error,
-            !state.UseRelay ? "使用现有混音器，请在混音器内确认路由" : relay.IsRunning ? $"运行中 · 缓冲 {relay.BufferMilliseconds:F0} ms（非实测总延迟）" : relay.Error ?? "转发未运行"));
+        var mode = AudioRoutingModes.Normalize(state);
+        if (mode == AudioRoutingModes.WindowsListen)
+        {
+            bool listenOn = capture != null && ReadRegistry(() => WindowsListenController.IsEnabled(capture));
+            string? listenTarget = capture != null ? WindowsListenController.TargetDeviceId(Registry.LocalMachine, RegistryHelper.EndpointKey(capture)) : null;
+            bool targetMatch = listenOn && (string.IsNullOrWhiteSpace(state.OutputDeviceId) || string.Equals(listenTarget, state.OutputDeviceId, StringComparison.OrdinalIgnoreCase));
+            result.Add(new("声音转发", targetMatch ? HealthStatus.Healthy : HealthStatus.Error,
+                registryError ?? (targetMatch ? "Windows 原生侦听已启用 · 退出软件后仍保持出声" : "Windows 原生侦听未启用或目标耳机不一致，请重新应用预设")));
+        }
+        else if (mode == AudioRoutingModes.ExternalMixer)
+        {
+            result.Add(new("声音转发", HealthStatus.Warning, "使用现有混音器（Voicemeeter / Wave Link），请在混音器内确认路由"));
+        }
+        else
+        {
+            result.Add(new("声音转发", relay.IsRunning ? HealthStatus.Healthy : HealthStatus.Error,
+                relay.IsRunning ? $"内置转发运行中 · 缓冲 {relay.BufferMilliseconds:F0} ms（非实测总延迟）" : relay.Error ?? "内置转发未运行"));
+        }
         var leq = new LeqController(); bool expected = LeqPolicy.Required(version, state.LeqAuto, state.Bypass);
         bool chained = target != null && ReadRegistry(() => leq.IsChained(target));
         bool leqOk = registryError == null && target != null && ReadRegistry(() => leq.IsEnabled(target) == expected) && (!expected || (ReadRegistry(() => leq.Release(target) == version!.LeqRelease) && chained));

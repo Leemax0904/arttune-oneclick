@@ -79,4 +79,19 @@ public sealed class DeploymentTests
         await pm.VerifyPackage("vbcable");
         await Assert.ThrowsAsync<FileNotFoundException>(()=>pm.Verify());
     }
+
+    [Fact] public void ExistingCustomEqualizerApoIsReusedAndZombieRegistryIsIgnored()
+    {
+        var custom = AppPaths.ResolveExistingEapo(@"D:\Audio\EqualizerAPO", @"D:\Audio\EqualizerAPO\config", p => p.Equals(@"D:\Audio\EqualizerAPO\EqualizerAPO.dll", StringComparison.OrdinalIgnoreCase));
+        Assert.Equal(@"D:\Audio\EqualizerAPO", custom.InstallPath);
+        Assert.Equal(@"D:\Audio\EqualizerAPO\config", custom.ConfigPath);
+        var zombie = AppPaths.ResolveExistingEapo(@"D:\Deleted\EqualizerAPO", @"D:\Deleted\EqualizerAPO\config", _ => false);
+        Assert.NotEqual(@"D:\Deleted\EqualizerAPO", zombie.InstallPath);
+    }
+    [Fact] public void RoutingModeDefaultsToWindowsListenAndPreservesExternalMixer()
+    {
+        Assert.Equal(Models.AudioRoutingModes.WindowsListen, Models.AudioRoutingModes.Normalize(new Models.AppState()));
+        Assert.Equal(Models.AudioRoutingModes.ExternalMixer, Models.AudioRoutingModes.Normalize(new Models.AppState { UseRelay = false }));
+        Assert.Equal(Models.AudioRoutingModes.BuiltInRelay, Models.AudioRoutingModes.Normalize(new Models.AppState { RoutingMode = Models.AudioRoutingModes.BuiltInRelay }));
+    }
 }
