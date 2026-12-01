@@ -79,7 +79,7 @@ ArtTune 原作者为 [ArtIsWar](https://youtube.com/artiswar)，上游 [ArtTuneD
 
 发布者目前没有固定公开下载地址，`channel.json` 为空。在线更新尚未对用户接通。确定地址后用 `build.ps1 -UpdateManifestUrl <HTTPS JSON 直链>` 构建，上传 EXE，并用 `new-app-update.ps1` 生成和上传同一固定位置的 latest.json。0.1.8 以前需手动升级一次带来源的版本；0.1.9 也支持手动配置发布者来源。
 
-代码的私有云端备份可从[开发交接页](https://chatgpt.com/space/page_7befa4d3a43c8191b15112cd333f836e)下载。GitHub 仓库上传需要重新有效登录；旧登录凭据验证返回 401。不要从文件、聊天或历史中提取密钥并提交；远端授权与公共发布地址应另行确认真实可用状态。
+源码 ZIP 和完整 Git bundle 已在本机生成并验证可恢复。此前上传的 ChatGPT 私有交接页虽然可由后台读取，但用户打开显示“Page unavailable”，不能作为已验证可用的交接入口。GitHub 私有仓库上传正在等待重新登录；旧登录凭据验证返回 401。只有远端仓库与文件读回验证成功后，才可记录为已上线。不要从文件、聊天或历史中提取密钥并提交；远端授权与公共发布地址应另行确认真实可用状态。
 
 ## 状态与敏感数据
 
