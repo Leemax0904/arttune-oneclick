@@ -1,10 +1,23 @@
-# ArtTune One-Click · 0.1.9
+# ArtTune One-Click · 0.2.1
 
 Windows 10 2004+ / Windows 11 x64 的中文音频调优管理器，使用 .NET 8、WPF、WPF-UI、NAudio。随包内置 ArtTuneDB `2026.11-MW4`、驱动、空间插件、HRIR、LEQ 和必要工具。
 
 ArtTune 原作者为 YouTube 的 [ArtIsWar](https://youtube.com/artiswar)，上游项目为 [ArtTuneDB](https://github.com/ArtIsWar/ArtTuneDB)。本版本由 **leegro 二次封装开发**，提供中文界面、自动耳机 EQ 与一键配置管理。第三方组件保留各自的作者与许可证。
 
-换电脑或换 Agent 继续开发：先阅读 [AGENTS.md](AGENTS.md) 和 [开发交接文档](docs/AGENT_HANDOFF.md)。当前代码在 `main`；[0.1.9 Release](https://github.com/Leemax0904/arttune-oneclick/releases/tag/v0.1.9) 保存安装包、离线构建载荷和完整 Git 备份。仓库及附件均为私有，需要使用获授权的 GitHub 账号访问。
+换电脑或换 Agent 继续开发：先阅读 [AGENTS.md](AGENTS.md) 和 [开发交接文档](docs/AGENT_HANDOFF.md)。
+
+## 0.2.1：退出保持出声、声道检测提示与双源更新
+
+- **可选“彻底退出后改用 Windows 原生侦听保持出声”**：在“设置与关于 → 日常使用”新增开关。开启后，软件保持打开或最小化到托盘时仍使用内置低延迟转发；真正彻底退出软件时自动停止内置转发，并以最小权限将 `Art Tune Unified Output` 的 Windows 原生“侦听此设备”指向所选物理耳机（后台 0 自研进程，延迟略高于内置转发）。下次打开软件或切换预设时自动关闭原生侦听，防止重音；卸载时随受管 `Properties` 白名单一并恢复清理。
+- **耳机声道工作模式检测与提示**：选择耳机后自动检测当前声道数，非双声道时明确提示当前工作模式（如 5.1 / 7.1 环绕或单声道），并引导在耳机驱动中关闭虚拟 7.1／空间音效、切回双声道（立体声）。
+- **新增 R2 永久最新完整包同步**：GitHub Actions 在打 `v*` tag 发布时，同步将完整离线安装包上传至 Cloudflare R2 的 `latest/ArtTuneOneClick_AllInOne_Setup.exe` 固定路径，方便国内用户免梯子直接下载最新版。
+
+## 0.2.0：多源自动更新、轻量更新包与音频链路加固
+
+- **多源在线自动更新与轻量更新包**：`AppUpdateService` 与 `channel.json` / `latest.json` 支持多更新源与多镜像下载地址顺序回退（国内优先 Cloudflare R2，超时或失败自动回退 GitHub Releases），并校验大小、PE (`MZ`) 头与 SHA256。新增不含 200 MB `payloads\` 载荷的 `ArtTuneOneClick_AppUpdate_Setup.exe` 轻量在线更新包，保留用户已有驱动、设置与个人 EQ。
+- **新手测试音兼容多声道与非 48 kHz 耳机**：`TestTone` 改为读取设备真实 `MixFormat`，经由 `StereoOutputAdapter` + `SharedOutputWaveProvider` 播放，与正式转发引擎保持一致。
+- **转发引擎并发与事件降噪**：`WasapiRelayEngine` 增加重连锁保护与 `CancellationTokenSource` 释放，显式解绑停止事件防止自触发重连，并过滤无关 `PropertyKey` 通知；`MainViewModel` 仅在设备 ID 实际变化且非 `IsBusy` 时落盘状态。
+- **部署与卸载健壮性**：卸载 VB-CABLE 改为仅校验 `vbcable` 单个载荷，不再强依赖其他离线组件；安装与卸载后自动清理 `staging\` 临时目录；切换 16 声道或旁路预设时跳过对 `Cable16` 写入多余的 LEQ 注册表项；`HeSuViController` 支持带引号参数解析；`AutoEqOptimizer` 预计算滤波器系数与余弦表加速生成；`GitHubReleaseService` 复用共享 `HttpClient`。
 
 ## 0.1.9：注册表兼容、多声道耳机与程序更新
 
@@ -13,10 +26,6 @@ ArtTune 原作者为 YouTube 的 [ArtIsWar](https://youtube.com/artiswar)，上�
 - 切换前只读检查输出格式；失败后的恢复逐项执行，单个失败不阻断其他恢复项。错误同时显示原始原因和没有恢复成功的项目。
 - “导出设备报告”同时附带具体端点的注册表值访问检查及管理员状态，检查只打开句柄，不写值、不改权限。真正拒绝写值或缺少必要音频服务的精简系统仍可能无法部署，应根据诊断报告定位。
 - “设置与关于”新增独立的程序更新：启动后检查、发现版本提示、下载进度和取消、大小及 SHA256 校验、安装前确认、覆盖升级后重新打开。支持 HTTPS 更新源和安装包；下载失败不会应用未验证的文件。程序更新不会自动重新部署音频组件，也不会强制重启 Windows。
-
-**当前尚未配置公共更新地址，在线更新通道没有对外启用。** 程序不会将空地址或网络故障显示为“已是最新版”。地址确定后，可通过 `scripts/build.ps1 -UpdateManifestUrl 'https://…/latest.json'` 构建带固定来源的版本，或在设置的发布者选项中填写更新来源。
-
-0.1.8 及更早版本没有程序更新功能，需要手动安装一次带更新来源的版本。之后每次发布仍上传新安装 EXE，并用 `scripts/new-app-update.ps1` 自动生成 `latest.json`；用户从程序中检测和更新，无需逐人发送新文件。程序更新与 ArtIsWar 上游调音库更新是两个独立入口。
 
 ## 0.1.8：安装入口、重启提示与撤销修复
 
@@ -27,15 +36,12 @@ ArtTune 原作者为 YouTube 的 [ArtIsWar](https://youtube.com/artiswar)，上�
 - 恢复前检查全部目标键的写入权限，检测并发变化；后续写入失败时回滚本批已写入的值。恢复后逐值校验，失败信息包含具体设备与注册表路径。
 - 撤销中断时持久保留未完成标志、备份与部署记录，下次启动不自动恢复游戏转发，并显示重试撤销／重新配置入口。全部恢复、服务重启和清理成功后才提交撤销完成，随后提示用户重启 Windows。
 
-本次仅在隔离 HKCU 测试键中执行实际权限与恢复测试，对开发机的真实三份设备备份进行了只读解析，未在用户当前音频栈执行撤销。实际整套驱动撤销仍需升级后验证。
-
 ## 0.1.7：简化界面与作者署名
 
 - 首页集中为输出设备、调音预设、聆听音量。部署完成后隐藏首次配置提示，默认窗口中直接显示“应用调音”。设备排查、旧风格、枪声 / 头模和高级增益均可展开使用。
 - 统一深色面板、薄荷绿强调色、线条导航图标、按钮、圆角及间距；明确主要按钮与辅助入口，补充键盘焦点及可访问名称。
 - 自动 EQ 保留型号搜索、模式确认、生成应用与按版本匹配。手动导入、版本管理和型号列表更新保留在展开项中。
 - 在侧栏持续展示 ArtIsWar（YouTube）及 leegro；“设置与关于”提供完整署名、原作者频道与上游 GitHub 链接。安装程序发布者与主程序公司信息为 leegro。
-- 原有音频处理、设备识别、自动 EQ、版本指南和个人数据格式保持兼容。
 
 ## 0.1.6：自动生成耳机 EQ 与按版本显示游戏指南
 
@@ -44,22 +50,15 @@ ArtTune 原作者为 YouTube 的 [ArtIsWar](https://youtube.com/artiswar)，上�
 - 内置 618 个 GadgetryTech 测量版本（入耳式 177、头戴式 441），支持中文品牌别名搜索。型号列表可联网更新；缺少对应型号时可先用默认调音，不会猜测相似耳机。
 - 原始左右声道测量仅在首次选择该型号时下载到本地，后续可离线使用。已确认缺失的单侧测量也会缓存状态，单侧来源不需要每次联网。
 - 生成时使用当前游戏 / 调音版本的本地 Target。启用自动模式后，每次应用预设（含收藏预设）都会为当前耳机匹配相应版本 EQ，已生成且未被修改的结果直接复用。
-- 自动结果记录测量来源、型号版本、测量摘要、目标曲线摘要和算法版本。更换目标、测量或修改生成文件后会生成新文件；不会覆盖旧的个人 EQ。
-- 手动 EQ 导入与版本管理放进高级选项。手动应用 / 导入、复用或恢复默认调音会关闭自动匹配；旧用户升级后默认仍使用原有手动 EQ。
-- 运算在本机完成，无需额外安装 Python 或浏览器插件。使用 48 kHz 的 RBJ 峰值滤波器，最多 10 段，拟合范围 20～7500 Hz，带平滑、单段增益 / Q 限制及输出预衰减。采用本项目原生拟合实现，参数不承诺与 Squig.link 网页优化器逐项相同；测量拟合结果也不等同于每位用户的实际耳道响应。
+- 运算在本机完成，无需额外安装 Python 或浏览器插件。使用 48 kHz 的 RBJ 峰值滤波器，最多 10 段，拟合范围 20～7500 Hz，带平滑、单段增益 / Q 限制及输出预衰减。
 
-游戏指南现在按当前游戏与调音版本生成：MW4 V1 使用 Art Tune + / Windows Default；BO7 的 8 声道版本使用 Art Tune / 7.1；BO7 V5 保持 Art Tune + / Windows Default。已于 2026-11-29 核对上游 `library/COD_SETTINGS.md`。上游当前对 BO7 也推荐 Windows Default，并说明 Art Tune 为 7.1、Art Tune + 为 16 声道；本应用按用户要求对 BO7 8 声道明确列出 7.1，同时保留仅有 Windows Default 选项时的说明。BO7 V5 不套用 7.1。
+游戏指南按当前游戏与调音版本生成：MW4 V1 使用 Art Tune + / Windows Default；BO7 的 8 声道版本使用 Art Tune / 7.1；BO7 V5 保持 Art Tune + / Windows Default。
 
 ## 0.1.5：耳机与播放设备识别
 
 - 耳机列表补充声卡名称，3.5mm 耳机可能显示为“扬声器（Realtek Audio）”，不必出现耳机型号。用户自定义名称中的 Virtual / Voicemeeter 等字样不再导致物理声卡被隐藏。
 - 新增“显示其他播放设备”，允许选择厂商虚拟音效或混音器输出；Art Tune 自身的虚拟声卡和录音设备始终不能用作聆听输出，避免直接回送。
-- 逐个读取端点，单个失效设备不会中断整份列表；注册表属性读取失败时尝试 Core Audio 属性回退，格式暂时不可读的已连接输出仍会显示。
-- 插拔或启用设备后自动刷新。已保存的耳机断开时保留记录，不会悄悄改为其他扬声器。
-- 新增 Windows 声音设置入口和设备报告导出。报告列出全部端点（含未连接、禁用和隐藏的设备）、格式及读取异常，仅在用户选择后保存为本地 TXT。
-- 内置转发仍要求单声道或双声道输出，多声道声卡会提示先切成立体声。蓝牙耳机仍需先在 Windows 中连接并能够播放。
-
-若对方看不到耳机：先确认 Windows 声音设置能播放；点击刷新，必要时勾选“显示其他播放设备”。若仍缺失，导出设备报告以定位具体驱动与端点状态。尚未在该反馈者的电脑上复现故障，不能据此保证所有耳机兼容。
+- 逐个读取端点，单个失效设备不会中断整份列表；插拔或启用设备后自动刷新；提供 Windows 声音设置入口和本地设备报告导出。
 
 ## 0.1.4：应用图标
 
@@ -67,50 +66,27 @@ ArtTune 原作者为 YouTube 的 [ArtIsWar](https://youtube.com/artiswar)，上�
 
 ## 发布哪些文件
 
-- 普通用户：发布完整安装包 `ArtTuneOneClick_0.1.9_Setup.exe` 即可，安装包已包含程序、运行时和离线组件，不需要另外打包 DLL 或驱动目录。首次自动生成未缓存型号的耳机 EQ 需要联网获取测量。
-- 免安装使用：发布整个 `ArtTuneOneClick-Portable.zip`，用户须完整解压，保持 `payloads/`、`Resources/` 与主程序的目录结构。
+- **首次安装（完整离线包）**：`ArtTuneOneClick_AllInOne_Setup.exe`，包含主程序、.NET 运行时与全部离线驱动/插件载荷，适合新用户或首次部署。
+- **在线自动更新（轻量包）**：`ArtTuneOneClick_AppUpdate_Setup.exe` + `latest.json`，仅更新主程序本体，供已安装用户通过软件内置更新升级。
+- **免安装使用**：`ArtTuneOneClick-Portable.zip`，用户须完整解压，保持 `payloads/`、`Resources/` 与主程序的目录结构。
 - `dist/app/ArtTuneOneClick.exe` 是主程序，缺少随包组件时无法完成部署与修复，不适合单独发布。
-- 源码版本包与 SHA256 校验文件作为开发者下载提供；第三方组件信息随安装包保留。
-
-更新时从托盘退出旧程序，再覆盖安装。如果此前已将旧快捷方式固定到任务栏，更新后可取消固定再重新固定，以刷新旧图标缓存。
 
 ## 0.1.3：响度均衡、旁路与最终音量
 
 - V3 按版本说明启用 Windows 响度均衡，释放时间为 2；BO7 V4 与 16 声道版本不启用。自动开关关闭或进入原声旁路时，响度均衡关闭。
-- 修复旧版只写入 LEQ 开关但未将 Windows 响度均衡接入 E-APO 子链的问题。现在保留 E-APO 的 LFX/GFX 挂载，并配置其 Windows 效果子链；体检同时检查开关、释放时间与子链。首次补链会重启 Windows Audio 服务。
-- 新增 0～100% 聆听音量，在内置转发的最终阶段控制游戏声音，调音、响度均衡或旁路都不会跳过。0% 静音，100% 不衰减；不额外放大。外部混音器模式在 Voicemeeter／Wave Link 中调节最终音量。
-- 高级调音链增益扩大到 −60～+12 dB，旁路仍保留增益。修复旁路启动 HeSuVi 后又自动插入环绕 Include 的问题。
-- 旁路按钮明确显示当前模式。配置体检忽略无效注释／空行差异，但仍检查设备、Include 顺序、增益与 HeSuVi 保护标记，并显示具体错误。
-- Streamer 风格改为说明“保留更多枪声存在感”，避免误以为这是压低枪声的风格。V3 没有 16 声道预设的五档自枪音量；聆听音量会同时降低枪声、脚步等所有游戏声音。
-
-如果枪声过大：先降低 Windows 耳机音量，再启动新版，把“聆听音量”降至合适水平；确认原声旁路已关闭，选择 V3 竞技默认风格并应用，再体检响度控制。不能仅凭开关写为“开启”证明物理音频效果，仍需实际试听。
+- 将 Windows 响度均衡接入 E-APO 子链（`PreMixChild` / `PostMixChild`），保留 E-APO 的 LFX/GFX 挂载；体检同时检查开关、释放时间与子链。
+- 新增 0～100% 聆听音量与 −60～+12 dB 高级调音链增益，修复旁路启动 HeSuVi 后又自动插入环绕 Include 的问题。
 
 ## 0.1.2：版本 EQ 管理与完整中文指南
 
-- 每个“游戏 / 调音版本”分别记住最后成功应用的 EQ；切回版本后自动选择该文件，点击应用即可生效。原 0.1.0 / 0.1.1 的当前 EQ 自动迁移。
-- 耳机 EQ 页显示所有版本的关联、耳机备注、缺失文件和目标曲线状态。可以补备注、重置当前版本 EQ、切到指定版本管理。
-- 新导入 EQ 记录所选版本的目标曲线指纹。目标变化后提示重新生成；只有两个版本目标相同且源 EQ 有匹配记录时，才允许一键复制复用。旧 EQ 保留使用，但不会仅凭文件名认定目标正确。
-- 文件按耳机 / 游戏 / 版本命名；备份、恢复和库更新保留 EQ 的目标记录与备注。版本选择保存在用户状态文件，跨电脑恢复 EQ 文件后可在每个版本重新选择一次。
-- COD 与 BF6 完整中文指南内置到程序，保留英文选项原名。根据当前版本显示 Art Tune / Art Tune +，不用联网翻译。
-- 设置页解释内置转发和 Voicemeeter 路由，并提供明确操作按钮将系统默认播放改为所选耳机。已有 Voicemeeter 系统默认路由会保留。
+- 每个“游戏 / 调音版本”分别记住最后成功应用的 EQ；新导入 EQ 记录所选版本的目标曲线指纹，相同目标允许一键复制复用。
+- COD 与 BF6 完整中文指南内置到程序，保留英文选项原名；设置页解释内置转发与 Voicemeeter 路由，并提供将系统默认播放改为所选耳机的快捷按钮。
 
 ## 两种声音路由
 
-**默认：内置转发，不安装 Voicemeeter。** 游戏选择 Art Tune / Art Tune +，音效处理后从 Unified Output 经本程序转发到所选物理耳机。Windows 的系统、浏览器和语音声音直接播放到系统默认设备；将默认播放也设为同一副耳机，两类声音由 Windows 共享播放混合后输出。耳机 EQ 仅处理进入 Art Tune 的游戏声音。
+**默认：内置转发，不安装 Voicemeeter。** 游戏选择 Art Tune / Art Tune +，音效处理后从 Unified Output 经本程序转发到所选物理耳机。Windows 的系统、浏览器和语音声音直接播放到系统默认设备；将默认播放也设为同一副耳机，两类声音由 Windows 共享播放混合后输出。如希望打游戏时彻底退出本程序，可在设置中勾选“彻底退出后改用 Windows 原生侦听保持出声”。
 
-**搭配已有 Voicemeeter：** 在本程序取消“使用内置声音转发”并保存；Voicemeeter 的一个硬件输入选择 WDM: Art Tune Unified Output，打开该输入的 A1；A1 选择物理耳机。系统默认播放选择 Voicemeeter Input（VAIO 对应播放输入，名称随版本或重命名不同），其虚拟输入也打开 A1。游戏仍输出到 Art Tune / Art Tune +。
-
-Voicemeeter 继续负责混音、麦克风、录音和总线分流，本程序不自动修改其总线或插件。游戏只保留一条监听路径：不要同时启用内置转发和 Voicemeeter 监听，也不要把混音结果送回 Art Tune。外部模式静音在 Voicemeeter / Wave Link 中操作。该共存路由仍需结合实际设备验证。
-
-## 0.1.1 修复
-
-- 修复体检修复时 `Access to the path '...ArtTuneDB\library' is denied`：更新不再改名整个库目录，未变化文件不触碰，变化文件单独原子替换，失败时恢复本次修改。
-- 临时文件解压到用户数据目录，避免在音效引擎监控的配置目录里大量写入临时文件。
-- 体检检查当前已应用的预设，不受界面中浏览但尚未应用的预设影响。引擎未挂载和配置不匹配会分别说明。
-- 修复失败后也刷新体检结果，并尝试恢复已部署的声音转发。
-- 兼容旧版本状态文件中含 PowerShell 进度 XML 的重启标记。
-
-已安装旧版的用户：在系统托盘右键退出旧程序，运行新版安装包覆盖安装。原调音库、个人 EQ、增益及状态保留，不需要先卸载驱动。
+**搭配已有 Voicemeeter：** 在本程序取消“使用内置声音转发”并保存；Voicemeeter 的一个硬件输入选择 WDM: Art Tune Unified Output，打开该输入的 A1；A1 选择物理耳机。系统默认播放选择 Voicemeeter Input，其虚拟输入也打开 A1。游戏仍输出到 Art Tune / Art Tune +。
 
 ## 使用
 
@@ -119,31 +95,15 @@ Voicemeeter 继续负责混音、麦克风、录音和总线分流，本程序�
 3. 首次安装 VB-CABLE 需要重启；程序保存进度，并注册登录后续跑任务。重启后选择游戏和预设，点击应用。
 4. 游戏的输出设备选择对应的 `Art Tune` / `Art Tune +`。具体设置见程序中的「游戏设置指南」。
 
-系统默认音频继续使用物理耳机，游戏单独使用虚拟设备。程序留在托盘时声音转发继续运行；退出程序会停止内置声音转发。使用已有 Wave Link / Voicemeeter 的用户可在设置中关闭内置转发并保存。
-
-快捷键：`Ctrl+Alt+B` 对比原声，`Ctrl+Alt+M` 静音，`Ctrl+Alt+P` 切换下一个收藏预设。预设区点「收藏」后，也能在托盘菜单里快速切换。最终聆听音量 0～100%，高级增益 −60～+12 dB。导入 EQ 支持 Squig.link 的 Equalizer APO 文本格式。
-
-## 已实现
-
-- 动态扫描真实 8/16 声道调音库、风格、自枪音量、HRIR、EQ、LEQ 说明和游戏指南。
-- 严格的 PRE → HeSuVi → EQ → POST → BOOST 顺序；16 声道独立链路；真实设备 GUID 绑定；配置与增益原子写入。
-- PolicyConfig COM 控制、8/16 互斥切换、原始设备格式快照、失败回滚。
-- WASAPI 捕获/播放、重采样、缓冲限制、渐变静音、设备通知与重连。
-- 本地 SHA256 验证、9 步部署状态、重启后续跑、文件级部署日志及原配置备份。
-- 个人 EQ 导入、ZIP 备份恢复、Squig.link 跳转、耳机测量搜索。
-- 7 项健康检查、离线重新部署修复、联网手动更新并保留个人 EQ / 增益。
-- 中文深色界面、托盘、全局快捷键、登录自启任务、日志。
+快捷键：`Ctrl+Alt+B` 对比原声，`Ctrl+Alt+M` 静音，`Ctrl+Alt+P` 切换下一个收藏预设。
 
 ## 验证范围与当前限制
 
-这是可编译运行的开发预览版，**尚未通过干净虚拟机的驱动安装与实际音频端到端验收**，不能视为已经验证的正式版。见 `QA-REPORT.md`。
-
-- 驱动安装、受保护注册表写入、音频格式、重启续跑和卸载需要在可回滚的 Windows 测试机上验证。当前开发会话未对主机安装驱动或改变音频配置。
-- WASAPI 请求 10 ms 播放缓冲，但实际总延迟受驱动、采样率和设备影响；界面显示缓冲量，未声称测得低于 20 ms。
-- 检测到不完整的旧 VB-CABLE 时停止并提示官方卸载流程；不自动清除用户原有 Hi-Fi Cable。
-- 可保留已有混音器路由；此版不自动安装可选的 Voicemeeter Standard。
+- 本项目仅在 Windows 音频层（Core Audio / WASAPI + Equalizer APO + VB-CABLE）处理音频流，不读取或修改游戏进程内存与文件；具体反作弊兼容性请以各游戏官方规则为准。如对后台常驻程序有顾虑，可使用“外部混音器模式”或“彻底退出后改用 Windows 原生侦听”并在游戏前退出主程序。
+- 驱动安装、受保护注册表写入、重启续跑、在线覆盖更新和退出交棒原生侦听需要在实机 Windows 10/11 x64 环境最终验收。
+- WASAPI 请求 10 ms 播放缓冲，实际总延迟受驱动、采样率和设备影响；Windows 原生侦听模式延迟通常高于内置转发（约 30～60 ms）。
 - 程序卸载器只移除管理器本体。请先在程序设置中「卸载音频组件」恢复音频部署，再卸载本体。个人数据与备份保留在 `%LocalAppData%\ArtTuneOneClick`。
-- 当前没有代码签名证书。载荷 SHA256 检测损坏，不替代发行者签名。
+- 当前没有商业代码签名证书。离线载荷与在线更新均通过 SHA256 校验完整性。
 
 ## 构建
 
@@ -151,12 +111,8 @@ Voicemeeter 继续负责混音、麦克风、录音和总线分流，本程序�
 
 ```powershell
 .\scripts\fetch-payloads.ps1
-dotnet test -c Release
-.\scripts\build.ps1 -SkipFetch -Iscc 'C:\Program Files (x86)\Inno Setup 6\ISCC.exe'
+dotnet test ArtTuneOneClick.sln -c Release
+.\scripts\build.ps1 -SkipFetch -Iscc 'C:\Program Files (x86)\Inno Setup 6\ISCC.exe' -UpdateManifestUrl 'https://…/latest.json' -FallbackUpdateManifestUrls @('https://github.com/Leemax0904/arttune-oneclick/releases/latest/download/latest.json')
 ```
 
-生成：`dist/ArtTuneOneClick_AllInOne_Setup.exe` 与 `dist/ArtTuneOneClick-Portable.zip`。NuGet 和第三方组件只在构建时下载；运行时部署全部使用本地载荷。在线库更新仅在用户点击时发生。
-
-调试界面可运行 `dotnet <build-output>\ArtTuneOneClick.dll --preview`；该模式禁止部署类操作。`--render-preview <png-path>` 自动渲染主窗口并退出。
-
-源码目录、构建流程与上游来源见 `src/`、`scripts/`、`.github/workflows/`、`THIRD-PARTY-NOTICES.md`。使用原始安装包提取 Equalizer APO / HeSuVi，避免官方安装器强制弹出设备选择窗口；APO DLL 注册及设备挂载由本程序完成。
+生成：`dist/ArtTuneOneClick_AllInOne_Setup.exe`、`dist/ArtTuneOneClick_AppUpdate_Setup.exe` 与 `dist/ArtTuneOneClick-Portable.zip`。
